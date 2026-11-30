@@ -9,7 +9,7 @@
 <script src="blog.js" defer></script>
 </head>
 <body>
-<header class="masthead"><a class="brand" href="#"><span aria-hidden="true">୨ৎ</span> Fawn Notes</a><nav aria-label="Main"><a href="#journal">Journal</a><a href="#about">About</a><button id="write" type="button">Write a note</button></nav></header>
+<header class="masthead"><a class="brand" href="#"><span aria-hidden="true">୨ৎ</span> Fawn Notes</a><nav aria-label="Main"><a href="#journal">Journal</a><a href="#about">About</a><button id="write" type="button">Write a note</button><button id="settings-button" type="button">Settings</button></nav></header>
 <main>
 <section class="hero" aria-labelledby="welcome">
 <div class="hero-copy">
@@ -32,5 +32,27 @@
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
 <dialog id="reader"><article><form method="dialog" class="close"><button aria-label="Close entry">×</button></form><p class="eyebrow" id="read-category"></p><h2 id="read-title"></h2><div id="read-body"></div><button type="button" id="edit">Edit note</button></article></dialog>
 <dialog id="editor"><form id="note-form"><div class="close"><button type="button" id="cancel" aria-label="Close editor">×</button></div><h2 id="editor-title">Write a note</h2><p>Journal entries you write here are saved in this browser.</p><label>Title <input name="title" maxlength="100" required></label><label>Category <select name="category"><option>Everyday</option><option>Creative</option><option>Faith</option><option>Study</option></select></label><label>Entry <textarea name="body" rows="7" required></textarea></label><p id="error" role="alert"></p><button class="primary" type="submit">Save note</button></form></dialog>
+<dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title">
+  <div class="welcome-ribbon" aria-hidden="true"><span>୨ৎ</span></div>
+  <div class="welcome-paper">
+    <p class="welcome-kicker">Welcome to</p>
+    <h2 id="welcome-title">Fawn Notes</h2>
+    <div class="welcome-divider" aria-hidden="true">♡</div>
+    <p>This is my little scrapbook for everyday thoughts, creative days, Sunday reflections, and things I’m learning along the way.</p>
+    <form method="dialog">
+      <button class="primary" type="submit" autofocus>Come on in</button>
+      <label class="preference"><input id="skip-welcome" type="checkbox"> Do not show again</label>
+    </form>
+  </div>
+</dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form method="dialog">
+    <div class="close"><button aria-label="Close settings">×</button></div>
+    <h2 id="settings-title">Settings</h2>
+    <label class="preference"><input id="show-welcome" type="checkbox"> Show welcome pop-up on arrival</label>
+    <p id="welcome-storage-message" class="settings-hint" role="status">This preference is saved in this browser.</p>
+    <button class="primary">Done</button>
+  </form>
+</dialog>
 </body>
 </html>
