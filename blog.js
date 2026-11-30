@@ -128,3 +128,36 @@ form.addEventListener('submit', event => {
 });
 
 selectCategory('All');
+
+const welcomeDialog = document.querySelector('#welcome-dialog');
+const settingsDialog = document.querySelector('#settings-dialog');
+const skipWelcome = document.querySelector('#skip-welcome');
+const showWelcome = document.querySelector('#show-welcome');
+const storageMessage = document.querySelector('#welcome-storage-message');
+const welcomeKey = 'fawn-notes-hide-welcome';
+let hideWelcome = false;
+
+try {
+  hideWelcome = localStorage.getItem(welcomeKey) === 'true';
+} catch {
+  storageMessage.textContent = 'This browser could not load your preference.';
+}
+
+function setWelcomePreference(hidden) {
+  hideWelcome = hidden;
+  skipWelcome.checked = hidden;
+  showWelcome.checked = !hidden;
+  try {
+    localStorage.setItem(welcomeKey, String(hidden));
+    storageMessage.textContent = 'This preference is saved in this browser.';
+  } catch {
+    storageMessage.textContent = 'This browser could not save your preference for next time.';
+  }
+}
+
+skipWelcome.checked = hideWelcome;
+showWelcome.checked = !hideWelcome;
+skipWelcome.addEventListener('change', () => setWelcomePreference(skipWelcome.checked));
+showWelcome.addEventListener('change', () => setWelcomePreference(!showWelcome.checked));
+document.querySelector('#settings-button').addEventListener('click', () => settingsDialog.showModal());
+if (!hideWelcome) welcomeDialog.showModal();
