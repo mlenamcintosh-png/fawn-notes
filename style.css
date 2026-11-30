@@ -46,3 +46,51 @@ label{display:block;margin:.75rem 0}input,textarea,select{display:block;width:10
 .art::before{content:"";position:absolute;inset:13px;border:double 4px #c18aa4;border-radius:inherit;z-index:-1}
 .cover-title{font:italic clamp(2.4rem,4.5vw,4.4rem) var(--serif)}
 .cover-heart{font:2rem var(--serif)}
+
+.welcome-dialog {
+  width:min(92vw,32rem);
+  padding:0;
+  border:5px solid #63434b;
+  border-radius:1.4rem;
+  background:radial-gradient(circle,#be849b 1.5px,transparent 1.7px) 0 0 / 17px 17px,#f7dfe8;
+  box-shadow:0 1.2rem 4rem #39212d66;
+  text-align:center;
+}
+.welcome-dialog::backdrop {background:#402431a8}
+.welcome-ribbon {
+  display:grid;
+  place-items:center;
+  min-height:3.2rem;
+  background:linear-gradient(transparent 44%,#df9fba 44% 57%,transparent 57%),#63434b;
+  color:#ffd9e7;
+}
+.welcome-ribbon span {font:2.8rem/1 var(--serif);text-shadow:0 1px #63434b}
+.welcome-paper {
+  margin:1rem;
+  padding:1.55rem clamp(1rem,5vw,2.4rem) 1.25rem;
+  border:1px dashed #a66180;
+  outline:5px solid #fff8f1;
+  background:#fff8f1;
+  border-radius:.85rem;
+  position:relative;
+}
+.welcome-paper::before,.welcome-paper::after {
+  content:"";
+  position:absolute;
+  inset-inline:0;
+  height:8px;
+  background:radial-gradient(circle at 7px 0,#fff8f1 7px,transparent 7.3px) 0 0 / 14px 8px repeat-x;
+  pointer-events:none;
+}
+.welcome-paper::before {top:-12px;transform:rotate(180deg)}
+.welcome-paper::after {bottom:-12px}
+.welcome-kicker {margin:0;font:italic 1.2rem var(--serif);color:var(--rose)}
+.welcome-paper h2 {padding:0;margin-top:.2rem;font-size:clamp(2.65rem,8vw,4.4rem);color:var(--rose);font-style:italic}
+.welcome-divider {display:flex;align-items:center;justify-content:center;gap:.6rem;margin:.5rem auto;max-width:12rem;color:var(--rose)}
+.welcome-divider::before,.welcome-divider::after {content:"";border-top:1px solid #c991a8;flex:1}
+.welcome-divider+p {margin:.6rem 0 1rem}
+.preference {display:flex;align-items:center;gap:.55rem;cursor:pointer}
+.welcome-paper .preference {justify-content:center;margin:.9rem 0 0}
+.preference input {width:1.12rem;height:1.12rem;margin:0;flex:none;accent-color:var(--rose)}
+.settings-hint {font-size:.92rem;margin:.4rem 0 1rem}
+@media(max-width:380px){.welcome-paper{margin:.8rem}.welcome-paper .preference{font-size:.92rem}}
