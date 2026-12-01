@@ -5,10 +5,10 @@ const samples = [
   {id:'sample-study', category:'Study', title:'A tiny microscope note', body:'Magnification is image size divided by actual size. Put both sizes in the same unit first.\n\nIf a drawing is 4 cm long and the real cell is 10 μm, turn 4 cm into 40,000 μm. Divide 40,000 by 10 and the drawing is magnified 4,000 times.'},
 ];
 const storageKey = 'fawn-notes-entries-v1';
-let notes = [];
+let notes = publishedFawn.notes;
 let storageAvailable = true;
 try {
-  notes = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (ownerPreview) notes = JSON.parse(localStorage.getItem(storageKey) || JSON.stringify(notes));
   if (!Array.isArray(notes)) throw new Error('Invalid saved entries');
 } catch {
   notes = [];
@@ -39,7 +39,7 @@ function openEntry(entry) {
   document.querySelector('#read-body').replaceChildren(
     ...entry.body.split(/\n[\t ]*\n/).map(paragraph => element('p', paragraph))
   );
-  editButton.hidden = samples.includes(entry);
+  editButton.hidden = !ownerPreview || samples.includes(entry);
   reader.showModal();
 }
 
@@ -84,6 +84,7 @@ for (const category of ['All', ...categories]) {
 }
 
 function openEditor(entry) {
+  if (!ownerPreview) return;
   form.reset();
   editingId = entry?.id;
   document.querySelector('#editor-title').textContent = editingId ? 'Edit note' : 'Write a note';
@@ -105,6 +106,7 @@ editButton.addEventListener('click', () => {
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
+  if (!ownerPreview) return;
   const data = new FormData(form);
   const title = data.get('title').trim();
   const body = data.get('body').trim();

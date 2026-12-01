@@ -1,7 +1,31 @@
 'use strict';
 
 const byId = id => document.getElementById(id);
+const pages = [...document.querySelectorAll('main > section')];
+const bedroomPages = new Set(['wardrobe', 'study', 'bookshelf', 'journal']);
+
+function showPage(focus = false) {
+  const requested = location.hash.slice(1);
+  const active = pages.find(page => page.id === requested) ?? pages[0];
+  pages.forEach(page => { page.hidden = page !== active; });
+  byId('room-back').hidden = !bedroomPages.has(active.id);
+  for (const link of document.querySelectorAll('.masthead nav a')) {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if (focus) {
+    const heading = active.querySelector('h1, h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', () => showPage(true));
+showPage();
+if (ownerPreview) document.querySelectorAll('[data-owner-only]').forEach(node => { node.hidden = false; });
+
 const readRoom = (key, fallback) => {
+  if (!ownerPreview && Object.hasOwn(publishedFawn, key)) return publishedFawn[key];
   try {
     return JSON.parse(localStorage.getItem('fawn-room-' + key)) ?? fallback;
   } catch {
@@ -9,6 +33,7 @@ const readRoom = (key, fallback) => {
   }
 };
 function saveRoom(key, value, status) {
+  if (!ownerPreview && Object.hasOwn(publishedFawn, key)) return false;
   try {
     localStorage.setItem('fawn-room-' + key, JSON.stringify(value));
     if (status) status.textContent = '';
@@ -64,7 +89,7 @@ let currentId;
 function renderCollection(key) {
   const config = collections[key];
   const container = byId(key + '-list');
-  const items = readRoom(key, []);
+  const items = readRoom(key, publishedFawn[key]);
   container.replaceChildren();
   if (!items.length) {
     container.append(element('p', config.empty));
@@ -113,7 +138,20 @@ function openCollection(key, item) {
   byId('collection-title').textContent = item ? item.title : 'Add a ' + config.singular;
   collectionFields.replaceChildren();
   collectionStatus.textContent = '';
-  removeItem.hidden = !item;
+  removeItem.hidden = !ownerPreview || !item;
+  if (!ownerPreview) {
+    if (!item) return;
+    const details = element('dl', '', 'collection-read');
+    for (const [name, caption] of config.fields) {
+      if (name === 'title' || !item[name]) continue;
+      const value = name === 'rating' ? item[name] + '/5 stars'
+        : name === 'finished' ? 'Complete' : item[name];
+      details.append(element('dt', caption), element('dd', value));
+    }
+    collectionFields.append(details);
+    collectionDialog.showModal();
+    return;
+  }
   for (const [name, caption, type, option] of config.fields) {
     const value = item?.[name] ?? (type === 'date' ? today() : '');
     if (type === 'rating') {
@@ -148,6 +186,7 @@ document.querySelectorAll('[data-add]').forEach(button => {
 byId('collection-close').addEventListener('click', () => collectionDialog.close());
 collectionForm.addEventListener('submit', event => {
   event.preventDefault();
+  if (!ownerPreview) return;
   const data = new FormData(collectionForm);
   const values = Object.fromEntries([...data].map(([name, value]) => [name, value.trim()]));
   const required = collections[currentCollection].fields.filter(field => field[3] === true);
@@ -156,7 +195,7 @@ collectionForm.addEventListener('submit', event => {
     return;
   }
   if (currentCollection === 'study') values.finished = data.has('finished');
-  const items = readRoom(currentCollection, []);
+  const items = readRoom(currentCollection, publishedFawn[currentCollection]);
   const item = {...values, id: currentId ?? crypto.randomUUID()};
   const updated = currentId ? items.map(old => old.id === currentId ? item : old) : [item, ...items];
   if (saveRoom(currentCollection, updated, collectionStatus)) {
@@ -165,8 +204,8 @@ collectionForm.addEventListener('submit', event => {
   }
 });
 removeItem.addEventListener('click', () => {
-  if (!currentId || !window.confirm('Delete this item?')) return;
-  const items = readRoom(currentCollection, []).filter(item => item.id !== currentId);
+  if (!ownerPreview || !currentId || !window.confirm('Delete this item?')) return;
+  const items = readRoom(currentCollection, publishedFawn[currentCollection]).filter(item => item.id !== currentId);
   if (saveRoom(currentCollection, items, collectionStatus)) {
     renderCollection(currentCollection);
     collectionDialog.close();
@@ -180,7 +219,7 @@ const garmentSelect = byId('garment-select');
 const fitControls = byId('fit-controls');
 const fitStatus = byId('fit-status');
 const fitInputs = [...fitControls.querySelectorAll('[data-fit]')];
-let garments = readRoom('garments', []);
+let garments = readRoom('garments', publishedFawn.garments);
 let selected = garments.at(-1)?.id;
 let dragging;
 const selectedGarment = () => garments.find(item => item.id === selected);
@@ -210,6 +249,7 @@ function renderGarments() {
     photo.src = garment.src;
     photo.alt = garment.name;
     photo.draggable = false;
+    if (!ownerPreview) photo.style.pointerEvents = 'none';
     photo.dataset.garment = garment.id;
     positionPhoto(photo, garment);
     layers.append(photo);
@@ -233,7 +273,7 @@ for (const input of fitInputs) {
 
 layers.addEventListener('pointerdown', event => {
   const photo = event.target.closest('img[data-garment]');
-  if (!photo || event.button !== 0) return;
+  if (!ownerPreview || !photo || event.button !== 0) return;
   selected = photo.dataset.garment;
   const garment = selectedGarment();
   showSelection();
@@ -285,6 +325,7 @@ function clothingSource(file) {
 }
 
 byId('garment-add').addEventListener('change', async event => {
+  if (!ownerPreview) return;
   const input = event.target;
   const files = [...input.files];
   input.disabled = true;
