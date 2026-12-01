@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Fawn Notes, Fawn’s personal blog for little things worth keeping.">
 <title>Fawn Notes · Fawn’s little corner</title>
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="lace.css">
-<link rel="stylesheet" href="bedroom.css">
-<script src="published.js" defer></script>
-<script src="blog.js" defer></script>
-<script src="room.js" defer></script>
+<link rel="stylesheet" href="style.css?v=bedroom-1">
+<link rel="stylesheet" href="lace.css?v=bedroom-1">
+<link rel="stylesheet" href="bedroom.css?v=bedroom-1">
+<script src="published.js?v=bedroom-1" defer></script>
+<script src="blog.js?v=bedroom-1" defer></script>
+<script src="room.js?v=bedroom-1" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -29,14 +29,14 @@
 </div>
 <div class="art" aria-hidden="true"><span>୨ৎ</span><div class="cover-title">Fawn Notes</div><div class="cover-heart">♡</div></div>
 </section>
-<section id="journal" class="journal" aria-labelledby="journal-title">
+<section hidden id="journal" class="journal" aria-labelledby="journal-title">
 <div class="section-head"><h2 id="journal-title">From the journal</h2><div id="filters" class="filters" aria-label="Filter journal"></div></div>
 <div id="entries" class="entries"></div>
 </section>
-<section id="about" class="about">
+<section hidden id="about" class="about">
 <span aria-hidden="true">୨ৎ</span><div><h2>Hi, I’m Fawn.</h2><p>I’m a little woodland deer who collects books, ribbons, and recipes. This is where I keep the little things I want to remember.</p></div>
 </section>
-<section id="bedroom" class="room section" aria-labelledby="room-title">
+<section hidden id="bedroom" class="room section" aria-labelledby="room-title">
   <h2 id="room-title">Fawn’s bedroom</h2>
   <p class="room-instructions">Choose something in the room to open it.</p>
   <div class="room-scene">
@@ -51,7 +51,7 @@
   </div>
   <p id="radio-status" role="status"></p>
 </section>
-<section id="wardrobe" class="section" aria-labelledby="wardrobe-title">
+<section hidden id="wardrobe" class="section" aria-labelledby="wardrobe-title">
   <h2 id="wardrobe-title">The wardrobe</h2>
   <div class="wardrobe-grid">
     <div id="fitting-stage" class="fitting-stage" aria-label="Mannequin outfit preview">
@@ -74,11 +74,11 @@
     </div>
   </div>
 </section>
-<section id="recipes" class="section" aria-labelledby="recipe-title"><div class="section-head"><h2 id="recipe-title">Recipe book</h2><button type="button" data-owner-only hidden data-add="recipes">Add a recipe</button></div><div id="recipes-list" class="collection"></div></section>
-<section id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list" class="collection"></div></section>
-<section id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
-<section id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>
-<section id="profile" class="section profile" aria-labelledby="profile-title"><h2 id="profile-title">Fawn’s profile</h2><dl><dt>Name</dt><dd>Fawn</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Pastimes</dt><dd>Collecting ribbons, reading by the window, and listening to the rain</dd></dl></section>
+<section hidden id="recipes" class="section" aria-labelledby="recipe-title"><div class="section-head"><h2 id="recipe-title">Recipe book</h2><button type="button" data-owner-only hidden data-add="recipes">Add a recipe</button></div><div id="recipes-list" class="collection"></div></section>
+<section hidden id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list" class="collection"></div></section>
+<section hidden id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
+<section hidden id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>
+<section hidden id="profile" class="section profile" aria-labelledby="profile-title"><h2 id="profile-title">Fawn’s profile</h2><dl><dt>Name</dt><dd>Fawn</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Pastimes</dt><dd>Collecting ribbons, reading by the window, and listening to the rain</dd></dl></section>
 <a id="room-back" class="primary room-back" href="#bedroom" hidden>Back to the bedroom</a>
 </main>
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
