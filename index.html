@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fawn Notes, Ikia’s personal blog for little things worth keeping.">
-<title>Fawn Notes · Ikia’s little corner</title>
+<meta name="description" content="Fawn Notes, Fawn’s personal blog for little things worth keeping.">
+<title>Fawn Notes · Fawn’s little corner</title>
 <link rel="stylesheet" href="style.css">
 <script src="blog.js" defer></script>
+<script src="room.js" defer></script>
 </head>
 <body>
-<header class="masthead"><a class="brand" href="#"><span aria-hidden="true">୨ৎ</span> Fawn Notes</a><nav aria-label="Main"><a href="#journal">Journal</a><a href="#about">About</a><button id="write" type="button">Write a note</button><button id="settings-button" type="button">Settings</button></nav></header>
+<header class="masthead"><a class="brand" href="#"><span aria-hidden="true">୨ৎ</span> Fawn Notes</a><nav aria-label="Main"><a href="#journal">Journal</a><a href="#about">About</a><a href="#bedroom">Bedroom</a><a href="#wardrobe">Dress-up</a><a href="#recipes">Recipe book</a><a href="#moods">Mood tracker</a><a href="#study">Study area</a><a href="#bookshelf">Bookshelf</a><a href="#profile">Profile</a><button id="write" type="button">Write a note</button><button id="settings-button" type="button">Settings</button></nav></header>
 <main>
 <section class="hero" aria-labelledby="welcome">
 <div class="hero-copy">
-<p class="eyebrow">THE PERSONAL BLOG OF IKIA</p>
+<p class="eyebrow">FAWN’S LITTLE CORNER</p>
 <h1 id="welcome">Fawn <em>Notes</em></h1>
 <p>Little things worth keeping.</p>
 <div class="intro">A little scrapbook for creative days, Sunday reflections, and everything I’m learning along the way.</div>
@@ -26,8 +27,48 @@
 <div id="entries" class="entries"></div>
 </section>
 <section id="about" class="about">
-<span aria-hidden="true">୨ৎ</span><div><h2>Hi, I’m Ikia.</h2><p>I’m a science student in Barbados who loves deer, making cute things, and getting into a good Bible study. This is a spot for the little bits of life I want to remember.</p></div>
+<span aria-hidden="true">୨ৎ</span><div><h2>Hi, I’m Fawn.</h2><p>I’m a little woodland deer who collects books, ribbons, and recipes. This is where I keep the little things I want to remember.</p></div>
 </section>
+<section id="bedroom" class="room section" aria-labelledby="room-title">
+  <h2 id="room-title">Fawn’s bedroom</h2>
+  <div class="room-grid">
+    <a class="room-object" href="#wardrobe"><span aria-hidden="true">୨ৎ</span>Wardrobe</a>
+    <a class="room-object" href="#study"><span aria-hidden="true">✎</span>Study desk</a>
+    <a class="room-object" href="#bookshelf"><span aria-hidden="true">▤</span>Bookshelf</a>
+    <div class="room-object"><button id="radio" type="button" aria-pressed="false"><span class="radio-face" aria-hidden="true">♫</span><span id="radio-label">Play music</span></button></div>
+    <a class="room-object" href="#moods"><span aria-hidden="true">♡</span>Mood diary</a>
+    <a class="room-object" href="#recipes"><span aria-hidden="true">♧</span>Recipe book</a>
+  </div>
+  <p id="radio-status" role="status"></p>
+</section>
+<section id="wardrobe" class="section" aria-labelledby="wardrobe-title">
+  <h2 id="wardrobe-title">The wardrobe</h2>
+  <div class="wardrobe-grid">
+    <div id="fitting-stage" class="fitting-stage" aria-label="Mannequin outfit preview">
+      <div class="mannequin" aria-hidden="true"><i></i><b></b></div>
+      <div id="garment-layers"></div>
+    </div>
+    <div>
+      <label>Add a clothing photo <input id="garment-add" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+      <p>A transparent PNG gives the cleanest fit. Choose a layer, then position, resize, or rotate it on the mannequin.</p>
+      <label>Clothing layer <select id="garment-select"></select></label>
+      <fieldset id="fit-controls" disabled>
+        <legend>Adjust fit</legend>
+        <label>Left / right <input type="range" data-fit="x" min="0" max="100"></label>
+        <label>Up / down <input type="range" data-fit="y" min="0" max="100"></label>
+        <label>Size <input type="range" data-fit="size" min="8" max="140"></label>
+        <label>Rotation <input type="range" data-fit="angle" min="-180" max="180"></label>
+        <div class="actions"><button type="button" id="garment-front">Bring to front</button><button type="button" id="garment-delete">Remove photo</button></div>
+      </fieldset>
+      <p id="fit-status" role="status"></p>
+    </div>
+  </div>
+</section>
+<section id="recipes" class="section" aria-labelledby="recipe-title"><div class="section-head"><h2 id="recipe-title">Recipe book</h2><button type="button" data-add="recipes">Add a recipe</button></div><div id="recipes-list" class="collection"></div></section>
+<section id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-add="moods">Log a mood</button></div><div id="moods-list" class="collection"></div></section>
+<section id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><button type="button" data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
+<section id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><button type="button" data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>
+<section id="profile" class="section profile" aria-labelledby="profile-title"><h2 id="profile-title">Fawn’s profile</h2><dl><dt>Name</dt><dd>Fawn</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Pastimes</dt><dd>Collecting ribbons, reading by the window, and listening to the rain</dd></dl></section>
 </main>
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
 <dialog id="reader"><article><form method="dialog" class="close"><button aria-label="Close entry">×</button></form><p class="eyebrow" id="read-category"></p><h2 id="read-title"></h2><div id="read-body"></div><button type="button" id="edit">Edit note</button></article></dialog>
@@ -38,9 +79,9 @@
     <p class="welcome-kicker">Welcome to</p>
     <h2 id="welcome-title">Fawn Notes</h2>
     <div class="welcome-divider" aria-hidden="true">♡</div>
-    <p>This is my little scrapbook for everyday thoughts, creative days, Sunday reflections, and things I’m learning along the way.</p>
+    <p>I’m Fawn. Come peek inside my little woodland scrapbook.</p>
     <form method="dialog">
-      <button class="primary" type="submit" autofocus>Come on in</button>
+      <div class="actions welcome-actions"><button class="primary" type="submit" autofocus>Come on in</button><button id="welcome-terms" type="button">Terms</button></div>
       <label class="preference"><input id="skip-welcome" type="checkbox"> Do not show again</label>
     </form>
   </div>
@@ -51,7 +92,26 @@
     <h2 id="settings-title">Settings</h2>
     <label class="preference"><input id="show-welcome" type="checkbox"> Show welcome pop-up on arrival</label>
     <p id="welcome-storage-message" class="settings-hint" role="status">This preference is saved in this browser.</p>
-    <button class="primary">Done</button>
+    <label class="preference"><input id="large-text" type="checkbox"> Larger text</label>
+    <label class="preference"><input id="quiet-patterns" type="checkbox"> Softer patterns</label>
+    <label>Radio volume <input id="radio-volume" type="range" min="0" max="100" value="45"></label>
+    <div class="actions"><button class="primary">Done</button><button id="settings-terms" type="button">Terms</button></div>
+  </form>
+</dialog>
+<dialog id="terms-dialog" aria-labelledby="terms-title">
+  <form method="dialog" class="close"><button aria-label="Close terms">×</button></form>
+  <h2 id="terms-title">Fawn Notes terms</h2>
+  <p>Fawn Notes is a personal scrapbook. Use photos you own or have permission to use.</p>
+  <p>Your journal, wardrobe photos, book reviews, moods, recipes, study tasks, and settings are saved in the browser you use. Clearing site data removes those entries. Use a browser profile you trust when adding personal notes.</p>
+  <form method="dialog"><button class="primary">Back</button></form>
+</dialog>
+<dialog id="collection-dialog" aria-labelledby="collection-title">
+  <form id="collection-form">
+    <div class="close"><button id="collection-close" type="button" aria-label="Close item">×</button></div>
+    <h2 id="collection-title"></h2>
+    <div id="collection-fields"></div>
+    <p id="collection-status" role="status"></p>
+    <div class="actions"><button class="primary" type="submit">Save</button><button id="collection-remove" type="button">Delete</button></div>
   </form>
 </dialog>
 </body>

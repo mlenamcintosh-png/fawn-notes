@@ -94,3 +94,63 @@ label{display:block;margin:.75rem 0}input,textarea,select{display:block;width:10
 .preference input {width:1.12rem;height:1.12rem;margin:0;flex:none;accent-color:var(--rose)}
 .settings-hint {font-size:.92rem;margin:.4rem 0 1rem}
 @media(max-width:380px){.welcome-paper{margin:.8rem}.welcome-paper .preference{font-size:.92rem}}
+
+/* White paper, rose ink, and warm fawn accents. */
+:root {--ink:#654858;--rose:#893b61;--paper:#fff;--line:#edcfdf}
+html[data-large-text] {font-size:112.5%}
+.masthead {position:relative;background:white;flex-wrap:wrap;padding-bottom:1rem}
+.masthead nav {gap:.55rem 1rem}
+.masthead::after {
+  content:"";position:absolute;inset:100% 0 auto;height:13px;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 0,#fff 64%,#efd2e0 67%,transparent 72%) 0 0/22px 13px repeat-x;
+}
+.hero {background:repeating-linear-gradient(90deg,#fff2f7 0 22px,#fce7f0 22px 44px)}
+.primary {background:#f2cade;color:#68304c;border-color:#ce88aa}
+.primary:hover {background:#edbad1;color:#5d2843}
+.art {background:radial-gradient(ellipse at 50% 35%,white,#f2cee0)}
+.entry,.entry[data-category=Creative] {background:#fff3f8}
+.entry[data-category=Faith] {background:#fff9f4;border-color:#ead7ca}
+.entry[data-category=Study],.about {background:#faf1e9;border-color:#ead7ca}
+dialog::backdrop,.welcome-dialog::backdrop {background:#a7779170}
+.welcome-dialog {border:4px double #cf94b1;background:radial-gradient(circle,#d6a2bb 1.5px,transparent 1.7px) 0 0/17px 17px,#ffeaf3;box-shadow:0 1.2rem 3rem #99617a35}
+.welcome-ribbon {min-height:3.8rem;background:linear-gradient(transparent 41%,#dfa0bd 42% 57%,transparent 58%),#f8dcea;color:var(--rose)}
+.welcome-ribbon span {text-shadow:0 1px white}
+.welcome-paper {background:white;outline-color:white;margin:1.3rem}
+.welcome-paper::before,.welcome-paper::after {background-image:radial-gradient(circle at 7px 0,white 7px,transparent 7.3px)}
+.welcome-kicker {color:#815867}
+.actions {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.welcome-actions {justify-content:center}
+.section {width:min(90%,1160px);margin:1.5rem auto;padding:clamp(1rem,4vw,2rem);border:1px solid var(--line);border-radius:1.2rem;background:#fff7fa;scroll-margin-top:1rem}
+.section h2 {margin-bottom:.8rem}
+.section-head h2 {margin:0}
+.room {background:linear-gradient(#fff4f9 72%,#f3e2d4 72%)}
+.room-grid,.collection {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.85rem}
+.room-object,.collection-card {display:grid;place-items:center;gap:.4rem;padding:1.15rem .7rem;background:white;border:1px solid var(--line);border-radius:1rem;text-align:center;overflow-wrap:anywhere}
+.room-object>span {font:2rem var(--serif);color:var(--rose)}
+.room-object button {border-radius:.8rem}
+.radio-face {display:block;margin:0 auto .3rem;padding:.25rem .65rem;background:#f3cfe1;border:2px double #ad688b;border-radius:.55rem;color:var(--rose);font-size:1.35rem}
+.wardrobe-grid {display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.25rem}
+.fitting-stage {position:relative;overflow:hidden;width:100%;aspect-ratio:2/3;background:#fff;border:1px dashed #cc9eb5;border-radius:1.15rem}
+.mannequin {position:absolute;inset:0}
+.mannequin::before,.mannequin::after,.mannequin i,.mannequin b {content:"";position:absolute;background:#e9cbb6}
+.mannequin::before {width:17%;height:14%;left:41.5%;top:5%;border-radius:48%}
+.mannequin::after {width:49%;height:45%;left:25.5%;top:17%;clip-path:polygon(42% 0,58% 0,60% 10%,80% 15%,100% 73%,88% 78%,73% 46%,68% 55%,76% 100%,24% 100%,32% 55%,27% 46%,12% 78%,0 73%,20% 15%,40% 10%)}
+.mannequin i,.mannequin b {top:59%;height:32%;width:10%;border-radius:0 0 40% 40%}
+.mannequin i {left:39%}.mannequin b {right:39%}
+#garment-layers {position:absolute;inset:0}
+#garment-layers img {position:absolute;height:auto;max-width:none;cursor:grab;touch-action:none;user-select:none}
+#garment-layers img[data-active] {outline:1px dashed #97446b}
+fieldset {min-width:0;border:1px solid var(--line);border-radius:.8rem}
+input[type=range] {accent-color:var(--rose);padding:0;border:0;background:transparent}
+.collection-card {align-content:center;min-height:5rem;font:1.2rem var(--serif)}
+.collection-card small {font:.9rem system-ui}
+#bookshelf .collection-card {border-left:6px solid #dca1bf;background:#fffaf5}
+.profile dl {display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1rem;margin:0}
+.profile dt {font-weight:650;color:var(--rose)}
+.profile dd {margin:0}
+.rating {display:flex;gap:.35rem;flex-wrap:wrap}
+.rating label {display:grid;justify-items:center;margin:.2rem 0;cursor:pointer;color:var(--rose)}
+.rating input {width:1rem;margin:.1rem}
+.rating span {font-size:1.5rem}
+html[data-soft-patterns] .hero,html[data-soft-patterns] .welcome-dialog {background:#fff0f6}
+@media(max-width:530px){.wardrobe-grid{grid-template-columns:1fr}.fitting-stage{max-width:15rem;margin:auto}.profile dl{grid-template-columns:1fr;gap:.2rem}.profile dd{margin-bottom:.5rem}}
