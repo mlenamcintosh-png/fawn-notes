@@ -1,8 +1,9 @@
 [hidden] {display:none!important}
 .masthead {padding-bottom:1rem}
 .masthead::after,.welcome-paper::before,.welcome-paper::after {
-  background:var(--lace-tile) repeat-x left top;
-  background-size:auto;
+  background:#fff;
+  mask:var(--lace-tile) repeat-x left top;
+  mask-size:auto;
   height:66px;
 }
 .masthead::after {top:calc(100% - 2px);opacity:.78}
@@ -36,7 +37,7 @@ main>section:not(.hero) {margin-top:3.5rem}
 .furniture-art {display:block;position:relative;min-height:0;box-shadow:0 .25rem .35rem #a766782e}
 .furniture-label {justify-self:center;padding:.15rem .44rem;background:#fffaf8;border:1px solid #e9c8d9;border-radius:.5rem;font-size:clamp(.77rem,1.7vw,1rem);white-space:nowrap}
 .wardrobe-piece {left:3%;top:53%;width:20%;height:39%;z-index:2}
-.wardrobe-piece .furniture-art {border:3px double #b98274;border-radius:20% 20% 5% 5%;background:linear-gradient(90deg,#eac0aa 49%,#b98274 49% 51%,#eac0aa 51%)}
+.wardrobe-piece .furniture-art {border:3px double #b98274;border-radius:20% 20% 5% 5%;background:none}
 .wardrobe-piece i::before,.wardrobe-piece i::after {content:"";position:absolute;top:58%;width:7%;aspect-ratio:1;background:#976052;border-radius:50%}
 .wardrobe-piece i::before {left:39%}.wardrobe-piece i::after {right:39%}
 .shelf-piece {top:13%;left:41%;width:23%;height:27%}
@@ -62,4 +63,31 @@ main>section:not(.hero) {margin-top:3.5rem}
   .scene-window {box-shadow:-.4rem 0 #edb5cd,.4rem 0 #edb5cd,0 .25rem #fff}
   .furniture-label {padding:.13rem .25rem}
   .masthead::after {height:31px}
+}
+
+/* The photo silhouettes retain their proportions as the room scales. */
+.masthead::after {opacity:1}
+main>section:not(.hero) {margin-top:4.5rem}
+.scene-window {left:7%;width:20%;height:34%}
+.scene-rug,.scene-mirror,.scene-beanbag {position:absolute;pointer-events:none}
+.scene-rug {left:28%;bottom:1%;width:49%;height:28%;border:0;border-radius:0;background:none;box-shadow:none}
+.scene-mirror {left:27%;top:13%;width:19%;height:44%}
+.scene-mirror::before {content:"";position:absolute;z-index:-1;top:18%;left:27%;width:48%;height:63%;border-radius:50%;background:linear-gradient(145deg,#e1d8ed 25%,#fff8f9 44%,#e5dced 61%,#faf2f6 77%)}
+.scene-beanbag {left:51%;bottom:6%;width:21%;height:19%;z-index:2}
+.scene-rug img,.scene-mirror img,.scene-beanbag img,.wardrobe-piece img,.shelf-piece img {position:absolute;left:0;width:100%;height:auto;display:block;pointer-events:none}
+.scene-rug img {top:50%;transform:translateY(-54%) scaleY(.60);clip-path:polygon(2% 36%,42% 28%,78% 39%,96% 45%,98% 48%,95% 53%,45% 80%,42% 80%,37% 75%,2% 41%)}
+.scene-mirror img {top:50%;transform:translateY(-50%);clip-path:polygon(evenodd,52% 5%,57% 7%,63% 13%,72% 15%,80% 22%,83% 31%,82% 39%,88% 47%,87% 51%,82% 58%,82% 69%,78% 76%,72% 84%,64% 87%,53% 94%,49% 94%,43% 88%,35% 87%,29% 82%,23% 74%,20% 65%,21% 60%,20% 56%,16% 52%,16% 47%,21% 40%,21% 34%,24% 26%,29% 20%,39% 14%,44% 11%,52% 5%,52% 23%,43% 25%,36% 33%,33% 43%,33% 53%,35% 64%,40% 73%,47% 77%,54% 77%,62% 73%,68% 66%,71% 57%,72% 48%,70% 37%,65% 29%,59% 25%,52% 23%)}
+.scene-beanbag img {top:50%;transform:translateY(-43%);clip-path:polygon(4% 49%,8% 39%,15% 32%,26% 25%,39% 24%,52% 22%,59% 23%,68% 25%,81% 29%,89% 34%,94% 41%,97% 50%,96% 62%,93% 72%,88% 79%,78% 83%,65% 86%,49% 87%,32% 85%,21% 82%,11% 77%,7% 70%,4% 60%)}
+.wardrobe-piece {left:3%;top:auto;bottom:9%;width:32%;height:39%}
+.wardrobe-piece .furniture-art,.shelf-piece .furniture-art {border:0;background:none;box-shadow:none}
+.wardrobe-piece img {top:50%;transform:translateY(-51%);clip-path:polygon(5% 23%,95% 23%,96% 25%,93% 26%,93% 61%,95% 64%,95% 69%,93% 74%,94% 79%,89% 79%,88% 76%,87% 68%,14% 68%,13% 75%,10% 79%,6% 79%,7% 75%,5% 69%,6% 64%,8% 61%,8% 26%,5% 25%)}
+.shelf-piece {left:47%;top:13%;width:22%;height:55%}
+.shelf-piece img {top:50%;transform:translateY(-50%);clip-path:polygon(18% 17%,82% 17%,81% 20%,79% 21%,79% 75%,82% 77%,80% 78%,79% 83%,76% 83%,74% 78%,26% 78%,25% 83%,21% 83%,20% 78%,18% 78%,21% 75%,21% 21%)}
+.shelf-piece i,.shelf-piece b,.shelf-piece em {position:absolute;bottom:47%;width:7%;height:13%;z-index:1}
+.shelf-piece i {left:31%}.shelf-piece b {left:39%;height:10%}.shelf-piece em {left:47%;height:12%}
+.journal-piece {left:35%;top:63%;width:12%;height:22%}
+@media(max-width:520px) {
+  .wardrobe-piece {height:32%}
+  .shelf-piece {height:49%}
+  .scene-beanbag {bottom:9%}
 }
