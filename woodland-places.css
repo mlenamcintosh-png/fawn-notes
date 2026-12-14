@@ -1,0 +1,37 @@
+.place-heading {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.place-heading h2 {width:100%;margin:.45rem 0}
+#fairy-magazine,#thimble-and-bow {max-width:65rem}
+.dewdrop-paper {margin:.9rem 0;padding:clamp(.7rem,3vw,1.5rem);background:#f9dfe9;color:#482639;border:1px solid #b97a95;box-shadow:3px 4px #efc7d6;font-family:Georgia,serif}
+.dewdrop-paper h3,.dewdrop-paper h4,.dewdrop-paper p {margin:.35rem 0}
+.dewdrop-masthead {text-align:center}
+.dewdrop-masthead h2 {font:900 clamp(1.9rem,6vw,4rem)/.95 Georgia,serif;letter-spacing:-.055em;margin:.25rem 0 .65rem}
+.dewdrop-masthead div {display:flex;justify-content:space-between;gap:.35rem;border-block:1px solid;padding:.25rem 0;font-size:.75rem}
+.dewdrop-paper .dewdrop-headline {font:900 clamp(1.4rem,5vw,3.1rem)/1 Georgia,serif;text-transform:uppercase;text-align:center}
+.dewdrop-deck {text-align:center;font-weight:700;border-bottom:2px solid;padding-bottom:.45rem}
+.dewdrop-columns,.dewdrop-notices {display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:.75rem;margin:.55rem 0}
+.dewdrop-columns>div+div {border-left:1px solid #ac718b;padding-left:.65rem}
+.dewdrop-paper figure {margin:.4rem 0}
+.dewdrop-paper img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid #a96f88;filter:sepia(.12) saturate(.8)}
+.dewdrop-columns>div:nth-child(2) img {aspect-ratio:4/4.5;object-position:center 40%}
+.dewdrop-paper figcaption {font-size:.75rem;font-style:italic}
+.dewdrop-notices {grid-template-columns:repeat(3,1fr);border-top:2px solid;padding-top:.5rem}
+.dewdrop-notices article {padding:.45rem;border:1px solid #b98299;text-align:center;background:#fceef3}
+.bramble-room {border:1px solid #d5a4b4;border-radius:1rem;padding:1rem;background:linear-gradient(#f5dce8 75%,#ebcfb6 75%);display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.65rem;align-items:end}
+.bramble-fixture {display:grid;justify-items:center;gap:.4rem;text-align:center;min-width:0;color:#68314b}
+.bramble-fixture strong {background:#fff8f7;border-radius:.4rem;padding:.25rem .35rem;font-size:.86rem}
+.bramble-shelves {display:grid;gap:.25rem;width:100%;padding:.4rem;background:#fdf0e8;border:3px solid #b68070;border-radius:.45rem;box-shadow:.15rem .15rem #dfbab2}
+.bramble-shelves i {display:block;height:clamp(1rem,5vw,2.1rem);border-bottom:4px solid #c9937a;background:repeating-linear-gradient(90deg,#a8517c 0 10%,#f0adbb 10% 24%,#ac9bba 24% 37%,#e4c28e 37% 47%,#859a90 47% 62%,#e5adbd 62% 72%,#fdf0e8 72% 87%)}
+.bramble-shelves-alt i {transform:scaleX(-1)}
+.bramble-desk {display:grid;justify-items:center;width:100%;min-height:4rem;background:linear-gradient(#b68070,#b68070) center 55%/100% .4rem no-repeat,linear-gradient(90deg,transparent 9%,#b68070 9% 15%,transparent 15% 85%,#b68070 85% 91%,transparent 91%) center bottom/100% 40% no-repeat}
+.bramble-desk span {align-self:start;font-size:clamp(1.2rem,4vw,2.4rem)}
+.bramble-desk-note {color:#72435d}
+.petal-counter,.tailor-window,.firefly-card {padding:1rem;margin:.7rem 0;background:#fff0f7;border:1px solid #d5a4b4;border-radius:.65rem}
+.petal-counter,.tailor-window {display:flex;align-items:center;gap:.85rem}
+.petal-counter>span {font-size:2.5rem;color:#9c4d71}
+.petal-counter h3,.tailor-window h3,.firefly-card h3 {margin:0}
+.tailor-awning {height:1.2rem;background:repeating-linear-gradient(90deg,#df9ebc 0 1.3rem,#fff4f8 1.3rem 2.6rem);border-bottom:3px solid #c181a1;border-radius:.5rem}
+.tailor-frame {display:block;width:100%;min-height:34rem;border:1px solid #d9a9c2;border-radius:.65rem;background:#fff7fb}
+.firefly-forecast {padding:0;list-style:none}
+.firefly-forecast li {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem .65rem;border-top:1px solid #e8bfd3;padding:.6rem 0}
+.firefly-card small {display:block;margin-top:.45rem}
+@media(max-width:540px) {.dewdrop-columns {grid-template-columns:1fr 1fr}.dewdrop-columns>div:nth-child(2) {grid-column:1/-1;grid-row:1;border:0;padding:0}.dewdrop-columns>div:nth-child(2) img {aspect-ratio:3/2}.dewdrop-notices {grid-template-columns:1fr}.bramble-room {padding:.55rem;gap:.3rem}}

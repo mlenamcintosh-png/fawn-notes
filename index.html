@@ -394,6 +394,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
 <script src="rescue-clinic.js?v=1" defer></script>
+<link rel="stylesheet" href="woodland-places.css?v=1">
+<script src="woodland-places.js?v=1" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -509,8 +511,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
 </section>
 <section hidden id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list"></div></section>
-<section hidden id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
-<section hidden id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>
+<section hidden id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><a href="#bramble-library">‹ Bramble Library</a><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
+<section hidden id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><a href="#bramble-library">‹ Bramble Library</a><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>
 <section hidden id="profile" class="section profile" aria-labelledby="profile-title">
   <header class="profile-heading">
     <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285">
@@ -567,7 +569,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
                 <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/cupcake-widget.webp" alt="Cupcake with a pink bow" width="230" height="230"></div>
                 <div class="fawn-app-cluster"><button type="button" id="fawn-settings-app"><img class="phone-app-picture" src="decor/app-swirl.webp" alt="" width="220" height="220">Settings</button>
                   <a href="#bedroom" id="fawn-music-app"><img class="phone-app-picture" src="decor/app-jelly.webp" alt="" width="220" height="220">Music</a>
-                  <a href="#study"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Study</a>
+                  <a href="#bramble-library"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Study</a>
                   <a href="#recipes"><img class="phone-app-picture" src="decor/app-cake.webp" alt="" width="220" height="220">Recipes</a></div>
               </div>
               <div class="fawn-app-group fawn-widget-trailing">
@@ -644,22 +646,39 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </article>
 </section>
 <section hidden id="fairy-magazine" class="section woodland-page fairy-desk" aria-labelledby="fairy-magazine-title">
-  <div class="rescue-top">
-    <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="0816">Open phone · 0816</button>
+  <div class="place-heading"><a href="#woodland-directory">‹ Woodland directory</a><button type="button" data-dial-contact="0816">Open phone · 0816</button></div>
+  <div class="dewdrop-paper">
+    <header class="dewdrop-masthead">
+      <p>Fairy Magazine Desk</p>
+      <h2 id="fairy-magazine-title">The Dewdrop Dispatch</h2>
+      <div><span>Pink Clover Woods</span><span>December edition</span><span>One violet petal</span></div>
+    </header>
+    <h3 class="dewdrop-headline">The Picnic Tin Mystery</h3>
+    <p class="dewdrop-deck">Who slipped an extra biscuit into Fawn’s coat?</p>
+    <article class="dewdrop-columns">
+      <div>
+        <h4>Sugared violet biscuits</h4>
+        <p>The bakery fairies brought a tin of shortbread dusted with violet-colored sugar to the December picnic. By teatime, the line stretched from the picnic blanket to the foot of the great fern.</p>
+        <figure><img src="decor/dispatch-violet.webp" alt="Sweet violet flowers" width="480" height="360" loading="lazy"><figcaption>Sweet violets. <a href="https://www.rpseeds.co.uk/cdn/shop/products/viola_odoratabigger.jpg?v=1667066515">Photo source</a></figcaption></figure>
+        <p>Fawn took two for the walk home and found a third tucked in her coat pocket with a note signed “the baker’s mouse.” The bakery has declined to name its smallest employee.</p>
+      </div>
+      <div>
+        <figure><img src="decor/fawn-portrait.webp" alt="Fawn in the grass among tiny pink flowers" loading="lazy"><figcaption>Fawn, on her way home from the picnic.</figcaption></figure>
+        <h4>A note from the picnic blanket</h4>
+        <p>The walk home took longer than expected. Fawn stopped to count the flowers along the path and arrived just in time to put the kettle on.</p>
+      </div>
+      <div>
+        <h4>Five minutes with the moth editor</h4>
+        <figure><img src="decor/dispatch-moth.webp" alt="Pink and yellow rosy maple moth" width="480" height="360" loading="lazy"><figcaption>The editor on a leaf. <a href="https://www.anna-reikher.com/cdn/shop/files/real-rosy-maple-moth-reference.jpg?v=1759331336">Photo source</a></figcaption></figure>
+        <p><strong>Dispatch:</strong> Why is the guest list missing a corner?<br><strong>Moth:</strong> I was checking the paper quality.<br><strong>Dispatch:</strong> And the other three corners?<br><strong>Moth:</strong> I’m very thorough.</p>
+      </div>
+    </article>
+    <div class="dewdrop-notices">
+      <article><h4>Fairy Almanac</h4><p>After rain, find a dry windowsill, give your wings a little shake, and let the glitter settle before folding them.</p></article>
+      <article><h4>From Bramble Library</h4><p>Return borrowed books before the first lantern is lit. Pressed leaves make lovely bookmarks.</p></article>
+      <article><h4>Moonbeam Bakery</h4><p>Fresh shortbread at the counter. The baker’s mouse has already checked the first tray.</p></article>
+    </div>
   </div>
-  <header class="fairy-cover">
-    <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285">
-    <h2 id="fairy-magazine-title">Fairy Magazine Desk</h2>
-    <p>The Dewdrop Dispatch <span aria-hidden="true">·</span> December issue</p>
-  </header>
-  <div class="fairy-columns">
-    <section aria-labelledby="fairy-issue-title">
-      <h3 id="fairy-issue-title">Read the issue</h3>
-      <details><summary>Sugared violet biscuits</summary><p>The bakery fairies brought a tin of shortbread dusted with violet-colored sugar to the December picnic. Fawn took two for the walk home and found a third tucked in her coat pocket with a note signed “the baker’s mouse.”</p></details>
-      <details><summary>Five minutes with the moth editor</summary><p><strong>Dispatch:</strong> Why is the guest list missing a corner?</p><p><strong>Moth:</strong> I was checking the paper quality.</p><p><strong>Dispatch:</strong> And the other three corners?</p><p><strong>Moth:</strong> I’m very thorough.</p></details>
-      <details><summary>How to dry your wings after rain</summary><p>Find a dry windowsill, give your wings a little shake, and wait for the glitter to settle before you fold them. The fashion desk reminds readers that a hair ribbon doubles as a tiny clothesline.</p></details>
-    </section>
     <section class="fairy-proof" aria-labelledby="fairy-proof-title">
       <h3 id="fairy-proof-title">Editor’s desk</h3>
       <p>A moth nibbled the proof. Pick the right wording for each line before it goes to print.</p>
@@ -674,51 +693,68 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       </form>
       <p id="fairy-print-status" role="status"></p>
     </section>
-  </div>
 </section>
 <section hidden id="bramble-library" class="section woodland-page" aria-labelledby="bramble-library-title">
-  <a href="#woodland-directory">‹ Woodland directory</a>
-  <h2 id="bramble-library-title">Bramble Library</h2>
-  <p class="eyebrow">A quiet corner in Pink Clover Woods</p>
-  <p>Bramble Library keeps its books in a converted potting shed. The bottom shelves are reserved for readers under six inches tall.</p>
-  <article class="woodland-page-note">
-    <h3>From the return desk</h3>
-    <p>Books can be returned with a pressed leaf tucked inside. Please check for sleeping mice before closing the cover.</p>
-  </article>
-  <button type="button" data-dial-contact="0612">Open phone · 0612</button>
+  <header class="place-heading">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="0612">Open phone · 0612</button>
+    <h2 id="bramble-library-title">Bramble Library</h2>
+  </header>
+  <p>Choose a shelf to browse or take a seat at the study desk.</p>
+  <div class="bramble-room">
+    <a class="bramble-fixture" href="#bookshelf">
+      <span class="bramble-shelves" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>Fawn’s bookshelf</strong>
+    </a>
+    <a class="bramble-fixture" href="#study">
+      <span class="bramble-desk" aria-hidden="true"><span>📖</span></span>
+      <strong>Study desk</strong>
+    </a>
+    <a class="bramble-fixture" href="#bookshelf">
+      <span class="bramble-shelves bramble-shelves-alt" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong>Book reviews</strong>
+    </a>
+  </div>
+  <p class="bramble-desk-note">From the return desk · Please check for sleeping mice before closing a borrowed book.</p>
 </section>
 <section hidden id="petal-post" class="section woodland-page" aria-labelledby="petal-post-title">
-  <a href="#woodland-directory">‹ Woodland directory</a>
-  <h2 id="petal-post-title">Petal Post Office</h2>
-  <p class="eyebrow">Letters and parcels</p>
-  <p>Petal Post sorts woodland mail beneath a big mushroom. Butterflies deliver letters and beetles handle the heavier parcels.</p>
-  <article class="woodland-page-note">
-    <h3>Today’s collection</h3>
-    <p>There’s a leaf-wrapped parcel waiting for Fawn. It chirps every time the postmaster moves it.</p>
-  </article>
-  <button type="button" data-dial-contact="0735">Open phone · 0735</button>
+  <header class="place-heading">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="0735">Open phone · 0735</button>
+    <h2 id="petal-post-title">Petal Post Office</h2>
+  </header>
+  <div class="petal-counter">
+    <span aria-hidden="true">✉</span>
+    <div><h3>At the collection counter</h3><p>There’s a leaf-wrapped parcel waiting for Fawn. It chirps every time the postmaster moves it.</p></div>
+  </div>
 </section>
 <section hidden id="thimble-and-bow" class="section woodland-page" aria-labelledby="thimble-and-bow-title">
-  <a href="#woodland-directory">‹ Woodland directory</a>
-  <h2 id="thimble-and-bow-title">Thimble &amp; Bow Tailors</h2>
-  <p class="eyebrow">Little alterations and ribbon fittings</p>
-  <p>The tailors specialize in ribbon repairs, mended hems, and pockets deep enough to carry two biscuits.</p>
-  <article class="woodland-page-note">
-    <h3>In the window</h3>
-    <p>A blush-pink cape with a cream ribbon is ready for its first fitting.</p>
-  </article>
-  <button type="button" data-dial-contact="0528">Open phone · 0528</button>
+  <header class="place-heading">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="0528">Open phone · 0528</button>
+    <h2 id="thimble-and-bow-title">Thimble &amp; Bow Tailors</h2>
+  </header>
+  <div class="tailor-awning" aria-hidden="true"></div>
+  <div class="tailor-window">
+    <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285">
+    <div><h3>The fitting room</h3><p>Try pieces on the mannequin, style a look, and save an outfit.</p></div>
+  </div>
+  <p><a href="https://mlenamcintosh-png.github.io/ribbon-and-fawn/#dressing-room" target="_blank" rel="noopener">Open the full dressing room in a new tab</a></p>
+  <iframe class="tailor-frame" id="tailor-wardrobe" title="Ribbon &amp; Fawn mannequin and wardrobe" data-src="/ribbon-and-fawn/#dressing-room"></iframe>
 </section>
 <section hidden id="firefly-weather" class="section woodland-page" aria-labelledby="firefly-weather-title">
-  <a href="#woodland-directory">‹ Woodland directory</a>
-  <h2 id="firefly-weather-title">Firefly Weather Desk</h2>
-  <p class="eyebrow">A fictional woodland forecast</p>
-  <p>The fireflies keep watch from the tallest fern and send little weather reports back to the woods.</p>
-  <article class="woodland-page-note">
-    <h3>Tonight in the woods</h3>
-    <p>Light mist near the ferns, moonlight after dusk, and a good chance of fireflies by the pond.</p>
-  </article>
-  <button type="button" data-dial-contact="0903">Open phone · 0903</button>
+  <header class="place-heading">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="0903">Open phone · 0903</button>
+    <h2 id="firefly-weather-title">Firefly Weather Desk</h2>
+  </header>
+  <div class="firefly-card">
+    <h3>Bridgetown, Barbados · 5-day forecast</h3>
+    <p id="firefly-weather-status" role="status"></p>
+    <ul id="firefly-forecast" class="firefly-forecast"></ul>
+    <button type="button" id="firefly-refresh">Refresh forecast</button>
+    <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
+  </div>
 </section>
 </main>
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
@@ -835,6 +871,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 </script>
 </body>
 </html>
+
 
 
 
