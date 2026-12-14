@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="style.css?v=bedroom-1">
 <link rel="stylesheet" href="lace.css?v=furniture-1">
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
-<script src="published.js?v=bedroom-1" defer></script>
+<script src="mood-log.js?v=1" defer></script>
+<script src="bakery-recipes.js?v=1" defer></script>
+<script src="published.js?v=moonbeam-1" defer></script>
 <script src="blog.js?v=bedroom-1" defer></script>
-<script src="room.js?v=mood-grid-1" defer></script>
+<script src="room.js?v=moonbeam-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap&amp;text=Fawn">
 <style>
 
@@ -311,6 +313,29 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .mood-year {display:flex;align-items:center;gap:.5rem;margin:0 0 .75rem}
 .mood-year button {padding:.25rem .6rem}
 @media(max-width:680px) {.mood-sheet {grid-template-columns:1fr}.mood-side {grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}}
+
+#recipes .bakery-list .collection-card {background:#fff9f2;border-color:#dcb6c6;text-align:left}
+#recipes .bakery-list .collection-card span {font-weight:700}
+#collection-dialog.bakery-dialog {width:min(94vw,46rem);max-width:46rem;background:#faf7ee;color:#4b3740}
+.bakery-dialog #collection-title {margin:1.6rem 0 .65rem;border:1px solid #9c7e88;padding:.65rem 1rem;border-radius:.25rem}
+.bakery-card {position:relative}
+.bakery-whisk {position:absolute;top:0;left:.4rem;width:auto;height:clamp(2rem,10vw,5.5rem);mix-blend-mode:multiply}
+.bakery-bunny {display:block;width:min(65%,16rem);height:auto;margin:0 0 .5rem auto;mix-blend-mode:multiply}
+.bakery-card-heading {display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.bakery-card-heading p {margin:0}
+.bakery-difficulty {display:grid;text-align:right;color:#79475d}
+.bakery-difficulty span {letter-spacing:.08em}
+.bakery-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.65rem;margin:1rem 0}
+.bakery-stats div {border-bottom:1px solid #9c7e88;padding:.15rem 0}
+.bakery-stats dt {font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.bakery-stats dd {margin:0}
+.bakery-columns {display:grid;grid-template-columns:2fr 3fr;gap:1.2rem}
+.bakery-columns h3 {margin:.25rem 0;font-family:Georgia,serif;font-style:italic}
+.bakery-columns ul,.bakery-columns ol {margin:.35rem 0;padding-left:1.2rem}
+.bakery-columns li {padding:.3rem 0;border-bottom:1px dotted #ba9ca6}
+.bakery-note {margin-top:1rem;border:1px solid #9c7e88;border-radius:.35rem;padding:.65rem;background:#f9e9ed}
+.bakery-note h4,.bakery-note p {margin:.15rem 0}
+@media(max-width:520px) {.bakery-columns {grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -404,7 +429,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </div>
   </div>
 </section>
-<section hidden id="recipes" class="section" aria-labelledby="recipe-title"><div class="section-head"><h2 id="recipe-title">Recipe book</h2><button type="button" data-owner-only hidden data-add="recipes">Add a recipe</button></div><div id="recipes-list" class="collection"></div></section>
+<section hidden id="recipes" class="section" aria-labelledby="recipe-title"><div class="section-head"><h2 id="recipe-title">Moonbeam Bakery</h2><button type="button" data-owner-only hidden data-add="recipes">Add a recipe</button></div><p>Pick a recipe card from the bakery counter.</p><div id="recipes-list" class="collection bakery-list"></div></section>
 <section hidden id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list"></div></section>
 <section hidden id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
 <section hidden id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>

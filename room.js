@@ -133,7 +133,7 @@ function renderMoodSheet(container, items) {
   const key = element('ul', '', 'mood-key');
   for (const mood of Object.keys(moodKey)) {
     const swatch = element('span', '', 'mood-swatch');
-    swatch.textContent = moodColor(swatch, mood);
+    moodColor(swatch, mood);
     swatch.setAttribute('aria-hidden', 'true');
     const entry = element('li', '');
     entry.append(swatch, element('span', mood));
@@ -216,7 +216,7 @@ function renderCollection(key) {
     const button = element('button', '', 'collection-card');
     button.type = 'button';
     const detail = {
-      recipes: 'Open recipe',
+      recipes: item.category || 'Open recipe',
       study: item.finished ? 'Complete' : item.subject || 'To study',
       bookshelf: [item.author, item.rating ? item.rating + '/5 stars' : 'Unrated'].filter(Boolean).join(' · ')
     }[key];
@@ -247,16 +247,69 @@ function ratingField(value) {
   return fieldset;
 }
 
+function renderBakeryCard(item) {
+  const card = element('article', '', 'bakery-card');
+  const art = document.createElement('img');
+  art.src = 'decor/recipe-bunny.webp';
+  art.alt = '';
+  art.className = 'bakery-bunny';
+  const header = element('div', '', 'bakery-card-heading');
+  header.append(element('p', 'Moonbeam Bakery', 'eyebrow'));
+  if (item.difficulty) {
+    const dots = element('span', '●'.repeat(item.difficulty) + '○'.repeat(5 - item.difficulty));
+    dots.setAttribute('aria-hidden', 'true');
+    const difficulty = element('p', '', 'bakery-difficulty');
+    difficulty.append(dots, element('small', 'Difficulty ' + item.difficulty + '/5'));
+    header.append(difficulty);
+  }
+  const stats = element('dl', '', 'bakery-stats');
+  for (const [label, value] of [
+    ['Category', item.category], ['Prep time', item.prep], ['Cook time', item.cook], ['Makes', item.yield]
+  ]) {
+    if (!value) continue;
+    const pair = element('div', '');
+    pair.append(element('dt', label), element('dd', value));
+    stats.append(pair);
+  }
+  const columns = element('div', '', 'bakery-columns');
+  for (const [label, value, listType] of [
+    ['Ingredients', item.ingredients, 'ul'], ['Directions', item.directions, 'ol']
+  ]) {
+    const section = element('section', '');
+    const list = element(listType, '');
+    for (const line of (value || '').split('\n').filter(Boolean)) list.append(element('li', line));
+    section.append(element('h3', label), list);
+    if (label === 'Ingredients' && item.note) {
+      const note = element('aside', '', 'bakery-note');
+      note.append(element('h4', 'Baker’s note'), element('p', item.note));
+      section.append(note);
+    }
+    columns.append(section);
+  }
+  const whisk = document.createElement('img');
+  whisk.src = 'decor/recipe-whisk.webp';
+  whisk.alt = '';
+  whisk.className = 'bakery-whisk';
+  card.append(whisk, art, header, stats, columns);
+  return card;
+}
+
 function openCollection(key, item, selectedDate) {
   currentCollection = key;
   currentId = item?.id;
   const config = collections[key];
   byId('collection-title').textContent = item ? item.title : 'Add a ' + config.singular;
   collectionFields.replaceChildren();
+  collectionDialog.classList.toggle('bakery-dialog', key === 'recipes' && !ownerPreview);
   collectionStatus.textContent = '';
   removeItem.hidden = !ownerPreview || !item;
   if (!ownerPreview) {
     if (!item) return;
+    if (key === 'recipes') {
+      collectionFields.append(renderBakeryCard(item));
+      collectionDialog.showModal();
+      return;
+    }
     const details = element('dl', '', 'collection-read');
     for (const [name, caption] of config.fields) {
       if (name === 'title' || !item[name]) continue;
