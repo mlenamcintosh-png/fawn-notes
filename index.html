@@ -9,10 +9,10 @@
 <link rel="stylesheet" href="lace.css?v=furniture-1">
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
 <script src="mood-log.js?v=1" defer></script>
-<script src="bakery-recipes.js?v=1" defer></script>
+<script src="bakery-recipes.js?v=2" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
 <script src="blog.js?v=bedroom-1" defer></script>
-<script src="room.js?v=moonbeam-1" defer></script>
+<script src="room.js?v=moonbeam-index-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap&amp;text=Fawn">
 <style>
 
@@ -314,8 +314,25 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .mood-year button {padding:.25rem .6rem}
 @media(max-width:680px) {.mood-sheet {grid-template-columns:1fr}.mood-side {grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}}
 
-#recipes .bakery-list .collection-card {background:#fff9f2;border-color:#dcb6c6;text-align:left}
-#recipes .bakery-list .collection-card span {font-weight:700}
+#recipes {position:relative;overflow:hidden;padding-top:clamp(2rem,4vw,3rem)}
+#recipes::before {content:"";position:absolute;inset:0 0 auto;height:24px;background:white;mask:url("decor/header-lace.webp") repeat-x left top / auto 24px;pointer-events:none}
+.bakery-heading {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:1rem}
+.bakery-heading h2 {margin:0;display:flex;align-items:center;gap:.45rem}
+.bakery-heading .fawn-bow {flex:none;width:2.8rem}
+.bakery-search {width:min(100%,17rem);margin:0}
+.bakery-layout {display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(.7rem,3vw,1.5rem);align-items:start}
+.bakery-index {display:grid;gap:.3rem;padding:.55rem;background:#fff;border:1px solid #e7b9ce;border-radius:.9rem;text-align:center}
+.bakery-index > div {display:grid;grid-template-columns:repeat(2,1fr);gap:.2rem}
+.bakery-index button {padding:.22rem .35rem;min-width:1.55rem;font-size:.8rem;border-radius:.45rem;background:#fff0f7;color:#743551}
+.bakery-index button[aria-pressed="true"] {background:#854263;color:#fff}
+.bakery-index button:disabled {opacity:.4}
+.bakery-list {grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));align-items:stretch}
+#recipes .bakery-list .collection-card {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.35rem;padding:.45rem .45rem .75rem;background:#fbe0ec;border-color:#dcb6c6;text-align:center}
+#recipes .bakery-list .collection-card span {font-weight:700;font-size:1rem;padding-inline:.2rem}
+.bakery-tile-photo {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.65rem;background:#f8cfdf}
+.bakery-corner-photo {display:block;width:min(100%,10rem);aspect-ratio:1;object-fit:cover;border-radius:1rem;margin:1rem 0 0 auto}
+@media(max-width:450px) {.bakery-index {padding:.3rem}.bakery-index > div {grid-template-columns:1fr}.bakery-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}}
+
 #collection-dialog.bakery-dialog {width:min(94vw,46rem);max-width:46rem;background:#faf7ee;color:#4b3740}
 .bakery-dialog #collection-title {margin:1.6rem 0 .65rem;border:1px solid #9c7e88;padding:.65rem 1rem;border-radius:.25rem}
 .bakery-card {position:relative}
@@ -429,7 +446,25 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </div>
   </div>
 </section>
-<section hidden id="recipes" class="section" aria-labelledby="recipe-title"><div class="section-head"><h2 id="recipe-title">Moonbeam Bakery</h2><button type="button" data-owner-only hidden data-add="recipes">Add a recipe</button></div><p>Pick a recipe card from the bakery counter.</p><div id="recipes-list" class="collection bakery-list"></div></section>
+<section hidden id="recipes" class="section" aria-labelledby="recipe-title">
+  <div class="bakery-heading">
+    <h2 id="recipe-title">Moonbeam Bakery <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"></h2>
+    <input id="bakery-search" class="bakery-search" type="search" placeholder="Search recipes" aria-label="Search recipes">
+    <button type="button" data-owner-only hidden data-add="recipes">Add a recipe</button>
+  </div>
+  <div class="bakery-layout">
+    <nav class="bakery-index" aria-label="Alphabetical recipe index">
+      <strong>A–Z</strong>
+      <button type="button" data-recipe-letter="" aria-pressed="true">All</button>
+      <div id="bakery-letters"></div>
+    </nav>
+    <div>
+      <p id="bakery-status" role="status" hidden></p>
+      <div id="recipes-list" class="collection bakery-list"></div>
+      <img class="bakery-corner-photo" src="decor/bakery-deer.webp" alt="A fawn wearing toast, with the caption I heard that you hungry" width="736" height="732" loading="lazy">
+    </div>
+  </div>
+</section>
 <section hidden id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list"></div></section>
 <section hidden id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
 <section hidden id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>

@@ -199,11 +199,78 @@ const removeItem = byId('collection-remove');
 let currentCollection;
 let currentId;
 
+const bakerySearch = byId('bakery-search');
+const bakeryLetters = byId('bakery-letters');
+const bakeryAll = document.querySelector('[data-recipe-letter]');
+let bakeryLetter = '';
+const recipeLetter = recipe => recipe.title.trim().charAt(0).toUpperCase();
+
+function renderBakery(container, items) {
+  const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title, 'en'));
+  const availableLetters = new Set(sorted.map(recipeLetter));
+  if (!availableLetters.has(bakeryLetter)) bakeryLetter = '';
+  bakeryAll.setAttribute('aria-pressed', String(!bakeryLetter));
+  for (const button of bakeryLetters.children) {
+    const letter = button.dataset.recipeLetter;
+    button.disabled = !availableLetters.has(letter);
+    button.setAttribute('aria-pressed', String(letter === bakeryLetter));
+  }
+
+  const words = bakerySearch.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const visible = sorted.filter(recipe => {
+    const searchable = [recipe.title, recipe.category, recipe.ingredients].join(' ').toLowerCase();
+    return (!bakeryLetter || recipeLetter(recipe) === bakeryLetter)
+      && words.every(word => searchable.includes(word));
+  });
+  const status = byId('bakery-status');
+  status.hidden = Boolean(visible.length);
+  status.textContent = visible.length ? '' : 'No recipes found. Try another search or letter.';
+  for (const recipe of visible) {
+    const card = element('button', '', 'collection-card');
+    card.type = 'button';
+    if (recipe.photo) {
+      const image = document.createElement('img');
+      image.className = 'bakery-tile-photo';
+      image.src = 'decor/' + recipe.photo;
+      image.alt = '';
+      image.width = 480;
+      image.height = 360;
+      image.loading = 'lazy';
+      card.append(image);
+    }
+    card.append(element('span', recipe.title));
+    card.addEventListener('click', () => openCollection('recipes', recipe));
+    container.append(card);
+  }
+}
+
+for (const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+  const button = element('button', letter);
+  button.type = 'button';
+  button.dataset.recipeLetter = letter;
+  bakeryLetters.append(button);
+}
+byId('recipes').querySelector('.bakery-index').addEventListener('click', event => {
+  const button = event.target.closest('[data-recipe-letter]');
+  if (!button) return;
+  bakeryLetter = button.dataset.recipeLetter;
+  bakerySearch.value = '';
+  renderCollection('recipes');
+});
+bakerySearch.addEventListener('input', () => {
+  bakeryLetter = '';
+  renderCollection('recipes');
+});
+
 function renderCollection(key) {
   const config = collections[key];
   const container = byId(key + '-list');
   const items = readRoom(key, publishedFawn[key]);
   container.replaceChildren();
+  if (key === 'recipes') {
+    renderBakery(container, items);
+    return;
+  }
   if (key === 'moods') {
     renderMoodSheet(container, items);
     return;
@@ -216,7 +283,6 @@ function renderCollection(key) {
     const button = element('button', '', 'collection-card');
     button.type = 'button';
     const detail = {
-      recipes: item.category || 'Open recipe',
       study: item.finished ? 'Complete' : item.subject || 'To study',
       bookshelf: [item.author, item.rating ? item.rating + '/5 stars' : 'Unrated'].filter(Boolean).join(' · ')
     }[key];
@@ -291,6 +357,11 @@ function renderBakeryCard(item) {
   whisk.alt = '';
   whisk.className = 'bakery-whisk';
   card.append(whisk, art, header, stats, columns);
+  if (item.photoCredit) {
+    const credit = element('a', 'Photo source');
+    credit.href = item.photoCredit;
+    card.append(credit);
+  }
   return card;
 }
 
