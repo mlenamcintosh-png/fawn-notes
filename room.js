@@ -298,7 +298,37 @@ function ratingField(value) {
   const row = element('div', '', 'rating');
   for (let i = 1; i <= 5; i++) {
     const label = element('label', '');
-    const radio = document.createElement('input');
+    const pixelRoom = byId('pixel-room');
+const decorateRoom = byId('decorate-room');
+const decorOptions = byId('room-decor-options');
+const decorStatus = byId('room-decor-status');
+const decorFields = ['theme', 'layout', 'rug'].map(name => [name, byId('room-' + name)]);
+const savedDecor = readRoom('decor', {}) || {};
+
+for (const [name, field] of decorFields) {
+  if ([...field.options].some(option => option.value === savedDecor[name])) field.value = savedDecor[name];
+}
+function applyDecor() {
+  for (const [name, field] of decorFields) pixelRoom.dataset[name] = field.value;
+  pixelRoom.querySelector('.pixel-rug').hidden = pixelRoom.dataset.rug === 'none';
+}
+function saveDecor() {
+  applyDecor();
+  const decor = Object.fromEntries(decorFields.map(([name, field]) => [name, field.value]));
+  if (saveRoom('decor', decor, decorStatus)) decorStatus.textContent = 'Decor saved in this browser.';
+}
+decorateRoom.addEventListener('click', () => {
+  decorOptions.hidden = !decorOptions.hidden;
+  decorateRoom.setAttribute('aria-expanded', String(!decorOptions.hidden));
+});
+for (const [, field] of decorFields) field.addEventListener('change', saveDecor);
+byId('reset-room-decor').addEventListener('click', () => {
+  for (const [, field] of decorFields) field.selectedIndex = 0;
+  saveDecor();
+});
+applyDecor();
+
+const radio = document.createElement('input');
     radio.type = 'radio';
     radio.name = 'rating';
     radio.value = i;
@@ -667,4 +697,5 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+
 
