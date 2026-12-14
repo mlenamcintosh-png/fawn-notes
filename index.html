@@ -13,7 +13,7 @@
 <script src="published.js?v=moonbeam-1" defer></script>
 <script src="blog.js?v=bedroom-1" defer></script>
 <script src="room.js?v=blank-bedroom-1" defer></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap&amp;text=Fawn">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
 .welcome-dialog {width:min(92vw,34rem);border:5px double #bd7898;background-color:#f9dce9;background-image:repeating-linear-gradient(0deg,#fff6 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,#fff8 0 12px,transparent 12px 24px)}
@@ -396,6 +396,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="rescue-clinic.js?v=1" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=1" defer></script>
+<link rel="stylesheet" href="my-space.css?v=1">
+<script type="module" src="my-space.js?v=1"></script>
 </head>
 <body>
 <header class="masthead">
@@ -409,7 +411,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <a href="#thimble-and-bow">Thimble &amp; Bow</a>
     <a href="#firefly-weather">Firefly Weather</a>
   </nav>
-  <div class="header-tools"><button id="write" type="button" data-owner-only hidden>Write a note</button><button id="settings-button" type="button">Settings</button></div>
+  <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button><a id="space-nav" href="#my-space" hidden>My Space</a><button id="write" type="button" data-owner-only hidden>Write a note</button><button id="settings-button" type="button">Settings</button></div>
 </header>
 <aside id="woodland-job-alert" class="woodland-job-alert" hidden>
   <span id="woodland-job-alert-text" role="status"></span>
@@ -756,6 +758,76 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
   </div>
 </section>
+<section hidden id="my-space" class="section resident-space" aria-labelledby="my-space-title">
+  <h2 id="my-space-title">My Space</h2>
+  <div id="space-private" hidden>
+    <button type="button" id="space-signout">Sign out</button>
+    <div class="resident-grid">
+      <section class="resident-panel" aria-labelledby="resident-heading">
+        <h3 id="resident-heading">Your Resident ID</h3>
+        <div id="resident-id-card" class="resident-id-card" hidden>
+          <div id="resident-id-front">
+            <img id="resident-avatar" alt="Your animal portrait" hidden>
+            <strong id="resident-name"></strong>
+            <p id="resident-description"></p>
+            <p>Home · Pink Clover Woods</p>
+            <p id="resident-number"></p>
+            <button type="button" id="resident-chip" aria-expanded="false">▦ Tap chip</button>
+            <p id="resident-chip-code" hidden></p>
+            <p class="resident-signature" id="resident-signature"></p>
+          </div>
+          <div id="resident-id-back" hidden>
+            <canvas id="resident-barcode" width="440" height="62" role="img" aria-label="Resident barcode"></canvas>
+            <p id="resident-barcode-number"></p>
+          </div>
+          <button type="button" id="resident-flip">Flip ID card</button>
+        </div>
+        <form id="resident-form" hidden>
+          <p>Use a fictional name and birthday for your animal character.</p>
+          <label>Woodland name <input name="display_name" maxlength="32" required></label>
+          <label>Animal <input name="animal" maxlength="30" placeholder="Rabbit, fawn, field mouse…" required></label>
+          <div class="resident-birthday">
+            <label>Birth month <select name="birth_month"><option value="">Choose a month</option></select></label>
+            <label>Birth year <input name="birth_year" type="number" min="1900" max="2099" value="2024" required></label>
+          </div>
+          <label>Sex <select name="sex"><option>Unspecified</option><option>Female</option><option>Male</option></select></label>
+          <label>Animal portrait <input name="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <label>Choose a woodland phone number <input name="phone_number" inputmode="numeric" pattern="7[1-9][0-9]{6}" maxlength="8" placeholder="Leave blank to get a number" aria-describedby="resident-phone-hint"></label>
+          <small id="resident-phone-hint">Custom numbers have eight digits and start with 71–79.</small>
+          <button type="submit" class="primary">Save Resident ID</button>
+        </form>
+      </section>
+      <div id="resident-tools" hidden>
+        <section class="resident-panel" aria-labelledby="resident-post-title">
+          <h3 id="resident-post-title">Petal Post Office</h3>
+          <form id="resident-letter">
+            <label>To Resident ID <input name="address" placeholder="PCW-00000001" maxlength="12" required></label>
+            <label>Subject <input name="subject" maxlength="100"></label>
+            <label>Letter <textarea name="body" rows="3" maxlength="2000" required></textarea></label>
+            <button type="submit" class="primary">Send letter</button>
+          </form>
+          <h4>Letters</h4>
+          <div id="resident-letter-list"></div>
+        </section>
+        <section class="resident-panel resident-phone" aria-labelledby="resident-phone-title">
+          <h3 id="resident-phone-title">Your woodland phone</h3>
+          <p id="resident-phone-number"></p>
+          <details open>
+            <summary>✉ Messages</summary>
+            <label>Conversation <select id="resident-conversations"><option value="">New chat</option></select></label>
+            <div id="resident-text-list"></div>
+            <form id="resident-text">
+              <label>To woodland number <input name="address" inputmode="numeric" pattern="7[0-9]{7}" maxlength="8" required></label>
+              <label>Text <textarea name="body" rows="2" maxlength="2000" required></textarea></label>
+              <button type="submit" class="primary">Send text</button>
+            </form>
+          </details>
+        </section>
+      </div>
+    </div>
+  </div>
+  <p id="space-status" role="status"></p>
+</section>
 </main>
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
 <dialog id="reader"><article><form method="dialog" class="close"><button aria-label="Close entry">×</button></form><p class="eyebrow" id="read-category"></p><h2 id="read-title"></h2><div id="read-body"></div><button type="button" id="edit" hidden>Edit note</button></article></dialog>
@@ -869,8 +941,19 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   });
 })();
 </script>
+<dialog id="space-auth" aria-labelledby="space-auth-title">
+  <form method="dialog" class="close"><button aria-label="Close sign-in">×</button></form>
+  <h2 id="space-auth-title">Sign in to My Space</h2>
+  <p>Enter your email to receive a sign-in link. Your woodland character uses a separate, fictional name.</p>
+  <form id="space-auth-form">
+    <label>Email <input type="email" name="email" maxlength="254" autocomplete="email" required></label>
+    <button type="submit" class="primary">Email me a sign-in link</button>
+  </form>
+  <p id="space-auth-status" role="status"></p>
+</dialog>
 </body>
 </html>
+
 
 
 

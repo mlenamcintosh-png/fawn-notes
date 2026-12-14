@@ -1,0 +1,22 @@
+.resident-space {max-width:60rem}
+.resident-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin-top:.8rem;align-items:start}
+.resident-panel {background:#fff5fa;border:1px solid #e2b3cb;border-radius:.85rem;padding:.85rem;margin-bottom:.85rem}
+.resident-panel h3 {margin:0 0 .6rem}
+.resident-panel form {display:grid;gap:.45rem}
+.resident-panel form label {display:grid;gap:.2rem}
+.resident-panel textarea,.resident-panel select {width:100%}
+.resident-birthday {display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.resident-id-card {border:3px double #bd7a9e;border-radius:.8rem;background:#fae0ed;padding:.75rem;margin-bottom:.7rem;min-height:10rem;overflow-wrap:anywhere}
+.resident-id-card p {margin:.25rem 0}
+#resident-avatar {float:left;width:5rem;aspect-ratio:1;object-fit:cover;border-radius:.45rem;margin:0 .55rem .45rem 0}
+.resident-signature {font:400 2rem/1.2 "Pinyon Script","Segoe Script",cursive}
+#resident-id-back {text-align:center}
+#resident-barcode {width:min(100%,22rem);height:auto;display:block;margin:.5rem auto;background:#fff}
+#resident-flip {display:block;clear:both;margin-top:.55rem}
+.resident-phone {border:5px double #c881aa;background:#ffeaf5}
+.resident-panel details {margin:.4rem 0}
+.resident-panel summary {cursor:pointer;font-weight:700}
+#resident-text-list,#resident-letter-list {max-height:18rem;overflow:auto}
+.resident-message {margin:.35rem 0;padding:.45rem .6rem;background:#fff;border:1px solid #ead0dd;border-radius:.65rem;overflow-wrap:anywhere}
+.resident-message[data-sent] {background:#f8dfed}
+.resident-message p {margin:.3rem 0;white-space:pre-wrap}
