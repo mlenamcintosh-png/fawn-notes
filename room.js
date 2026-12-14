@@ -64,12 +64,125 @@ const today = () => {
   return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
     .map(part => String(part).padStart(2, '0')).join('-');
 };
+const moodKey = {
+  Amazing: ['✦', '#f4b9d0'],
+  Good: ['☺', '#f7d7a8'],
+  Okay: ['•', '#f5e9b6'],
+  Sad: ['☂', '#cbdcf2'],
+  Stressed: ['!', '#f2c4bc'],
+  Overwhelmed: ['≈', '#e1c7e6'],
+  Calm: ['☾', '#cee7d7'],
+  Tired: ['z', '#ddd5ee'],
+  Grateful: ['♡', '#f9dce8']
+};
+const legacyMoods = { Happy: 'Good', Excited: 'Amazing' };
+let moodYear = Number(new Intl.DateTimeFormat('en', {
+  year: 'numeric', timeZone: 'America/Barbados'
+}).format());
+const moodDateLabel = new Intl.DateTimeFormat('en', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+});
+
+function moodColor(node, mood) {
+  const [symbol, color] = moodKey[legacyMoods[mood] || mood] || ['•', '#eee0e7'];
+  node.style.setProperty('--mood-color', color);
+  return symbol;
+}
+
+function renderMoodSheet(container, items) {
+  const dates = new Map();
+  for (const item of items) if (!dates.has(item.date)) dates.set(item.date, item);
+  const years = element('div', '', 'mood-year');
+  const year = element('strong', String(moodYear));
+  year.setAttribute('aria-live', 'polite');
+  for (const [offset, label, arrow] of [[-1, 'Previous year', '‹'], [1, 'Next year', '›']]) {
+    const button = element('button', arrow);
+    button.type = 'button';
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', () => {
+      moodYear += offset;
+      renderCollection('moods');
+      container.querySelector('[aria-label="' + label + '"]').focus();
+    });
+    years.append(button);
+    if (offset === -1) years.append(year);
+  }
+
+  const sheet = element('div', '', 'mood-sheet');
+  const scroll = element('div', '', 'mood-scroll');
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', 'Yearly mood grid');
+  const table = element('table', '', 'mood-table');
+  table.setAttribute('aria-label', 'Mood tracker for ' + moodYear);
+  const datesRow = table.createTHead().insertRow();
+  const dayHeading = element('th', 'Day');
+  dayHeading.scope = 'col';
+  datesRow.append(dayHeading);
+  const monthFormat = new Intl.DateTimeFormat('en', {month: 'short', timeZone: 'UTC'});
+  const months = Array.from({length: 12}, (_, month) => {
+    const name = monthFormat.format(new Date(Date.UTC(moodYear, month, 1)));
+    const heading = element('th', name);
+    heading.scope = 'col';
+    datesRow.append(heading);
+    return new Date(Date.UTC(moodYear, month + 1, 0)).getUTCDate();
+  });
+
+  const side = element('aside', '', 'mood-side');
+  const legend = element('section', '', 'mood-panel');
+  const key = element('ul', '', 'mood-key');
+  for (const mood of Object.keys(moodKey)) {
+    const swatch = element('span', '', 'mood-swatch');
+    swatch.textContent = moodColor(swatch, mood);
+    swatch.setAttribute('aria-hidden', 'true');
+    const entry = element('li', '');
+    entry.append(swatch, element('span', mood));
+    key.append(entry);
+  }
+  legend.append(element('h3', 'Mood key'), key);
+  const notes = element('section', '', 'mood-panel');
+  const noteText = element('p', 'Select a marked day to read Fawn’s note.', 'mood-notes');
+  noteText.setAttribute('aria-live', 'polite');
+  notes.append(element('h3', 'Notes'), noteText);
+  side.append(legend, notes);
+
+  const body = table.createTBody();
+  for (let day = 1; day <= 31; day++) {
+    const row = body.insertRow();
+    const label = element('th', String(day));
+    label.scope = 'row';
+    row.append(label);
+    months.forEach((lastDay, month) => {
+      const cell = row.insertCell();
+      if (day > lastDay) {
+        cell.className = 'invalid';
+        return;
+      }
+      const date = [moodYear, month + 1, day].map(part => String(part).padStart(2, '0')).join('-');
+      const item = dates.get(date);
+      if (!item && !ownerPreview) return;
+      const button = element('button', item ? moodColor(cell, item.title) : '');
+      button.type = 'button';
+      const label = moodDateLabel.format(new Date(date + 'T00:00:00Z'));
+      button.setAttribute('aria-label', label + (item ? ', ' + item.title : ', log a mood'));
+      button.addEventListener('click', () => {
+        if (ownerPreview) openCollection('moods', item, date);
+        else noteText.textContent = label + ' · ' + item.title + '\n' + (item.note || 'No note for this day.');
+      });
+      cell.append(button);
+    });
+  }
+  scroll.append(table);
+  sheet.append(scroll, side);
+  container.append(years, sheet);
+}
+
 const collections = {
   recipes: {singular:'recipe', empty:'Your recipe book is ready for its first recipe.', fields:[
     ['title','Recipe name','text',true], ['ingredients','Ingredients','textarea',true], ['directions','Directions','textarea',true]
   ]},
   moods: {singular:'mood', empty:'Your logged moods will appear here.', fields:[
-    ['title','Mood','select',['Happy','Calm','Tired','Sad','Stressed','Excited']], ['date','Date','date',true], ['note','What was on your mind?','textarea']
+    ['title','Mood','select',Object.keys(moodKey)], ['date','Date','date',true], ['note','What was on your mind?','textarea']
   ]},
   study: {singular:'study task', empty:'Add something you want to study at your desk.', fields:[
     ['title','Task','text',true], ['subject','Subject','text'], ['note','Notes','textarea'], ['finished','Mark as complete','checkbox']
@@ -91,6 +204,10 @@ function renderCollection(key) {
   const container = byId(key + '-list');
   const items = readRoom(key, publishedFawn[key]);
   container.replaceChildren();
+  if (key === 'moods') {
+    renderMoodSheet(container, items);
+    return;
+  }
   if (!items.length) {
     container.append(element('p', config.empty));
     return;
@@ -100,7 +217,6 @@ function renderCollection(key) {
     button.type = 'button';
     const detail = {
       recipes: 'Open recipe',
-      moods: item.date,
       study: item.finished ? 'Complete' : item.subject || 'To study',
       bookshelf: [item.author, item.rating ? item.rating + '/5 stars' : 'Unrated'].filter(Boolean).join(' · ')
     }[key];
@@ -131,7 +247,7 @@ function ratingField(value) {
   return fieldset;
 }
 
-function openCollection(key, item) {
+function openCollection(key, item, selectedDate) {
   currentCollection = key;
   currentId = item?.id;
   const config = collections[key];
@@ -153,7 +269,7 @@ function openCollection(key, item) {
     return;
   }
   for (const [name, caption, type, option] of config.fields) {
-    const value = item?.[name] ?? (type === 'date' ? today() : '');
+    const value = item?.[name] ?? (type === 'date' ? selectedDate || today() : '');
     if (type === 'rating') {
       collectionFields.append(ratingField(value));
       continue;
@@ -162,7 +278,7 @@ function openCollection(key, item) {
     const input = document.createElement(type === 'select' || type === 'textarea' ? type : 'input');
     input.name = name;
     if (type === 'select') {
-      for (const choice of option) input.append(new Option(choice));
+      for (const choice of new Set([...option, ...(value ? [value] : [])])) input.append(new Option(choice));
       if (value) input.value = value;
     } else if (type === 'checkbox') {
       input.type = type;
@@ -427,3 +543,4 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+

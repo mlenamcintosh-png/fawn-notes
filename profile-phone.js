@@ -270,9 +270,14 @@ const galleryTitle = document.getElementById('fawn-gallery-title');
 const galleryContent = document.getElementById('fawn-gallery-content');
 const galleryBack = document.getElementById('fawn-gallery-back');
 const galleryAlbums = {
-  'Fawn': [['fawn-portrait.webp','Fawn in the wildflowers']],
-  'Woodland sketches': [['woodland-deer-stamp.webp','A resting deer and stars']],
-  'Sweet treats': [['app-cake.webp','Strawberry cake'],['cupcake-widget.webp','Bow cupcake'],['dessert-widget.webp','Pink-glazed dessert'],['cocoa-calendar.webp','A cup of woodland cocoa']]
+  Fawn: [
+    ['fawn-portrait.webp', 'Fawn in the wildflowers'],
+    ['fawn-closeup.webp', 'A cheeky close-up'],
+    ['fawn-laptop.webp', 'Study time in the grass'],
+    ['fawn-roadtrip.webp', 'Fawn’s iced drink road trip'],
+    ['fawn-soup.webp', 'I feel like soup']
+  ],
+  'Sweet treats': []
 };
 let lastAlbumButton;
 
@@ -286,6 +291,9 @@ function showGalleryAlbum(name) {
   galleryTitle.textContent = name;
   galleryBack.hidden = false;
   galleryContent.replaceChildren();
+  if (!galleryAlbums[name].length) {
+    galleryContent.append(element('p', 'No photos yet.'));
+  }
   for (const photo of galleryAlbums[name]) {
     const figure = document.createElement('figure');
     const caption = document.createElement('figcaption');
@@ -306,7 +314,10 @@ function showGalleryAlbums(focusName) {
     label.textContent = name;
     const count = document.createElement('small');
     count.textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
-    button.append(galleryImage(photos[0], true), label, count);
+    const cover = photos.length ? galleryImage(photos[0], true) : element('span', '♡', 'empty-album');
+    cover.classList.add('album-cover');
+    cover.setAttribute('aria-hidden', 'true');
+    button.append(cover, label, count);
     button.addEventListener('click', () => {
       lastAlbumButton = name;
       showGalleryAlbum(name);
@@ -320,3 +331,4 @@ document.getElementById('fawn-gallery-app').addEventListener('click', () => {
   gallery.showModal();
 });
 galleryBack.addEventListener('click', () => showGalleryAlbums(lastAlbumButton));
+
