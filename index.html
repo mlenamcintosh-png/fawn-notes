@@ -84,27 +84,6 @@ html[data-soft-patterns] .scrapbook-portrait {background:#fff1f8}
 .profile-notes p {margin:.4rem 0 0}
 .profile-phone {max-width:24rem;width:100%;margin:auto;color:#69334e}
 .profile-phone-top {padding:.75rem;background:linear-gradient(135deg,#fbddec,#f3aecd);border:2px solid #bd759d;border-radius:1.35rem 1.35rem .65rem .65rem;text-align:center;box-shadow:inset 0 0 0 3px #fff5}
-.profile-phone-apps {position:relative;border:0;min-width:0;margin:0;padding:0}
-.profile-phone-apps legend {font-size:.86rem;margin:auto auto .45rem}
-.profile-phone-apps input {position:absolute;width:1px;height:1px;opacity:0}
-.profile-phone-keys {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem}
-.profile-phone-keys label {display:grid;place-content:center;min-height:2.9rem;padding:.15rem .05rem;background:#fff5fb;border:1px solid #c78bac;border-radius:.5rem;cursor:pointer;font-size:.76rem}
-.profile-phone-screen {margin-top:.6rem;padding:.7rem;background:#fff9fc;border:2px solid #b47599;border-radius:.6rem;text-align:left}
-.profile-phone-screen>div {display:none}
-.profile-phone-screen h4,.profile-phone-screen p {margin:0 0 .45rem}
-.profile-phone-screen a {color:#713650;text-decoration:underline}
-#fawn-app-books:checked~.profile-phone-screen .fawn-phone-books {display:block}
-#fawn-app-books:checked~.profile-phone-keys label[for="fawn-app-books"] {background:#f5c2dd;font-weight:700}
-#fawn-app-books:focus-visible~.profile-phone-keys label[for="fawn-app-books"] {outline:2px solid #69334e;outline-offset:2px}
-#fawn-app-journal:checked~.profile-phone-screen .fawn-phone-journal {display:block}
-#fawn-app-journal:checked~.profile-phone-keys label[for="fawn-app-journal"] {background:#f5c2dd;font-weight:700}
-#fawn-app-journal:focus-visible~.profile-phone-keys label[for="fawn-app-journal"] {outline:2px solid #69334e;outline-offset:2px}
-#fawn-app-kitchen:checked~.profile-phone-screen .fawn-phone-kitchen {display:block}
-#fawn-app-kitchen:checked~.profile-phone-keys label[for="fawn-app-kitchen"] {background:#f5c2dd;font-weight:700}
-#fawn-app-kitchen:focus-visible~.profile-phone-keys label[for="fawn-app-kitchen"] {outline:2px solid #69334e;outline-offset:2px}
-#fawn-app-room:checked~.profile-phone-screen .fawn-phone-room {display:block}
-#fawn-app-room:checked~.profile-phone-keys label[for="fawn-app-room"] {background:#f5c2dd;font-weight:700}
-#fawn-app-room:focus-visible~.profile-phone-keys label[for="fawn-app-room"] {outline:2px solid #69334e;outline-offset:2px}
 html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.profile-layout{grid-template-columns:1fr}}
 
@@ -125,17 +104,32 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .profile-phone {max-width:27rem;text-align:center}
 .profile-phone-top {position:relative;isolation:isolate;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .profile-phone-frame {display:block;width:100%;height:auto}
-.profile-phone-apps {
   box-sizing:border-box;position:absolute;inset:15.3% auto auto 12.56%;width:56.6%;height:54.5%;
   overflow:auto;overscroll-behavior:contain;padding:.35rem;background:#fff0f6;text-align:center;
   border-radius:0;color:#69334e;scrollbar-width:thin
 }
-.profile-phone-apps legend {float:left;width:100%;margin:.1rem 0 .3rem;font-size:.76rem}
-.profile-phone-keys {clear:both;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;padding:.2rem}
-.profile-phone-keys label {box-sizing:border-box;margin:0;line-height:1.15;min-height:2.75rem}
-.profile-phone-keys label span {font-size:.95rem}
-.profile-phone-screen {margin:.35rem .17rem .15rem;padding:.45rem;font-size:.82rem;line-height:1.35}
-.profile-phone-screen>div {overflow-wrap:anywhere}
+
+#profile .profile-layout {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.woodland-id-front.profile-id {grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;padding:.6rem .75rem;gap:.8rem}
+.woodland-id .profile-photo-placeholder,.woodland-id .profile-photo img {aspect-ratio:4/3}
+.woodland-id-signature {width:max-content;margin:.15rem .85rem .45rem auto;padding:0 .55rem .15rem;border-bottom:1px solid #c795b0;color:#75375a;font:italic 1.36rem "Segoe Script","Brush Script MT",Georgia,serif;transform:rotate(-5deg)}
+.woodland-id-back-marks {display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:.7rem 0}
+.woodland-id-stamp {display:grid;place-content:center;width:4rem;height:4rem;flex:none;border:3px double #b7749b;border-radius:50%;color:#963e70;font-size:.67rem;font-weight:700;transform:rotate(-10deg)}
+.woodland-id-barcode {margin:0;text-align:center;color:#69334e;font-size:.73rem;letter-spacing:.08em}
+.woodland-id-barcode img {display:block;width:min(100%,8rem);height:1.6rem;margin:0 auto .15rem}
+.fawn-device-screen {box-sizing:border-box;position:absolute;inset:15.3% auto auto 12.56%;width:56.6%;height:54.5%;overflow:auto;padding:.45rem;background:#fff0f6;text-align:center;color:#69334e;border-radius:.12rem;scrollbar-width:thin}
+.fawn-device-clock {display:grid;line-height:1.12;margin:.1rem 0 .4rem}
+#fawn-phone-time {font-size:clamp(.96rem,2.6vw,1.4rem);font-weight:700}
+#fawn-phone-date {font-size:.67rem}
+.fawn-lock-screen {display:grid;justify-items:center;gap:.5rem}
+.fawn-lock-screen img {width:60%;max-width:6.5rem;height:auto;mix-blend-mode:multiply}
+.fawn-device-screen button {cursor:pointer}
+.fawn-app-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem}
+.fawn-app-grid a,.fawn-app-grid button {display:grid;place-content:center;min-width:0;min-height:2.05rem;margin:0;padding:.1rem .05rem;border:1px solid #d8a6bf;border-radius:.35rem;background:#fff8fc;color:#69334e;text-decoration:none;font:600 clamp(.53rem,1.3vw,.69rem)/1.12 system-ui;overflow-wrap:anywhere}
+.fawn-app-grid span {font-size:.78rem}
+#fawn-lock,#fawn-unlock {margin:.28rem 0 0;padding:.17rem .4rem;font-size:.72rem}
+#fawn-phone-key {position:absolute;left:29.8%;top:79%;width:23%;height:16%;border:0;border-radius:50%;background:transparent;cursor:pointer}
+@media(max-width:660px) {#profile .profile-layout {grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -254,8 +248,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           </figure>
           <dl><dt>Name</dt><dd>Fawn</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd></dl>
         </div>
+        <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn ♡</p>
         <p class="woodland-id-caption">Fictional keepsake · Fawn Notes</p>
-        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Usually found</dt><dd>Reading by the window when it rains</dd></dl><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
+        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Usually found</dt><dd>Reading by the window when it rains</dd></dl><div class="woodland-id-back-marks"><span class="woodland-id-stamp">Clover<br>Woods ♡</span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg" alt="Decorative barcode">FAWN NOTES</figure></div><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
       </div>
       <div class="profile-card profile-notes">
         <h3>Little things about me</h3>
@@ -267,26 +262,32 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="profile-phone" aria-labelledby="profile-phone-title">
       <h3 id="profile-phone-title">Fawn’s phone</h3>
       <div class="profile-phone-top">
-        <img class="profile-phone-frame" src="decor/profile-phone.webp" width="756" height="1029" alt="">
-        <fieldset class="profile-phone-apps">
-          <legend>Pick an app to peek inside</legend>
-          <input type="radio" name="fawn-app" id="fawn-app-books" checked>
-          <input type="radio" name="fawn-app-journal" id="fawn-app-journal">
-          <input type="radio" name="fawn-app-kitchen" id="fawn-app-kitchen">
-          <input type="radio" name="fawn-app-room" id="fawn-app-room">
-          <div class="profile-phone-keys">
-            <label for="fawn-app-books"><span aria-hidden="true">📚</span> Books</label>
-            <label for="fawn-app-journal"><span aria-hidden="true">📝</span> Notes</label>
-            <label for="fawn-app-kitchen"><span aria-hidden="true">🍓</span> Kitchen</label>
-            <label for="fawn-app-room"><span aria-hidden="true">🎀</span> Room</label>
+        <img class="profile-phone-frame" src="decor/phone-v2.webp" width="756" height="1029" alt="">
+        <div class="fawn-device-screen">
+          <div class="fawn-device-clock"><time id="fawn-phone-time"></time><time id="fawn-phone-date"></time></div>
+          <div id="fawn-lock-screen" class="fawn-lock-screen">
+            <img src="decor/bow.webp" width="288" height="285" alt="">
+            <button type="button" id="fawn-unlock">Unlock</button>
           </div>
-          <div class="profile-phone-screen">
-            <div class="fawn-phone-books"><h4>Between the pages</h4><p>I get attached to characters and keep thinking about their stories after I’ve closed the book.</p><a href="#bookshelf">Visit my bookshelf</a></div>
-            <div class="fawn-phone-journal"><h4>In my notes app</h4><p>This is where the poems, Sunday reflections, and little thoughts I’d usually scribble in a notebook belong.</p><a href="#journal">Open my journal</a></div>
-            <div class="fawn-phone-kitchen"><h4>From my kitchen</h4><p>I like figuring out what I can make with what I already have. I always want to try making the icing myself.</p><a href="#recipes">Open my recipe book</a></div>
-            <div class="fawn-phone-room"><h4>My little corner</h4><p>Think pink ribbons, white lace, a soft place to sit, and music playing quietly in the background.</p><a href="#bedroom">Come into my room</a></div>
+          <div id="fawn-home-screen" hidden>
+            <nav class="fawn-app-grid" aria-label="Phone apps">
+              <a href="#home"><span aria-hidden="true">🏠</span>Home</a>
+              <a href="#about"><span aria-hidden="true">🦌</span>About</a>
+              <a href="#recipes"><span aria-hidden="true">🍓</span>Recipes</a>
+              <a href="#profile"><span aria-hidden="true">🎀</span>Profile</a>
+              <a href="#moods"><span aria-hidden="true">♡</span>Moods</a>
+              <a href="#bedroom"><span aria-hidden="true">🛏</span>Room</a>
+              <a href="#wardrobe"><span aria-hidden="true">👗</span>Wardrobe</a>
+              <a href="#bookshelf"><span aria-hidden="true">📚</span>Books</a>
+              <a href="#journal"><span aria-hidden="true">📝</span>Journal</a>
+              <a href="#study"><span aria-hidden="true">✎</span>Study</a>
+              <a href="#bedroom" id="fawn-music-app"><span aria-hidden="true">♫</span>Music</a>
+              <button type="button" id="fawn-settings-app"><span aria-hidden="true">⚙</span>Settings</button>
+            </nav>
+            <button type="button" id="fawn-lock">Lock screen</button>
           </div>
-        </fieldset>
+        </div>
+        <button type="button" id="fawn-phone-key" aria-label="Unlock phone"></button>
       </div>
     </div>
   </div>
@@ -342,5 +343,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="actions"><button class="primary" type="submit" data-owner-only hidden>Save</button><button id="collection-remove" type="button" hidden>Delete</button></div>
   </form>
 </dialog>
+<script src="profile-phone.js?v=2" defer></script>
 </body>
 </html>
