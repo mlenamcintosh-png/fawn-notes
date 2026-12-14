@@ -11,6 +11,22 @@
 <script src="published.js?v=bedroom-1" defer></script>
 <script src="blog.js?v=bedroom-1" defer></script>
 <script src="room.js?v=bedroom-1" defer></script>
+<style>
+
+.welcome-dialog {width:min(92vw,34rem);border:5px double #bd7898;background-color:#f9dce9;background-image:repeating-linear-gradient(0deg,#fff6 0 12px,transparent 12px 24px),repeating-linear-gradient(90deg,#fff8 0 12px,transparent 12px 24px)}
+.welcome-ribbon {background:linear-gradient(transparent 43%,#b96890 44%,#e5a3c1 49%,#bf7196 57%,transparent 58%),#f8dcea}
+.welcome-ribbon span {color:#883859;text-shadow:0 2px #fff}
+.welcome-paper {padding:1.25rem clamp(.75rem,4vw,2rem);box-shadow:0 6px 19px #81405f22}
+.welcome-paper .welcome-kicker {font:italic 1rem Georgia,serif;color:#7c4361}
+.welcome-paper h2 {text-shadow:1px 2px #f2c5dc}
+.welcome-seal {display:grid;place-items:center;width:2.6rem;aspect-ratio:1;margin:0 auto .55rem;border:3px double #b46e94;border-radius:50%;background:#fce6f0;color:#80375c;font-size:1.2rem}
+.welcome-paper .welcome-copy {max-width:37ch;margin:.7rem auto 1rem;line-height:1.5}
+.welcome-paper .welcome-copy p {margin:.4rem 0}
+.welcome-paper .welcome-signature {font:italic 1rem Georgia,serif;color:#7c4361}
+.welcome-actions .primary {background:#f7d5e7;border:3px double #ab6288;color:#642849}
+.welcome-actions button:hover {background:#fae6f0}
+html[data-soft-patterns] .welcome-dialog {background-image:none}
+</style>
 </head>
 <body>
 <header class="masthead">
@@ -89,12 +105,17 @@
 <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title">
   <div class="welcome-ribbon" aria-hidden="true"><span>୨ৎ</span></div>
   <div class="welcome-paper">
-    <p class="welcome-kicker">Welcome to</p>
+    <div class="welcome-seal" aria-hidden="true">♡</div>
+    <p class="welcome-kicker">You’re invited to</p>
     <h2 id="welcome-title">Fawn Notes</h2>
     <div class="welcome-divider" aria-hidden="true">♡</div>
-    <p>I’m Fawn. Come peek inside my little woodland scrapbook.</p>
+    <div class="welcome-copy">
+      <p>Hi, I’m Fawn! I made this little corner for the books I get a bit too attached to, the recipes I want to make again, and the thoughts I’d usually scribble in the back of a notebook.</p>
+      <p>If you’re nosy like me, peek into my bedroom first. The dresser opens my wardrobe, and the little radio actually plays.</p>
+      <p class="welcome-signature">With love, Fawn ♡</p>
+    </div>
     <form method="dialog">
-      <div class="actions welcome-actions"><button class="primary" type="submit" autofocus>Come on in</button><button id="welcome-terms" type="button">Terms</button></div>
+      <div class="actions welcome-actions"><button class="primary" type="submit" autofocus>Come on in ♡</button><button id="welcome-terms" type="button">Terms</button></div>
       <label class="preference"><input id="skip-welcome" type="checkbox"> Do not show again</label>
     </form>
   </div>
