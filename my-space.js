@@ -52,19 +52,22 @@ function renderResident() {
   byId('resident-tools').hidden = !resident;
   profileForm.reset();
   if (!resident) return;
-  for (const field of ['display_name','animal','birth_month','birth_year','sex']) {
+  for (const field of ['display_name','animal','birth_day','birth_month','birth_year','sex']) {
     profileForm.elements[field].value = resident[field] ?? '';
   }
-  profileForm.elements.phone_number.value = resident.custom_phone ?? '';
+  profileForm.elements.phone_number.value = /^7[1-8]/.test(resident.custom_phone ?? '') ? resident.custom_phone : '';
+  profileForm.elements.phone_number.disabled = Boolean(walletState?.unlimited);
   const serial = String(resident.resident_no);
   const barcode = '8' + serial.padStart(10, '0');
   displayText('resident-name', resident.display_name);
-  displayText('resident-description', [resident.animal, months[resident.birth_month - 1], resident.birth_year, resident.sex].filter(Boolean).join(' · '));
-  displayText('resident-number', 'Resident ID · PCW-' + serial.padStart(8, '0'));
+  displayText('resident-birthdate', [resident.birth_day, months[resident.birth_month - 1], resident.birth_year].filter(Boolean).join(' '));
+  displayText('resident-species', resident.animal);
+  displayText('resident-sex', resident.sex);
+  displayText('resident-number', 'PCW-' + serial.padStart(8, '0'));
   displayText('resident-chip-code', 'Woodland chip · ' + serial.padStart(8, '0') + '-PCW');
   displayText('resident-signature', resident.display_name);
   displayText('resident-barcode-number', barcode);
-  displayText('resident-phone-number', 'Your number · ' + resident.phone_number);
+  displayText('resident-phone-number', 'Your number · ' + (walletState?.unlimited ? '86142739' : resident.phone_number));
   const avatar = byId('resident-avatar');
   avatar.hidden = !resident.photo;
   if (resident.photo) avatar.src = resident.photo;
@@ -83,7 +86,11 @@ async function loadResident(version) {
   profileForm.hidden = false;
   status.textContent = '';
   renderResident();
-  if (resident) await loadMessages();
+  if (resident) {
+    if (pendingProduct) showWallet();
+    else fetchWallet();
+    await loadMessages();
+  }
 }
 
 function openSpace() {
@@ -96,6 +103,8 @@ async function syncSession(session) {
   const version = ++sessionVersion;
   resident = null;
   messages = [];
+  clearWallet();
+  conversationPicker.replaceChildren(new Option('New chat',''));
   profileForm.reset();
   profileForm.hidden = true;
   byId('resident-id-card').hidden = true;
@@ -178,8 +187,9 @@ profileForm.addEventListener('submit', async event => {
   const fields = profileForm.elements;
   try {
     const row = {display_name:fields.display_name.value.trim(), animal:fields.animal.value.trim(),
-      birth_month:Number(fields.birth_month.value) || null, birth_year:Number(fields.birth_year.value),
-      sex:fields.sex.value, custom_phone:fields.phone_number.value.trim() || null};
+      birth_day:Number(fields.birth_day.value) || null, birth_month:Number(fields.birth_month.value) || null, birth_year:Number(fields.birth_year.value),
+      sex:fields.sex.value};
+    if (!walletState?.unlimited) row.custom_phone = fields.phone_number.value.trim() || null;
     if (fields.photo.files.length) row.photo = await preparePhoto(fields.photo.files[0]);
     if (version !== sessionVersion) return;
     const table = client.from('fawn_residents');
@@ -187,12 +197,14 @@ profileForm.addEventListener('submit', async event => {
     const {data,error} = await transaction.select('*').single();
     if (version !== sessionVersion) return;
     if (error) {
-      status.textContent = error.code === '23505' ? 'That woodland number is taken, or your ID already exists. Try another number or reload.' : 'Couldn’t save your ID. Check the fields and try again.';
+      status.textContent = error.code === '23505' ? 'That woodland number is taken, or your ID already exists. Try another number or reload.' : error.code === 'P0001' ? error.message : 'Couldn’t save your ID. Check the fields and try again.';
       return;
     }
     resident = data;
     renderResident();
     status.textContent = 'Your Resident ID is saved.';
+    if (pendingProduct) showWallet();
+    else fetchWallet();
     await loadMessages();
   } catch (error) {
     if (version === sessionVersion) status.textContent = error.message || 'Couldn’t save your ID.';
@@ -292,3 +304,117 @@ function refreshPrivateMail() {
 }
 window.addEventListener('hashchange', refreshPrivateMail);
 setInterval(refreshPrivateMail, 12000);
+
+const walletApp = byId('resident-wallet-app');
+const walletPanel = byId('resident-wallet');
+const checkout = byId('resident-checkout');
+const transfer = byId('resident-transfer');
+const deposit = byId('resident-deposit');
+const walletStatus = byId('resident-wallet-status');
+const money = new Intl.NumberFormat('en', {style:'currency', currency:'USD'});
+let walletState;
+let walletBusy = false;
+let pendingProduct = '';
+try { pendingProduct = sessionStorage.getItem('fawn-pending-shop-item') || ''; } catch {}
+
+function clearWallet() {
+  walletState = undefined;
+  byId('resident-credit-card').hidden = true;
+  displayText('resident-card-number', '');
+  displayText('resident-balance', '');
+  byId('resident-wallet-history').replaceChildren();
+  walletPanel.hidden = true;
+  walletApp.setAttribute('aria-expanded','false');
+}
+function showWallet() {
+  walletPanel.hidden = false;
+  walletApp.setAttribute('aria-expanded','true');
+  if (pendingProduct && [...checkout.elements.product.options].some(option => option.value === pendingProduct)) {
+    checkout.elements.product.value = pendingProduct;
+    pendingProduct = '';
+    try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
+  }
+  fetchWallet();
+}
+function updateWallet(data) {
+  walletState = data;
+  byId('resident-credit-card').hidden = false;
+  const [label, digits] = data.card.split('-');
+  displayText('resident-card-number', label + ' ' + digits.match(/.{1,3}/g).join(' '));
+  displayText('resident-balance', data.unlimited ? 'Balance · Unlimited' : 'Balance · ' + money.format(data.balance / 100));
+  if (data.unlimited) {
+    displayText('resident-phone-number','Your number · 86142739');
+    const avatar = byId('resident-avatar');
+    if (!resident.photo) {
+      avatar.src = 'decor/fawn-portrait.webp';
+      avatar.hidden = false;
+    }
+    profileForm.elements.phone_number.disabled = true;
+  }
+  const items = data.activity.map(entry => {
+    const item = document.createElement('li');
+    item.textContent = entry.label + ' · ' + money.format(entry.cents / 100);
+    return item;
+  });
+  byId('resident-wallet-history').replaceChildren(...items);
+}
+async function fetchWallet(action = 'read', reference = '', cents = 0) {
+  if (!resident || !user || walletBusy) return;
+  const version = sessionVersion;
+  walletBusy = true;
+  const controls = [deposit, transfer.querySelector('button'), checkout.querySelector('button')];
+  for (const control of controls) control.disabled = true;
+  walletStatus.textContent = 'Checking your wallet…';
+  try {
+    const {data,error} = await client.rpc('woodland_wallet',{p_action:action,p_reference:reference,p_cents:cents});
+    if (version !== sessionVersion) return;
+    if (error) {
+      walletStatus.textContent = error.code === 'P0001' ? error.message : 'The Woodland Wallet is unavailable right now.';
+      return;
+    }
+    updateWallet(data);
+    walletStatus.textContent = {read:'',deposit:'Daily deposit collected.',transfer:'Transfer sent.',buy:'Paid. Clover has packed your order.'}[action];
+    if (action === 'transfer') transfer.reset();
+  } catch {
+    if (version === sessionVersion) walletStatus.textContent = 'Couldn’t reach the wallet. Please try again.';
+  } finally {
+    walletBusy = false;
+    if (version === sessionVersion && walletState) {
+      for (const control of controls) control.disabled = false;
+      deposit.disabled = walletState.unlimited;
+    } else if (version !== sessionVersion && resident) {
+      fetchWallet();
+    }
+  }
+}
+walletApp.addEventListener('click', () => {
+  if (walletPanel.hidden) showWallet();
+  else {
+    walletPanel.hidden = true;
+    walletApp.setAttribute('aria-expanded','false');
+  }
+});
+deposit.addEventListener('click', () => fetchWallet('deposit'));
+transfer.addEventListener('submit', event => {
+  event.preventDefault();
+  const cents = Math.round(Number(transfer.elements.amount.value) * 100);
+  fetchWallet('transfer',transfer.elements.address.value.trim().toUpperCase(),cents);
+});
+checkout.addEventListener('submit', event => {
+  event.preventDefault();
+  fetchWallet('buy',checkout.elements.product.value);
+});
+for (const button of document.querySelectorAll('[data-clover-product]')) {
+  button.addEventListener('click', () => {
+    pendingProduct = button.dataset.cloverProduct;
+    try { sessionStorage.setItem('fawn-pending-shop-item',pendingProduct); } catch {}
+    if (!user) {
+      authNotice('Sign in to pay with your private Woodland card.');
+      authDialog.showModal();
+      return;
+    }
+    openSpace();
+    if (resident) showWallet();
+    else status.textContent = 'Save a Resident ID to get your Woodland card and check out.';
+  });
+}

@@ -20,3 +20,19 @@
 .resident-message {margin:.35rem 0;padding:.45rem .6rem;background:#fff;border:1px solid #ead0dd;border-radius:.65rem;overflow-wrap:anywhere}
 .resident-message[data-sent] {background:#f8dfed}
 .resident-message p {margin:.3rem 0;white-space:pre-wrap}
+.resident-birthday {grid-template-columns:repeat(auto-fit,minmax(5rem,1fr))}
+.resident-id-fields {display:grid;grid-template-columns:auto 1fr;gap:.2rem .5rem;font-size:.9rem}
+.resident-id-fields dt {font-weight:700}
+.resident-id-fields dd {margin:0}
+#resident-id-back .woodland-id-stamp {margin:.4rem auto;display:block}
+#resident-id-back .woodland-id-stamp img {width:100%;height:100%;object-fit:cover}
+.clover-cashier {padding:.85rem;border:1px solid #e3bacd;border-radius:.65rem;background:#fff4fa}
+.clover-shelves {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.65rem;padding:0;list-style:none}
+.clover-shelves li {display:grid;justify-items:center;gap:.35rem;padding:.6rem;text-align:center;background:#fbe4ef;border:1px solid #e4b1c7;border-bottom:5px solid #c39086;border-radius:.65rem}
+.clover-shelves li>span {font-size:2rem}
+.clover-shelves button {font-size:.82rem}
+.resident-wallet {margin:.7rem 0;padding:.65rem;border:1px solid #d392b2;border-radius:.7rem;background:#fff5fa}
+.resident-wallet form {margin-top:.65rem}
+.resident-credit-card {border-radius:.6rem;padding:.75rem;background:linear-gradient(145deg,#f8cddd,#ead4f4);overflow-wrap:anywhere}
+.resident-credit-card p {margin:.35rem 0 0}
+#resident-wallet-history {max-height:13rem;overflow:auto;padding-left:1rem}

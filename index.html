@@ -396,8 +396,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="rescue-clinic.js?v=1" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=1" defer></script>
-<link rel="stylesheet" href="my-space.css?v=1">
-<script type="module" src="my-space.js?v=1"></script>
+<link rel="stylesheet" href="my-space.css?v=2">
+<script type="module" src="my-space.js?v=2"></script>
 </head>
 <body>
 <header class="masthead">
@@ -410,6 +410,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <a href="#petal-post">Petal Post</a>
     <a href="#thimble-and-bow">Thimble &amp; Bow</a>
     <a href="#firefly-weather">Firefly Weather</a>
+    <a href="#clover-corner">Supermarket</a>
   </nav>
   <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button><a id="space-nav" href="#my-space" hidden>My Space</a><button id="write" type="button" data-owner-only hidden>Write a note</button><button id="settings-button" type="button">Settings</button></div>
 </header>
@@ -530,17 +531,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <img class="woodland-id-portrait" src="decor/fawn-portrait.webp" alt="Fawn standing among pink wildflowers">
             <figcaption>Fawn ♡</figcaption>
           </figure>
-          <dl><dt>Name:</dt><dd>Fawn</dd><dt>Birthdate:</dt><dd><time datetime="2024-04-12">12 April 2024</time></dd><dt>Sex:</dt><dd>Female</dd><dt>Resident ID:</dt><dd class="woodland-resident-id">PCW-00427</dd><dt>Species:</dt><dd>Spotted woodland deer</dd><dt>Home:</dt><dd>Pink Clover Woods</dd></dl>
+          <dl><dt>Name:</dt><dd>Fawn</dd><dt>Birthdate:</dt><dd><time datetime="2024-04-12">12 April 2024</time></dd><dt>Sex:</dt><dd>Female</dd><dt>Woodland phone:</dt><dd>86142739</dd><dt>Species:</dt><dd>Spotted woodland deer</dd><dt>Home:</dt><dd>Pink Clover Woods</dd></dl>
         </div>
         <div class="woodland-id-auth">
-          <details id="woodland-id-chip" class="woodland-id-chip" data-resident-id="PCW-00427">
-            <summary aria-label="Read Fawn’s woodland ID chip"><span class="woodland-chip-contacts" aria-hidden="true"></span><span>Tap chip</span></summary>
-            <p>Chip read ♡ Fawn · PCW-00427</p>
-          </details>
+          <span class="woodland-id-chip" aria-hidden="true"><span class="woodland-chip-contacts"></span></span>
           <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn</p>
         </div>
         <p class="woodland-id-caption">Fictional keepsake · Fawn Notes</p>
-        <details class="woodland-id-back"><summary>See the back</summary><div><div class="woodland-id-back-marks"><span class="woodland-id-stamp"><img src="decor/woodland-deer-stamp.webp" alt="Stamp with a resting deer and stars"></span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg?v=6042719038" alt="Woodland barcode"><figcaption aria-label="6042719038">60427 19038</figcaption></figure></div></div></details>
+        <details class="woodland-id-back"><summary>See the back</summary><div><div class="woodland-id-back-marks"><span class="woodland-id-stamp"><img src="decor/woodland-deer-stamp.webp" alt="Stamp with a resting deer and stars"></span></div></div></details>
       </div>
       <div class="profile-card profile-notes">
         <div class="profile-notes-heading"><img class="fawn-bow" src="decor/bow.webp" alt=""><h3>Little things about me</h3><img class="fawn-bow" src="decor/bow.webp" alt=""></div>
@@ -600,14 +598,15 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <h2 id="woodland-directory-title">Woodland directory</h2>
   <p>Pick a number to visit its corner of Pink Clover Woods.</p>
   <ul class="woodland-page-list">
-    <li><a href="#profile">Fawn <span>0427</span></a></li>
-    <li><a href="#animal-rescue">Woodland Animal Rescue <span>0314</span></a></li>
-    <li><a href="#fairy-magazine">Fairy Magazine Desk <span>0816</span></a></li>
-    <li><a href="#recipes">Moonbeam Bakery <span>0240</span></a></li>
-    <li><a href="#bramble-library">Bramble Library <span>0612</span></a></li>
-    <li><a href="#petal-post">Petal Post Office <span>0735</span></a></li>
-    <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>0528</span></a></li>
-    <li><a href="#firefly-weather">Firefly Weather Desk <span>0903</span></a></li>
+    <li><a href="#profile">Fawn <span>86142739</span></a></li>
+    <li><a href="#animal-rescue">Woodland Animal Rescue <span>82431976</span></a></li>
+    <li><a href="#fairy-magazine">Fairy Magazine Desk <span>87961825</span></a></li>
+    <li><a href="#recipes">Moonbeam Bakery <span>83570246</span></a></li>
+    <li><a href="#bramble-library">Bramble Library <span>89261437</span></a></li>
+    <li><a href="#petal-post">Petal Post Office <span>85374619</span></a></li>
+    <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>81752863</span></a></li>
+    <li><a href="#firefly-weather">Firefly Weather Desk <span>86490327</span></a></li>
+    <li><a href="#clover-corner">Clover Corner Supermarket</a></li>
   </ul>
   <section class="woodland-job-picker" aria-labelledby="woodland-job-heading">
     <h3 id="woodland-job-heading">Work in Pink Clover Woods</h3>
@@ -621,7 +620,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="animal-rescue" class="section woodland-page" aria-labelledby="animal-rescue-title">
   <div class="rescue-top">
     <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="0314">Open phone · 0314</button>
+    <button type="button" data-dial-contact="82431976">Open phone · 82431976</button>
   </div>
   <h2 id="animal-rescue-title">Woodland Animal Rescue</h2>
   <p>Tap an animal to open their chart and help Juniper care for them.</p>
@@ -648,7 +647,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </article>
 </section>
 <section hidden id="fairy-magazine" class="section woodland-page fairy-desk" aria-labelledby="fairy-magazine-title">
-  <div class="place-heading"><a href="#woodland-directory">‹ Woodland directory</a><button type="button" data-dial-contact="0816">Open phone · 0816</button></div>
+  <div class="place-heading"><a href="#woodland-directory">‹ Woodland directory</a><button type="button" data-dial-contact="87961825">Open phone · 87961825</button></div>
   <div class="dewdrop-paper">
     <header class="dewdrop-masthead">
       <p>Fairy Magazine Desk</p>
@@ -699,7 +698,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="bramble-library" class="section woodland-page" aria-labelledby="bramble-library-title">
   <header class="place-heading">
     <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="0612">Open phone · 0612</button>
+    <button type="button" data-dial-contact="89261437">Open phone · 89261437</button>
     <h2 id="bramble-library-title">Bramble Library</h2>
   </header>
   <p>Choose a shelf to browse or take a seat at the study desk.</p>
@@ -722,7 +721,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="petal-post" class="section woodland-page" aria-labelledby="petal-post-title">
   <header class="place-heading">
     <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="0735">Open phone · 0735</button>
+    <button type="button" data-dial-contact="85374619">Open phone · 85374619</button>
     <h2 id="petal-post-title">Petal Post Office</h2>
   </header>
   <div class="petal-counter">
@@ -733,7 +732,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="thimble-and-bow" class="section woodland-page" aria-labelledby="thimble-and-bow-title">
   <header class="place-heading">
     <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="0528">Open phone · 0528</button>
+    <button type="button" data-dial-contact="81752863">Open phone · 81752863</button>
     <h2 id="thimble-and-bow-title">Thimble &amp; Bow Tailors</h2>
   </header>
   <div class="tailor-awning" aria-hidden="true"></div>
@@ -747,7 +746,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="firefly-weather" class="section woodland-page" aria-labelledby="firefly-weather-title">
   <header class="place-heading">
     <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="0903">Open phone · 0903</button>
+    <button type="button" data-dial-contact="86490327">Open phone · 86490327</button>
     <h2 id="firefly-weather-title">Firefly Weather Desk</h2>
   </header>
   <div class="firefly-card">
@@ -758,6 +757,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
   </div>
 </section>
+<section hidden id="clover-corner" class="section woodland-page" aria-labelledby="clover-corner-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="clover-corner-title">Clover Corner Supermarket</h2>
+  <div class="tailor-awning" aria-hidden="true"></div>
+  <p class="clover-cashier">“Take your time browsing. I’ll be at the till when you’re ready.” <strong>— Clover, cashier</strong></p>
+  <ul class="clover-shelves">
+    <li><span aria-hidden="true">🍓</span><strong>Basket of strawberries</strong><small>$6.50</small><button type="button" data-clover-product="berries">Take to cashier</button></li>
+    <li><span aria-hidden="true">🥛</span><strong>Bottle of oat milk</strong><small>$4.25</small><button type="button" data-clover-product="milk">Take to cashier</button></li>
+    <li><span aria-hidden="true">🍞</span><strong>Little sourdough loaf</strong><small>$5.00</small><button type="button" data-clover-product="bread">Take to cashier</button></li>
+    <li><span aria-hidden="true">🫙</span><strong>Jar of raspberry jam</strong><small>$7.25</small><button type="button" data-clover-product="jam">Take to cashier</button></li>
+  </ul>
+</section>
 <section hidden id="my-space" class="section resident-space" aria-labelledby="my-space-title">
   <h2 id="my-space-title">My Space</h2>
   <div id="space-private" hidden>
@@ -765,18 +776,24 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="resident-grid">
       <section class="resident-panel" aria-labelledby="resident-heading">
         <h3 id="resident-heading">Your Resident ID</h3>
-        <div id="resident-id-card" class="resident-id-card" hidden>
+        <div id="resident-id-card" class="resident-id-card woodland-id" hidden>
+          <div class="woodland-id-header"><img class="fawn-bow" src="decor/bow.webp" alt=""><div><strong>Pink Clover Woods</strong><p>Woodland resident card</p></div></div>
           <div id="resident-id-front">
             <img id="resident-avatar" alt="Your animal portrait" hidden>
-            <strong id="resident-name"></strong>
-            <p id="resident-description"></p>
-            <p>Home · Pink Clover Woods</p>
-            <p id="resident-number"></p>
-            <button type="button" id="resident-chip" aria-expanded="false">▦ Tap chip</button>
+            <dl class="resident-id-fields">
+              <dt>Name</dt><dd id="resident-name"></dd>
+              <dt>Birthdate</dt><dd id="resident-birthdate"></dd>
+              <dt>Sex</dt><dd id="resident-sex"></dd>
+              <dt>Resident ID</dt><dd id="resident-number"></dd>
+              <dt>Species</dt><dd id="resident-species"></dd>
+              <dt>Home</dt><dd>Pink Clover Woods</dd>
+            </dl>
+            <button type="button" id="resident-chip" class="woodland-id-chip" aria-expanded="false"><span class="woodland-chip-contacts" aria-hidden="true"></span> Tap chip</button>
             <p id="resident-chip-code" hidden></p>
             <p class="resident-signature" id="resident-signature"></p>
           </div>
           <div id="resident-id-back" hidden>
+            <span class="woodland-id-stamp"><img src="decor/woodland-deer-stamp.webp" alt="Pink Clover Woods stamp"></span>
             <canvas id="resident-barcode" width="440" height="62" role="img" aria-label="Resident barcode"></canvas>
             <p id="resident-barcode-number"></p>
           </div>
@@ -785,15 +802,16 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <form id="resident-form" hidden>
           <p>Use a fictional name and birthday for your animal character.</p>
           <label>Woodland name <input name="display_name" maxlength="32" required></label>
-          <label>Animal <input name="animal" maxlength="30" placeholder="Rabbit, fawn, field mouse…" required></label>
+          <label>Species <input name="animal" maxlength="30" placeholder="Rabbit, fawn, field mouse…" required></label>
           <div class="resident-birthday">
+            <label>Birth day <input name="birth_day" type="number" min="1" max="31"></label>
             <label>Birth month <select name="birth_month"><option value="">Choose a month</option></select></label>
             <label>Birth year <input name="birth_year" type="number" min="1900" max="2099" value="2024" required></label>
           </div>
           <label>Sex <select name="sex"><option>Unspecified</option><option>Female</option><option>Male</option></select></label>
           <label>Animal portrait <input name="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <label>Choose a woodland phone number <input name="phone_number" inputmode="numeric" pattern="7[1-9][0-9]{6}" maxlength="8" placeholder="Leave blank to get a number" aria-describedby="resident-phone-hint"></label>
-          <small id="resident-phone-hint">Custom numbers have eight digits and start with 71–79.</small>
+          <label>Choose a woodland phone number <input name="phone_number" inputmode="numeric" pattern="7[1-8][0-9]{6}" maxlength="8" placeholder="Leave blank to get a number" aria-describedby="resident-phone-hint"></label>
+          <small id="resident-phone-hint">Custom numbers have eight digits and start with 71–78.</small>
           <button type="submit" class="primary">Save Resident ID</button>
         </form>
       </section>
@@ -812,12 +830,40 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <section class="resident-panel resident-phone" aria-labelledby="resident-phone-title">
           <h3 id="resident-phone-title">Your woodland phone</h3>
           <p id="resident-phone-number"></p>
+          <button type="button" id="resident-wallet-app" aria-controls="resident-wallet" aria-expanded="false">▣ Wallet</button>
+          <section class="resident-wallet" id="resident-wallet" hidden aria-labelledby="resident-wallet-title">
+            <h4 id="resident-wallet-title">Woodland Wallet</h4>
+            <p>Play money for Pink Clover Woods.</p>
+            <div class="resident-credit-card" id="resident-credit-card" hidden>
+              <strong>Pink Clover Credit</strong>
+              <p id="resident-card-number"></p>
+              <p id="resident-balance"></p>
+            </div>
+            <p id="resident-wallet-status" role="status"></p>
+            <button type="button" id="resident-deposit" disabled>Collect today’s $10 deposit</button>
+            <form id="resident-transfer">
+              <label>Send to Resident ID <input name="address" pattern="[Pp][Cc][Ww]-[0-9]{8}" placeholder="PCW-00000001" required></label>
+              <label>Amount <input name="amount" type="number" min=".01" max="100" step=".01" required></label>
+              <button type="submit" disabled>Transfer play money</button>
+            </form>
+            <form id="resident-checkout">
+              <label>Clover Corner checkout <select name="product">
+                <option value="berries">Basket of strawberries · $6.50</option>
+                <option value="milk">Bottle of oat milk · $4.25</option>
+                <option value="bread">Little sourdough loaf · $5.00</option>
+                <option value="jam">Jar of raspberry jam · $7.25</option>
+              </select></label>
+              <button type="submit" disabled>Pay with woodland card</button>
+            </form>
+            <h5>Recent activity</h5>
+            <ul id="resident-wallet-history"></ul>
+          </section>
           <details open>
             <summary>✉ Messages</summary>
             <label>Conversation <select id="resident-conversations"><option value="">New chat</option></select></label>
             <div id="resident-text-list"></div>
             <form id="resident-text">
-              <label>To woodland number <input name="address" inputmode="numeric" pattern="7[0-9]{7}" maxlength="8" required></label>
+              <label>To woodland number <input name="address" inputmode="numeric" pattern="7[0-9]{7}|86142739" maxlength="8" required></label>
               <label>Text <textarea name="body" rows="2" maxlength="2000" required></textarea></label>
               <button type="submit" class="primary">Send text</button>
             </form>
@@ -918,7 +964,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=11" defer></script>
+<script src="profile-phone.js?v=12" defer></script>
 <script>
 (() => {
   const form = document.getElementById('fairy-proof-form');
