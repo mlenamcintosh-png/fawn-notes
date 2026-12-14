@@ -1,0 +1,31 @@
+.pixel-room {
+  background:repeating-linear-gradient(90deg,var(--wall) 0 5%,var(--wall-line) 5% 7%);
+}
+.pixel-room::before {inset:61% 0 0}
+.pixel-room::after {inset:61% 0 auto}
+.pixel-room .pixel-window,.pixel-room .pixel-rug,.pixel-room .pixel-bed {
+  border:0;box-shadow:none;border-radius:0;
+}
+.pixel-room .pixel-window::before,.pixel-room .pixel-window::after {content:none}
+.pixel-room .pixel-window {left:14%;top:4%;width:25%;height:48%;background:url("room-assets/wallWindow.webp") center/contain no-repeat}
+.pixel-room .pixel-bed {left:4%;bottom:8%;width:40%;height:44%;background:url("room-assets/bedDouble.webp") center bottom/contain no-repeat}
+.pixel-room .pixel-rug {left:32%;bottom:1%;width:38%;height:26%;background:url("room-assets/rugRound.webp") center/contain no-repeat}
+.pixel-room[data-rug="check"] .pixel-rug {background:url("room-assets/rugRectangle.webp") center/contain no-repeat}
+.pixel-room .pixel-item .pixel-prop {border:0;box-shadow:none;outline:0;background:var(--sprite) center bottom/contain no-repeat;transform:none;filter:drop-shadow(2px 4px 1px var(--shadow))}
+.pixel-room .pixel-desk {left:35%;bottom:40%;width:20%;height:34%;--sprite:url("room-assets/desk.webp")}
+.pixel-room .pixel-journal {left:43%;top:22%;width:10%;height:13%;z-index:2;--sprite:url("room-assets/books.webp")}
+.pixel-room .pixel-dresser {left:57%;bottom:26%;width:21%;height:30%;--sprite:url("room-assets/cabinetBedDrawer.webp")}
+.pixel-room .pixel-shelf {left:76%;bottom:34%;width:21%;height:49%;--sprite:url("room-assets/bookcaseOpen.webp")}
+.pixel-room .pixel-radio {left:67%;bottom:7%;width:17%;height:22%;--sprite:url("room-assets/radio.webp")}
+.pixel-lamp {left:3%;bottom:41%;width:12%;height:41%;background:url("room-assets/lampRoundFloor.webp") center bottom/contain no-repeat}
+.pixel-plant {right:4%;bottom:8%;width:12%;height:28%;background:url("room-assets/pottedPlant.webp") center bottom/contain no-repeat}
+.pixel-room[data-layout="reading"] .pixel-bed {left:55%}
+.pixel-room[data-layout="reading"] .pixel-shelf {left:6%}
+.pixel-room[data-layout="reading"] .pixel-dresser {left:26%;bottom:23%}
+.pixel-room[data-layout="reading"] .pixel-desk {left:40%;bottom:43%}
+.pixel-room[data-layout="reading"] .pixel-window {left:55%}
+.pixel-room[data-layout="reading"] .pixel-journal {left:48%;top:19%}
+.pixel-room[data-layout="reading"] .pixel-radio {left:12%;bottom:9%}
+.pixel-room[data-layout="reading"] .pixel-lamp {left:25%}
+.pixel-room[data-theme="lavender"] .pixel-bed,.pixel-room[data-theme="lavender"] .pixel-rug {filter:hue-rotate(28deg)}
+.pixel-room[data-theme="fawn"] .pixel-bed,.pixel-room[data-theme="fawn"] .pixel-rug {filter:sepia(.5)}

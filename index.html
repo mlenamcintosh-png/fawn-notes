@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="lace.css?v=furniture-1">
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
 <link rel="stylesheet" href="pixel-bedroom.css?v=1">
+<link rel="stylesheet" href="room-assets.css?v=1">
 <script src="mood-log.js?v=1" defer></script>
 <script src="bakery-recipes.js?v=2" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
@@ -392,7 +393,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="scrapbook-column">
       <section class="scrapbook-card scrapbook-room">
         <h2>The bedroom</h2>
-        <a class="scrapbook-room-link" href="#bedroom"><img src="furniture/bookshelf.webp" width="533" height="666" alt=""><span>Enter the bedroom</span></a>
+        <a class="scrapbook-room-link" href="#bedroom"><img src="room-assets/bookcaseOpen.webp" alt=""><span>Enter the bedroom</span></a>
       </section>
       <section class="scrapbook-card scrapbook-links">
         <h2>Other corners</h2>
@@ -415,7 +416,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <div class="room-decor-options" id="room-decor-options" hidden>
     <label>Color palette <select id="room-theme"><option value="rose">Rose pink</option><option value="lavender">Lavender dusk</option><option value="fawn">Fawn beige</option></select></label>
     <label>Furniture layout <select id="room-layout"><option value="cozy">Cozy bedroom</option><option value="reading">Reading nook</option></select></label>
-    <label>Rug <select id="room-rug"><option value="soft">Soft pink</option><option value="check">Gingham</option><option value="none">No rug</option></select></label>
+    <label>Rug <select id="room-rug"><option value="soft">Round rug</option><option value="check">Rectangle rug</option><option value="none">No rug</option></select></label>
     <button type="button" id="reset-room-decor">Reset decor</button>
     <small id="room-decor-status" role="status">Decor choices are saved in this browser.</small>
   </div>
@@ -423,6 +424,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="pixel pixel-window" aria-hidden="true"></div>
     <div class="pixel pixel-rug" aria-hidden="true"></div>
     <div class="pixel pixel-bed" aria-hidden="true"></div>
+    <div class="pixel pixel-lamp" aria-hidden="true"></div>
+    <div class="pixel pixel-plant" aria-hidden="true"></div>
     <a class="pixel-item pixel-dresser" href="#wardrobe"><span class="pixel-prop" aria-hidden="true"></span><span>Dresser</span></a>
     <a class="pixel-item pixel-shelf" href="#bookshelf"><span class="pixel-prop" aria-hidden="true"></span><span>Bookshelf</span></a>
     <a class="pixel-item pixel-journal" href="#journal"><span class="pixel-prop" aria-hidden="true"></span><span>Journal</span></a>
