@@ -27,3 +27,30 @@ document.getElementById('fawn-music-app').addEventListener('click', () => {
 });
 updatePhoneClock();
 setInterval(updatePhoneClock, 1000);
+
+const phoneMail = document.getElementById('fawn-mail-dialog');
+const phoneCall = document.getElementById('fawn-call-dialog');
+const callToggle = document.getElementById('fawn-call-toggle');
+const callStatus = document.getElementById('fawn-call-status');
+const callPrompt = 'Pretend call to Fawn’s woodland voicemail.';
+let callTimer;
+function endFawnCall() {
+  clearTimeout(callTimer);
+  callTimer = undefined;
+  callToggle.textContent = 'Call';
+  callStatus.textContent = callPrompt;
+}
+document.getElementById('fawn-mail-app').addEventListener('click', () => phoneMail.showModal());
+document.getElementById('fawn-call-app').addEventListener('click', () => phoneCall.showModal());
+phoneCall.addEventListener('close', endFawnCall);
+callToggle.addEventListener('click', () => {
+  if (callToggle.textContent === 'End call') {
+    endFawnCall();
+    return;
+  }
+  callToggle.textContent = 'End call';
+  callStatus.textContent = 'Calling Fawn…';
+  callTimer = setTimeout(() => {
+    callStatus.textContent = 'Hi, you reached Fawn! I’m probably reading by the window. Thanks for calling ♡';
+  }, 1100);
+});

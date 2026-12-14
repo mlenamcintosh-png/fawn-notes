@@ -138,6 +138,37 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .woodland-id-chip summary {display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.76rem;color:#68334e}
 .woodland-chip-contacts {display:block;width:2.1rem;height:1.42rem;border:1px solid #a9834a;border-radius:.35rem;background:linear-gradient(90deg,transparent 30%,#94713c 31% 34%,transparent 35% 65%,#94713c 66% 69%,transparent 70%),linear-gradient(0deg,transparent 31%,#94713c 32% 35%,transparent 36% 64%,#94713c 65% 68%,transparent 69%),linear-gradient(135deg,#fcf0c7,#d6b378)}
 .woodland-id-chip p {margin:.35rem 0 0;font-size:.76rem;color:#68334e}
+
+.profile-phone-top::after {content:"";position:absolute;z-index:1;pointer-events:none;left:31.5%;top:11.5%;width:18%;height:2.75%;background:linear-gradient(#313131,#333);border-radius:.12rem}
+.profile-phone-frame {filter:url(#phone-clean-edge)}
+.phone-filter {position:absolute;pointer-events:none}
+.fawn-device-screen {inset:14.87% auto auto 11.29%;width:57.89%;height:55.28%;padding:.32rem}
+#fawn-phone-key {left:28.5%;top:79%;width:23.2%;height:16.5%}
+.phone-widgets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem;margin:.15rem 0 .28rem}
+.phone-widgets img {display:block;width:100%;height:1.65rem;object-fit:contain;border-radius:.32rem;background:#fff;mix-blend-mode:multiply}
+.fawn-app-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.fawn-app-grid a,.fawn-app-grid button {border:0;background:none;gap:.1rem;justify-items:center;padding:.08rem;min-height:2.15rem}
+.fawn-app-grid .phone-app-icon {display:grid;place-items:center;width:1.35rem;height:1.35rem;border:1px solid #e6a9c9;border-radius:.34rem;color:#80365f;background:linear-gradient(#fff2f8,#f4bad9);box-shadow:0 1px 1px #ac648b33}
+.phone-app-icon svg {width:.94rem;height:.94rem}
+.fawn-app-grid .phone-icon-phone {background:#d9efde;color:#365b43;border-color:#b9d8c0}
+.fawn-app-grid .phone-icon-mail {background:#dceaf9;color:#405773;border-color:#b9cfe7}
+.woodland-id-front.profile-id {grid-template-columns:minmax(3rem,.72fr) minmax(0,2fr);gap:.48rem;padding:.45rem .65rem}
+.woodland-id-front dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.13rem .38rem;align-items:baseline;line-height:1.23;font-size:.8rem}
+.woodland-id-front dt {font-size:.72rem;letter-spacing:0}
+.woodland-id-front dd {margin:0}
+.woodland-id .profile-photo {padding:.22rem}
+.woodland-id .woodland-id-portrait {aspect-ratio:4/5;max-height:6rem}
+.woodland-id-header {padding:.35rem .45rem .65rem}
+.woodland-id-caption,.woodland-id-back {padding:.25rem .6rem}
+.woodland-id-stamp {position:relative;outline:1px dashed #b7749b;outline-offset:2px;background:#fff4fa;line-height:1.04;text-transform:uppercase;font-size:.56rem;letter-spacing:.04em}
+.woodland-id-stamp b {font-size:1.16rem}
+.woodland-id-stamp::after {position:absolute;content:"";right:-29%;top:41%;width:27%;height:26%;background:repeating-linear-gradient(0deg,#b7749b 0 1px,transparent 1px 3px);transform:rotate(12deg)}
+.profile-notes {position:relative;background:#fff4fa;border:1px dashed #d999bd}
+.profile-notes-heading {display:flex;gap:.35rem;align-items:center;justify-content:center;padding:.2rem .25rem .45rem;text-align:center}
+.profile-notes-heading h3 {margin:0;color:#783956}
+.profile-notes-heading img {width:1.35rem}
+.profile-bunny-sticker {float:right;width:2rem;height:2.5rem;object-fit:contain;margin:.2rem .1rem .1rem .35rem;mix-blend-mode:multiply}
+.profile-notes details {padding:.38rem .2rem}
 </style>
 </head>
 <body>
@@ -253,7 +284,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <img class="woodland-id-portrait" src="decor/fawn-portrait.webp" alt="Fawn standing among pink wildflowers">
             <figcaption>Fawn ♡</figcaption>
           </figure>
-          <dl><dt>Name</dt><dd>Fawn</dd><dt>Birthdate</dt><dd><time datetime="2024-04-12">12 April 2024</time></dd><dt>Sex</dt><dd>Female</dd><dt>Resident ID</dt><dd class="woodland-resident-id">PCW-00427</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd></dl>
+          <dl><dt>Name:</dt><dd>Fawn</dd><dt>Birthdate:</dt><dd><time datetime="2024-04-12">12 April 2024</time></dd><dt>Sex:</dt><dd>Female</dd><dt>Resident ID:</dt><dd class="woodland-resident-id">PCW-00427</dd><dt>Species:</dt><dd>Spotted woodland deer</dd><dt>Home:</dt><dd>Pink Clover Woods</dd></dl>
         </div>
         <div class="woodland-id-auth">
           <details id="woodland-id-chip" class="woodland-id-chip" data-resident-id="PCW-00427">
@@ -263,10 +294,11 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn ♡</p>
         </div>
         <p class="woodland-id-caption">Fictional keepsake · Fawn Notes</p>
-        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Usually found</dt><dd>Reading by the window when it rains</dd></dl><div class="woodland-id-back-marks"><span class="woodland-id-stamp">Clover<br>Woods ♡</span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg?v=6042719038" alt="Woodland barcode"><figcaption>6042719038</figcaption></figure></div><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
+        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack:</dt><dd>Wild strawberries</dd><dt>Usually found:</dt><dd>Reading by the window when it rains</dd></dl><div class="woodland-id-back-marks"><span class="woodland-id-stamp"><span>Pink Clover</span><b>✿</b><span>Woods Post</span></span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg?v=6042719038" alt="Woodland barcode"><figcaption>6042719038</figcaption></figure></div><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
       </div>
       <div class="profile-card profile-notes">
-        <h3>Little things about me</h3>
+        <div class="profile-notes-heading"><img class="fawn-bow" src="decor/bow.webp" alt=""><h3>Little things about me</h3><img class="fawn-bow" src="decor/bow.webp" alt=""></div>
+        <img class="profile-bunny-sticker" src="decor/widget-bunny.webp" alt="">
         <details><summary>Things I collect</summary><p>Ribbons, cute little trinkets, and books I know I’ll want to open again.</p></details>
         <details><summary>My perfect rainy day</summary><p>Reading by the window, listening to the rain, and writing down whatever comes to mind.</p></details>
         <details><summary>What I like to make</summary><p>Little poems, chibi sketches, and cute things I can make with my hands.</p></details>
@@ -276,6 +308,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <h3 id="profile-phone-title">Fawn’s phone</h3>
       <div class="profile-phone-top">
         <img class="profile-phone-frame" src="decor/profile-phone-supplied.webp" width="558" height="767" alt="">
+        <svg class="phone-filter" aria-hidden="true" width="0" height="0"><filter id="phone-clean-edge" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.8"/><feMorphology operator="dilate" radius="0.8" result="clean"/><feComposite in="SourceGraphic" in2="clean" operator="in"/></filter></svg>
         <div class="fawn-device-screen">
           <div class="fawn-device-clock"><time id="fawn-phone-time"></time><time id="fawn-phone-date"></time></div>
           <div id="fawn-lock-screen" class="fawn-lock-screen">
@@ -283,15 +316,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <button type="button" id="fawn-unlock">Unlock</button>
           </div>
           <div id="fawn-home-screen" hidden>
+            <div class="phone-widgets"><a href="#recipes" aria-label="Open recipes from the pudding widget"><img src="decor/widget-pudding.webp" alt=""></a><a href="#recipes" aria-label="Open recipes from the pastry widget"><img src="decor/widget-pastry.webp" alt=""></a><img src="decor/widget-bunny.webp" alt=""></div>
             <nav class="fawn-app-grid" aria-label="Phone apps">
-              <button type="button" id="fawn-settings-app"><span aria-hidden="true">⚙</span>Settings</button>
-              <a href="#bedroom" id="fawn-music-app"><span aria-hidden="true">♫</span>Music</a>
-              <a href="#study"><span aria-hidden="true">✎</span>Study</a>
-              <a href="#recipes"><span aria-hidden="true">🍓</span>Recipes</a>
-              <a href="#bookshelf"><span aria-hidden="true">📚</span>Books</a>
-              <a href="#wardrobe"><span aria-hidden="true">👗</span>Wardrobe</a>
-              <a href="#moods"><span aria-hidden="true">♡</span>Moods</a>
-              <a href="#journal"><span aria-hidden="true">📝</span>Journal</a>
+              <button type="button" id="fawn-settings-app"><span class="phone-app-icon phone-icon-settings" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="8"/></svg></span>Settings</button>
+              <a href="#bedroom" id="fawn-music-app"><span class="phone-app-icon phone-icon-music" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></span>Music</a>
+              <a href="#study"><span class="phone-app-icon phone-icon-study" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 5v14m3-9h6m-6 4h6"/></svg></span>Study</a>
+              <a href="#recipes"><span class="phone-app-icon phone-icon-recipes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14a7 7 0 0 1-14 0Zm4-3c-2-2 2-2 0-4m4 4c-2-2 2-2 0-4m3 13h-8"/></svg></span>Recipes</a>
+              <a href="#bookshelf"><span class="phone-app-icon phone-icon-books" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v13c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v13"/></svg></span>Books</a>
+              <a href="#wardrobe"><span class="phone-app-icon phone-icon-wardrobe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 4 3 4-3 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg></span>Wardrobe</a>
+              <a href="#moods"><span class="phone-app-icon phone-icon-moods" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4 12C0 7 7 2 12 8c5-6 12-1 8 4Z"/></svg></span>Moods</a>
+              <a href="#journal"><span class="phone-app-icon phone-icon-journal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h13v16H6zM4 8h4m-4 4h4m-4 4h4m3-7h5m-5 4h5"/></svg></span>Journal</a>
+              <button type="button" id="fawn-mail-app"><span class="phone-app-icon phone-icon-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Mail</button>
+              <button type="button" id="fawn-call-app"><span class="phone-app-icon phone-icon-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 4 5c-3 4 10 17 15 15l2-3-5-4-2 2c-3-1-5-3-6-6l2-2z"/></svg></span>Phone</button>
             </nav>
             <button type="button" id="fawn-lock">Lock screen</button>
           </div>
@@ -352,6 +388,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="actions"><button class="primary" type="submit" data-owner-only hidden>Save</button><button id="collection-remove" type="button" hidden>Delete</button></div>
   </form>
 </dialog>
-<script src="profile-phone.js?v=2" defer></script>
+<dialog id="fawn-mail-dialog" aria-labelledby="phone-mail-title"><form method="dialog"><button class="close" aria-label="Close mail">×</button></form><h2 id="phone-mail-title">Fawn’s inbox</h2><details><summary>A note from Fawn ♡</summary><p>Hi! I’m glad you found my little corner. Make yourself at home.</p></details></dialog>
+<dialog id="fawn-call-dialog" aria-labelledby="phone-call-title"><form method="dialog"><button class="close" aria-label="Close phone">×</button></form><h2 id="phone-call-title">Call Fawn</h2><p id="fawn-call-status" aria-live="polite">Pretend call to Fawn’s woodland voicemail.</p><button id="fawn-call-toggle" type="button">Call</button></dialog>
+<script src="profile-phone.js?v=3" defer></script>
 </body>
 </html>
