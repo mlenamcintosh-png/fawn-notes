@@ -251,6 +251,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .fawn-app-cluster {grid-template-rows:repeat(2,minmax(0,1fr))}
 .fawn-app-cluster .phone-app-picture {width:clamp(.9rem,11cqw,2rem)}
 .fawn-app-grid .fawn-app-dock .phone-app-icon {width:clamp(.9rem,12cqw,2rem)}
+
+.fawn-device-screen .fawn-app-grid {display:flex;flex-direction:column;flex:1;align-items:stretch;justify-content:start}
+.fawn-app-group {flex:none;height:clamp(3.5rem,36cqw,6.25rem)}
+.fawn-dessert-tile {position:relative;min-width:0;min-height:0}
+.fawn-app-grid .fawn-dessert-widget {position:absolute;inset:0}
+.fawn-app-dock {flex:none}
 </style>
 </head>
 <body>
@@ -401,7 +407,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           <div id="fawn-home-screen" hidden>
             <nav class="fawn-app-grid" aria-label="Phone apps">
               <div class="fawn-app-group fawn-widget-leading">
-                <img class="fawn-dessert-widget" src="decor/cupcake-widget.webp" alt="Cupcake with a pink bow" width="230" height="230">
+                <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/cupcake-widget.webp" alt="Cupcake with a pink bow" width="230" height="230"></div>
                 <div class="fawn-app-cluster"><button type="button" id="fawn-settings-app"><img class="phone-app-picture" src="decor/app-swirl.webp" alt="" width="220" height="220">Settings</button>
                   <a href="#bedroom" id="fawn-music-app"><img class="phone-app-picture" src="decor/app-jelly.webp" alt="" width="220" height="220">Music</a>
                   <a href="#study"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Study</a>
@@ -412,7 +418,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
                   <a href="#wardrobe"><img class="phone-app-picture" src="decor/widget-pastry.webp" alt="" width="220" height="220">Wardrobe</a>
                   <a href="#moods"><img class="phone-app-picture" src="decor/app-mochi.webp" alt="" width="220" height="220">Moods</a>
                   <a href="#journal"><img class="phone-app-picture" src="decor/widget-pudding.webp" alt="" width="220" height="220">Journal</a></div>
-                <img class="fawn-dessert-widget" src="decor/dessert-widget.webp" alt="Dessert with pink glaze" width="230" height="230">
+                <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/dessert-widget.webp" alt="Dessert with pink glaze" width="230" height="230"></div>
               </div>
               <div class="fawn-app-dock">
                 <button type="button" id="fawn-call-app"><span class="phone-app-icon phone-icon-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 4 5c-3 4 10 17 15 15l2-3-5-4-2 2c-3-1-5-3-6-6l2-2z"/></svg></span>Phone</button>
