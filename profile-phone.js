@@ -78,6 +78,8 @@ const callTranscript = document.getElementById('fawn-call-transcript');
 
 const woodlandContacts = { '0427': ['Fawn', 'Oh, hello! Fawn speaking. I’d stay and chat, but I put icing on a warm cake and it’s making a run for the edge. Bye, darling!'], ...{"0314":["Woodland Animal Rescue","Juniper speaking! Our smallest patient got stuck in a teacup. The teacup has been discharged and the hedgehog is demanding a biscuit."],"0816":["Fairy Magazine Desk","The Dewdrop Dispatch! Your issue is in Fawn Mail. I’d read you the cover story, but our moth editor has eaten half the proof."],"0240":["Moonbeam Bakery","The strawberry buns are cooling by the window. If anyone asks, the missing one was a quality control incident."]} };
 const callContact = document.getElementById('fawn-call-contact');
+const alternateReplies = {"0427":["Oh hi! I can’t stay. There’s a ribbon tied to the kettle and I’m about to learn why. Bye, darling!","Hello, love! I’d chat longer, but the rain just started and I’ve left my book open on the windowsill."],"0314":["Rescue desk, Juniper here. Today we rescued a duckling from a flowerpot. The duckling is adamant it was gardening.","A siskin flew into our waiting room, inspected the seed mix, and left a strongly worded chirp."],"0816":["Dewdrop Dispatch here! Next month we are interviewing a fairy who rents out umbrellas to beetles.","This issue has a correction. Our mushroom recipe called for a pinch of moonlight, which is unfortunately not sold by the spoonful."],"0240":["Moonbeam Bakery! The cake is ready, but the sugar mice have negotiated first slice.","The oven is warm and the jam tarts are cooling. Please disregard the flour tracks. They are our baker’s."]};
+const callCounts = Object.create(null);
 let dialed = '';
 let ringContext;
 let answerTimer;
@@ -185,7 +187,10 @@ callButton.addEventListener('click', () => {
   callStatus.textContent = 'Ringing…';
   endButton.focus();
   ring();
-  answerTimer = setTimeout(() => answerFawnCall(contact), 5000);
+  const replies = [contact[1], ...alternateReplies[dialed]];
+  const count = callCounts[dialed] || 0;
+  callCounts[dialed] = count + 1;
+  answerTimer = setTimeout(() => answerFawnCall([contact[0], replies[count % replies.length]]), 5000);
 });
 endButton.addEventListener('click', () => {
   if (callStatus.textContent === 'Call ended') {
@@ -195,3 +200,67 @@ endButton.addEventListener('click', () => {
     endFawnCall();
   }
 });
+
+const calendar = document.getElementById('fawn-calendar-dialog');
+const calendarDays = document.getElementById('fawn-calendar-days');
+const calendarTitle = document.getElementById('fawn-calendar-month');
+const calendarEvents = document.getElementById('fawn-calendar-events');
+const monthFormat = new Intl.DateTimeFormat('en-BB', {month:'long', year:'numeric'});
+const dateParts = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Barbados', year:'numeric', month:'numeric', day:'numeric'});
+const holidays = {
+  0: [[1,'First Dawn'],[18,'Warm Cocoa Day']],
+  1: [[14,'Ribbon Letters Day']],
+  2: [[20,'First Clover Day']],
+  3: [[12,'Fawn’s birthday'],[26,'Wildflower Picnic']],
+  4: [[9,'Strawberry Picking Day']],
+  5: [[21,'Firefly Evening']],
+  6: [[14,'Rainy Window Reading Day']],
+  7: [[8,'Fairy Post Day']],
+  8: [[22,'Pressed Flower Day']],
+  9: [[31,'Lanterns in the Woods']],
+  10: [[15,'The Woodland Book Swap']],
+  11: [[14,'Dewdrop Dispatch Day'],[25,'Holly & Honey Feast']]
+};
+let calendarMonth;
+function renderCalendar() {
+  const year = calendarMonth.getFullYear();
+  const month = calendarMonth.getMonth();
+  const today = Object.fromEntries(dateParts.formatToParts(new Date()).map(part => [part.type, Number(part.value)]));
+  const firstWeekday = calendarMonth.getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const events = new Map(holidays[month]);
+  calendarTitle.textContent = monthFormat.format(calendarMonth);
+  calendarDays.replaceChildren();
+  for (let index = 0; index < firstWeekday + daysInMonth; index += 7) {
+    const row = calendarDays.insertRow();
+    for (let column = 0; column < 7; column++) {
+      const cell = row.insertCell();
+      const day = index + column - firstWeekday + 1;
+      if (day < 1 || day > daysInMonth) continue;
+      cell.textContent = day;
+      if (events.has(day)) {
+        cell.classList.add('fawn-holiday');
+        cell.setAttribute('aria-label', day + ', ' + events.get(day));
+      }
+      if (year === today.year && month + 1 === today.month && day === today.day) cell.setAttribute('aria-current', 'date');
+    }
+  }
+  calendarEvents.replaceChildren();
+  for (const [day, title] of events) {
+    const item = document.createElement('li');
+    item.textContent = day + ' · ' + title;
+    calendarEvents.append(item);
+  }
+}
+document.getElementById('fawn-calendar-app').addEventListener('click', () => {
+  const today = Object.fromEntries(dateParts.formatToParts(new Date()).map(part => [part.type, Number(part.value)]));
+  calendarMonth = new Date(today.year, today.month - 1, 1);
+  renderCalendar();
+  calendar.showModal();
+});
+for (const [button, offset] of [['fawn-calendar-prev', -1], ['fawn-calendar-next', 1]]) {
+  document.getElementById(button).addEventListener('click', () => {
+    calendarMonth.setMonth(calendarMonth.getMonth() + offset);
+    renderCalendar();
+  });
+}

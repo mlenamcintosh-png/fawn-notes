@@ -266,6 +266,19 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .woodland-directory summary {cursor:pointer;font-weight:650}
 .woodland-directory div {display:grid;gap:.15rem;margin-top:.35rem}
 .woodland-directory button {display:flex;justify-content:space-between;gap:.35rem;padding:.25rem .45rem;color:inherit;background:#fff;border:1px solid #ead3e1;border-radius:.38rem;text-align:left;cursor:pointer;font:inherit;font-size:.82rem}
+
+.profile-phone-frame {mix-blend-mode:normal;clip-path:inset(5.88% 10.55% 5.84% 10.55% round 13% / 8%)}
+.fawn-dock-middle {display:grid;justify-items:center;gap:.12rem;grid-column:2}
+.fawn-app-grid .fawn-dock-middle .phone-app-picture {width:clamp(1.05rem,15cqw,2.45rem)}
+.fawn-support-link {margin:.5rem 0;font-size:.88rem}
+.fawn-support-link a {color:#713653;text-decoration:underline}
+.fawn-calendar-controls {display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin:.6rem 0}
+.fawn-calendar-controls h3 {text-align:center;margin:0;font-size:1rem}
+.fawn-calendar-grid {width:100%;border-collapse:collapse;text-align:center;table-layout:fixed;font-size:.83rem}
+.fawn-calendar-grid th,.fawn-calendar-grid td {border:1px solid #efd4e3;padding:.27rem .08rem}
+.fawn-calendar-grid td.fawn-holiday {background:#f7d3e6;font-weight:700;color:#6d2b50}
+.fawn-calendar-grid td[aria-current=date] {outline:2px solid #a6557f;outline-offset:-2px}
+#fawn-calendar-events {padding-left:1.15rem;margin:.7rem 0 .25rem}
 </style>
 </head>
 <body>
@@ -431,7 +444,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
               </div>
               <div class="fawn-app-dock">
                 <button type="button" id="fawn-call-app"><span class="phone-app-icon phone-icon-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 4 5c-3 4 10 17 15 15l2-3-5-4-2 2c-3-1-5-3-6-6l2-2z"/></svg></span>Phone</button>
-                <button type="button" id="fawn-lock">Lock screen</button>
+                <div class="fawn-dock-middle"><button type="button" id="fawn-calendar-app"><img class="phone-app-picture" src="decor/cocoa-calendar.webp" alt="" width="736" height="736">Calendar</button><button type="button" id="fawn-lock">Lock screen</button></div>
                 <button type="button" id="fawn-mail-app"><span class="phone-app-icon phone-icon-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Mail</button>
               </div>
             </nav>
@@ -510,7 +523,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <dialog id="fawn-call-dialog" class="fawn-dialer" aria-labelledby="phone-call-title">
   <form method="dialog" class="fawn-call-close"><button aria-label="Close phone">×</button></form>
   <h2 id="phone-call-title">Phone</h2>
-  <div id="fawn-dial-screen"><details class="woodland-directory" open><summary>Woodland directory · fictional calls</summary><div><button type="button" data-extension="0427">Fawn <strong>0427</strong></button><button type="button" data-extension="0314">Woodland Animal Rescue <strong>0314</strong></button><button type="button" data-extension="0816">Fairy Magazine Desk <strong>0816</strong></button><button type="button" data-extension="0240">Moonbeam Bakery <strong>0240</strong></button></div></details>
+  <div id="fawn-dial-screen"><p class="fawn-support-link"><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find real crisis support</a></p><details class="woodland-directory" open><summary>Woodland directory · fictional calls</summary><div><button type="button" data-extension="0427">Fawn <strong>0427</strong></button><button type="button" data-extension="0314">Woodland Animal Rescue <strong>0314</strong></button><button type="button" data-extension="0816">Fairy Magazine Desk <strong>0816</strong></button><button type="button" data-extension="0240">Moonbeam Bakery <strong>0240</strong></button></div></details>
     <output id="fawn-dial-number" aria-label="Number entered">Enter an extension</output>
     <div class="fawn-dial-keys"><button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button><button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button><button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button><button type="button" data-digit="*">*</button><button type="button" data-digit="0">0</button><button type="button" data-digit="#">#</button></div>
     <div class="fawn-dial-actions"><button type="button" id="fawn-dial-delete">Delete</button><button type="button" id="fawn-call-toggle" disabled>Call</button></div>
@@ -523,6 +536,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button id="fawn-end-call" type="button">End call</button>
   </div>
 </dialog>
-<script src="profile-phone.js?v=5" defer></script>
+<dialog id="fawn-calendar-dialog" class="fawn-inbox" aria-labelledby="fawn-calendar-title">
+  <header class="fawn-inbox-header"><h2 id="fawn-calendar-title">Woodland calendar</h2><form method="dialog"><button aria-label="Close calendar">×</button></form></header>
+  <div class="fawn-calendar-controls"><button type="button" id="fawn-calendar-prev">Previous</button><h3 id="fawn-calendar-month" aria-live="polite"></h3><button type="button" id="fawn-calendar-next">Next</button></div>
+  <table class="fawn-calendar-grid" aria-labelledby="fawn-calendar-month"><thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody id="fawn-calendar-days"></tbody></table>
+  <ul id="fawn-calendar-events"></ul>
+</dialog>
+<script src="profile-phone.js?v=6" defer></script>
 </body>
 </html>
