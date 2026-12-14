@@ -33,38 +33,231 @@ const mailSearch = document.getElementById('fawn-mail-search');
 const mailList = document.getElementById('fawn-inbox-list');
 const mailMessage = document.getElementById('fawn-mail-message');
 const mailBack = document.getElementById('fawn-mail-back');
-const mailRows = [...phoneMail.querySelectorAll('[data-mail]')];
 const messages = {
   fairy: {sender:'The Dewdrop Dispatch · Fairy magazine', subject:'December issue · A fairy’s guide to moonlit baking', body:'Dear Fawn, your monthly fairy magazine is here! This issue has sugared violet biscuits, a tiny interview with a moth who keeps eating the guest list, and three ways to dry your wings without smudging the glitter.'},
   welcome: { subject:'A note from Fawn ♡', body:'Hi! I’m glad you found my little corner. Make yourself at home.' },
   recipe: { subject:'Recipe book', body:'I’m keeping my baking notes in the recipe book. If anything looks pink enough to eat, it probably ended up in there.' }
 };
 let openedMail;
-document.getElementById('fawn-mail-app').addEventListener('click', () => phoneMail.showModal());
-mailSearch.addEventListener('input', () => {
-  const query = mailSearch.value.trim().toLowerCase();
-  for (const row of mailRows) row.hidden = !row.textContent.toLowerCase().includes(query);
-  document.getElementById('fawn-mail-empty').hidden = mailRows.some(row => !row.hidden);
-});
-for (const row of mailRows) {
-  row.addEventListener('click', () => {
-    const message = messages[row.dataset.mail];
-    document.getElementById('fawn-mail-subject').textContent = message.subject;
-    document.getElementById('fawn-mail-sender').textContent = message.sender || 'Fawn · Pink Clover Woods';
-    document.getElementById('fawn-mail-body').textContent = message.body;
-    document.getElementById('fawn-mail-recipe-link').hidden = row.dataset.mail !== 'recipe';
-    openedMail = row;
-    mailList.hidden = true;
-    mailMessage.hidden = false;
-    mailBack.focus();
-  });
+function openFawnMail() {
+  mailList.hidden = false;
+  mailMessage.hidden = true;
+  mailSearch.value = '';
+  filterFawnMail();
+  if (!phoneMail.open) phoneMail.showModal();
 }
+document.getElementById('fawn-mail-app').addEventListener('click', openFawnMail);
+function filterFawnMail() {
+  const query = mailSearch.value.trim().toLowerCase();
+  const rows = [...phoneMail.querySelectorAll('[data-mail]')];
+  for (const row of rows) row.hidden = !row.textContent.toLowerCase().includes(query);
+  document.getElementById('fawn-mail-empty').hidden = rows.some(row => !row.hidden);
+}
+mailSearch.addEventListener('input', filterFawnMail);
+phoneMail.querySelector('.fawn-mail-rows').addEventListener('click', event => {
+  const row = event.target.closest('[data-mail]');
+  if (!row) return;
+  const id = row.dataset.mail;
+  const message = messages[id];
+  document.getElementById('fawn-mail-subject').textContent = message.subject;
+  document.getElementById('fawn-mail-sender').textContent = message.sender || 'Fawn · Pink Clover Woods';
+  document.getElementById('fawn-mail-body').textContent = message.body;
+  document.getElementById('fawn-mail-recipe-link').hidden = id !== 'recipe';
+  visitWork.hidden = !message.route;
+  if (message.route) visitWork.href = message.route;
+  if (jobsState.mail[id] && !jobsState.mail[id].read) {
+    jobsState.mail[id].read = true;
+    saveJobState();
+    renderJobMail();
+  }
+  openedMail = row;
+  mailList.hidden = true;
+  mailMessage.hidden = false;
+  mailBack.focus();
+});
 mailBack.addEventListener('click', () => {
   mailMessage.hidden = true;
   mailList.hidden = false;
   openedMail?.focus();
 });
 document.getElementById('fawn-mail-recipe-link').addEventListener('click', () => phoneMail.close());
+
+const woodlandJobs = {
+  chef: ['Chef', 'Moonbeam Bakery', '#recipes', [
+    ['A vanilla cake for the picnic', 'The picnic order just came in. Can you pull the Vanilla Cloud Cake card before we start mixing?'],
+    ['The jam jar is open', 'We have raspberry jam left over from the morning bake. Could you check the Little Lantern Jam Cookies card for the next batch?']
+  ]],
+  vet: ['Vet', 'Woodland Animal Rescue', '#animal-rescue', [
+    ['Pip is waiting for a check-in', 'Hi, Juniper here! A duckling named Pip is waiting in the clinic. Could you open his chart and help him settle?'],
+    ['A quiet cubby for Bramble', 'Bramble has had a fright. Could you help get her cubby ready while I check in with Posy’s family?']
+  ]],
+  designer: ['Designer', 'Thimble & Bow Tailors', '#thimble-and-bow', [
+    ['A cape fitting this afternoon', 'Could you take a look at the blush cape in our window? We’re getting it ready for its first fitting.'],
+    ['One last ribbon', 'We found a cream ribbon for the cape. Could you stop by and check how it looks with the fabric?']
+  ]],
+  librarian: ['Librarian', 'Bramble Library', '#bramble-library', [
+    ['A book with a stowaway', 'Could you check the returns desk? One book came back with a pressed leaf and possibly a sleeping mouse.'],
+    ['Room on the bottom shelf', 'The smallest readers are coming in. Could you help get the bottom shelf ready?']
+  ]],
+  courier: ['Courier', 'Petal Post Office', '#petal-post', [
+    ['A parcel for Fawn', 'We need someone to check the collection shelf. Fawn’s parcel is wrapped in a leaf, and it keeps chirping.'],
+    ['Butterfly on break', 'Our butterfly courier has stopped for a flower break. Could you check the post office for the next delivery?']
+  ]],
+  editor: ['Magazine editor', 'Fairy Magazine Desk', '#fairy-magazine', [
+    ['We need a second pair of eyes', 'The moth has eaten a corner of the proof. Could you read the issue notice and tell us what’s still there?'],
+    ['Violets on the cover', 'We’re putting the next proof together. Could you check the issue board before we send it to print?']
+  ]],
+  forecaster: ['Weather forecaster', 'Firefly Weather Desk', '#firefly-weather', [
+    ['Mist rolling in by the ferns', 'The frogs say it’s about to rain. Could you check tonight’s forecast at the desk?'],
+    ['Firefly count at the pond', 'The fireflies are coming out early. Could you check the evening report before the lanterns go on?']
+  ]]
+};
+const jobsKey = 'fawn-woodland-jobs-v1';
+const jobPicker = document.getElementById('woodland-job');
+const jobStatus = document.getElementById('woodland-job-status');
+const soundToggle = document.getElementById('woodland-job-sound');
+const jobAlert = document.getElementById('woodland-job-alert');
+const jobAlertText = document.getElementById('woodland-job-alert-text');
+const mailBadge = document.getElementById('woodland-mail-badge');
+const inboxRows = phoneMail.querySelector('.fawn-mail-rows');
+const visitWork = document.getElementById('woodland-job-visit');
+const jobMail = new Map();
+const workRows = new Map();
+const requestDelays = [7000, 75000];
+let jobsState = {job:'', joined:0, sound:false, mail:{}};
+let requestTimer;
+let jobAudio;
+
+for (const [job, [label, sender, route, requests]] of Object.entries(woodlandJobs)) {
+  jobPicker.add(new Option(label + ' · ' + sender, job));
+  requests.forEach(([subject, body], i) => {
+    jobMail.set(job + '-' + i, {sender, route, subject, body});
+  });
+}
+try {
+  const saved = JSON.parse(localStorage.getItem(jobsKey));
+  if (saved) {
+    if (Object.hasOwn(woodlandJobs, saved.job) && Number.isFinite(saved.joined)) {
+      jobsState.job = saved.job;
+      jobsState.joined = saved.joined;
+    }
+    jobsState.sound = saved.sound === true;
+    for (const id of jobMail.keys()) {
+      const entry = saved.mail?.[id];
+      if (Number.isFinite(entry?.at)) jobsState.mail[id] = {at:entry.at, read:entry.read === true};
+    }
+  }
+} catch {}
+jobPicker.value = jobsState.job;
+soundToggle.checked = jobsState.sound;
+
+function saveJobState() {
+  try { localStorage.setItem(jobsKey, JSON.stringify(jobsState)); } catch {}
+}
+function prepareJobAudio() {
+  if (!soundToggle.checked) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    jobAudio ??= new Audio();
+    if (jobAudio.state === 'suspended') jobAudio.resume().catch(() => {});
+  } catch {}
+}
+function playJobPing() {
+  if (!jobsState.sound || jobAudio?.state !== 'running') return;
+  const now = jobAudio.currentTime;
+  const volume = jobAudio.createGain();
+  volume.gain.setValueAtTime(.12, now);
+  volume.gain.exponentialRampToValueAtTime(.001, now + .32);
+  volume.connect(jobAudio.destination);
+  const tone = jobAudio.createOscillator();
+  tone.frequency.setValueAtTime(784, now);
+  tone.frequency.setValueAtTime(1047, now + .09);
+  tone.connect(volume);
+  tone.onended = () => volume.disconnect();
+  tone.start();
+  tone.stop(now + .33);
+}
+function renderJobMail() {
+  const delivered = Object.entries(jobsState.mail).sort((a,b) => a[1].at - b[1].at);
+  for (const [id, entry] of delivered) {
+    if (!workRows.has(id)) {
+      const message = jobMail.get(id);
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.dataset.mail = id;
+      const icon = document.createElement('span');
+      icon.className = 'fawn-mail-avatar';
+      icon.textContent = '✦';
+      icon.setAttribute('aria-hidden','true');
+      const details = document.createElement('span');
+      const sender = document.createElement('strong');
+      const subject = document.createElement('span');
+      const tag = document.createElement('small');
+      sender.textContent = message.sender;
+      subject.textContent = message.subject;
+      tag.textContent = 'Work request';
+      details.append(sender, subject, tag);
+      row.append(icon, details);
+      inboxRows.prepend(row);
+      messages[id] = message;
+      workRows.set(id, row);
+    }
+    workRows.get(id).toggleAttribute('data-unread', !entry.read);
+  }
+  const unread = delivered.filter(([, entry]) => !entry.read);
+  const latest = unread.at(-1)?.[0];
+  jobAlert.hidden = !latest;
+  mailBadge.hidden = !latest;
+  mailBadge.textContent = String(unread.length);
+  mailBadge.setAttribute('aria-label', unread.length + ' unread work requests');
+  jobAlertText.textContent = latest ? 'New work mail from ' + jobMail.get(latest).sender : '';
+  filterFawnMail();
+}
+function scheduleJobRequests() {
+  clearTimeout(requestTimer);
+  const job = jobsState.job;
+  if (!job) return;
+  let delivered = false;
+  for (const [i, delay] of requestDelays.entries()) {
+    const id = job + '-' + i;
+    if (jobsState.mail[id]) continue;
+    const remaining = jobsState.joined + delay - Date.now();
+    if (remaining > 0) {
+      requestTimer = setTimeout(scheduleJobRequests, remaining);
+      break;
+    }
+    jobsState.mail[id] = {at:jobsState.joined + delay, read:false};
+    delivered = true;
+  }
+  if (delivered) {
+    saveJobState();
+    renderJobMail();
+    playJobPing();
+  }
+}
+function updateJobStatus() {
+  jobStatus.textContent = jobsState.job ? 'On duty as ' + woodlandJobs[jobsState.job][0] + '.' : 'You’re off duty.';
+}
+jobPicker.addEventListener('change', () => {
+  jobsState.job = jobPicker.value;
+  jobsState.joined = Date.now();
+  saveJobState();
+  prepareJobAudio();
+  updateJobStatus();
+  scheduleJobRequests();
+});
+soundToggle.addEventListener('change', () => {
+  jobsState.sound = soundToggle.checked;
+  saveJobState();
+  prepareJobAudio();
+});
+document.addEventListener('pointerdown', prepareJobAudio);
+document.getElementById('woodland-job-open-mail').addEventListener('click', () => openFawnMail());
+visitWork.addEventListener('click', () => phoneMail.close());
+updateJobStatus();
+renderJobMail();
+scheduleJobRequests();
 
 const phoneCall = document.getElementById('fawn-call-dialog');
 const dialScreen = document.getElementById('fawn-dial-screen');
