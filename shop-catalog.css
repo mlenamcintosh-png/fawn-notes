@@ -1,0 +1,16 @@
+.shop-filter {display:flex;flex-wrap:wrap;align-items:end;gap:.55rem;margin:.75rem 0}
+.shop-filter label {display:grid;gap:.2rem;min-width:min(100%,10rem)}
+.shop-filter input,.shop-filter select {max-width:100%;margin:0}
+.shop-photo-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.2rem),1fr));gap:.6rem;padding:0;list-style:none}
+.shop-product {display:flex;flex-direction:column;gap:.25rem;min-width:0;padding:.4rem;border:1px solid #e3b4ca;border-radius:.65rem;background:#fff2f8;color:#603049}
+.shop-product button {margin-top:auto;font-size:.82rem}
+.shop-product strong {font-size:.91rem}
+.shop-product small {font-size:.76rem}
+.shop-product a {align-self:flex-start;font-size:.72rem}
+.shop-photo {width:100%;aspect-ratio:var(--ratio,200/172);border-radius:.38rem;background-color:#fff8fc;background-image:var(--sheet);background-size:var(--size);background-position:var(--position);background-repeat:no-repeat}
+#tailor-shop .shop-photo {--ratio:220/280}
+#thimble-and-bow,#clover-corner {max-width:65rem}
+.shop-till {margin:1rem 0;scroll-margin-top:1rem}
+#shop-fitting-photo {max-width:13rem;margin:.5rem auto;--ratio:220/280}
+#resident-closet .shop-photo {max-width:5rem;--ratio:220/280}
+#resident-closet li {margin:.4rem 0}

@@ -397,7 +397,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=2" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
-<script type="module" src="my-space.js?v=3"></script>
+<script src="shop-catalog.js?v=1" defer></script>
+<script type="module" src="my-space.js?v=4"></script>
+<link rel="stylesheet" href="shop-catalog.css?v=1">
 </head>
 <body>
 <header class="masthead">
@@ -744,14 +746,25 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" data-tailor-room="shop">Enter Thimble &amp; Bow</button>
   </div>
   <div class="resident-panel" id="tailor-shop" hidden>
-    <h3>On the sales floor</h3><p>The rails are empty while the tailors prepare the first collection.</p>
+    <h3>On the sales floor</h3>
+    <div class="shop-filter"><label>Collection <select id="fashion-filter"><option value="">All aesthetics</option></select></label><label>Find clothes <input id="fashion-search" type="search"></label></div>
+    <p id="fashion-count" role="status"></p>
+    <ul id="fashion-stock" class="shop-photo-grid"></ul>
+    <form id="tailor-till" class="resident-panel shop-till" hidden>
+      <h4>Tailor’s checkout</h4><p id="tailor-till-item"></p>
+      <label>Payment <select name="payment"><option value="buy_card">Woodland card</option><option value="buy_cash">Cash</option></select></label>
+      <label id="tailor-cash-tender" hidden>Cash handed over <input name="cash" type="number" min=".01" step=".01"></label>
+      <button type="submit" class="primary">Pay tailor</button>
+      <button type="button" id="tailor-till-cancel">Cancel</button>
+      <p id="tailor-till-status" role="status"></p>
+    </form>
     <button type="button" data-tailor-room="fitting">Enter the fitting room</button>
     <button type="button" data-tailor-room="outside">Back outside</button>
   </div>
   <div class="resident-panel" id="tailor-fitting" hidden>
     <h3>Fitting room</h3>
     <div class="tailor-display"><span class="tailor-form" aria-label="Dressmaker’s mannequin" role="img"><i></i></span></div>
-    <p>When the first pieces go on sale, you’ll be able to try them on here.</p>
+    <p id="shop-fitting-note">Choose a piece on the sales floor to see its photo here.</p><div id="shop-fitting-photo" class="shop-photo" hidden></div>
     <button type="button" data-tailor-room="shop">Back to the sales floor</button>
   </div>
 </section>
@@ -774,13 +787,13 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <h2 id="clover-corner-title">Clover Corner Supermarket</h2>
   <div class="tailor-awning" aria-hidden="true"></div>
   <p class="clover-cashier">“Take your time browsing. I’ll be at the till when you’re ready.” <strong>— Clover, cashier</strong></p>
-  <ul class="clover-shelves">
-    <li><span aria-hidden="true">🍓</span><strong>Basket of strawberries</strong><small>$6.50</small><button type="button" data-clover-product="berries">Take to cashier</button></li>
-    <li><span aria-hidden="true">🥛</span><strong>Bottle of oat milk</strong><small>$4.25</small><button type="button" data-clover-product="milk">Take to cashier</button></li>
-    <li><span aria-hidden="true">🍞</span><strong>Little sourdough loaf</strong><small>$5.00</small><button type="button" data-clover-product="bread">Take to cashier</button></li>
-    <li><span aria-hidden="true">🫙</span><strong>Jar of raspberry jam</strong><small>$7.25</small><button type="button" data-clover-product="jam">Take to cashier</button></li>
-  </ul>
-  <form id="clover-cashier-form" class="resident-panel" hidden>
+  <div class="shop-filter">
+    <label>Aisle <select id="grocery-filter"><option value="">All aisles</option></select></label>
+    <label>Find groceries <input id="grocery-search" type="search"></label>
+  </div>
+  <p id="grocery-count" role="status"></p>
+  <ul id="grocery-stock" class="shop-photo-grid"></ul>
+  <form id="clover-cashier-form" class="resident-panel shop-till" hidden>
     <h3>Clover’s till</h3>
     <p id="clover-cashier-item"></p>
     <label>Payment <select name="payment"><option value="buy_card">Woodland card</option><option value="buy_cash">Cash</option></select></label>

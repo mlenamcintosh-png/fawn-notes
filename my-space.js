@@ -127,7 +127,7 @@ async function syncSession(session) {
   }
   if (authDialog.open) authDialog.close();
   if (returnedFromEmail) {
-    if (pendingProduct) location.hash = 'clover-corner';
+    if (shopItems.has(pendingProduct)) location.hash = shopItems.get(pendingProduct).kind === 'grocery' ? 'clover-corner' : 'thimble-and-bow';
     else openSpace();
   }
   status.textContent = 'Opening My Space…';
@@ -337,7 +337,8 @@ function clearWallet() {
   displayText('resident-cash','');
   byId('resident-closet').replaceChildren();
   atm.reset();
-  cashier.reset();
+  byId('clover-cashier-form').reset();
+  byId('tailor-till').reset();
   walletPanel.hidden = true;
   walletApp.setAttribute('aria-expanded','false');
 }
@@ -420,9 +421,7 @@ transfer.addEventListener('submit', event => {
 const atm = byId('clover-atm-form');
 const atmStatus = byId('clover-atm-status');
 let bankAction = 'atm_balance';
-const cashier = byId('clover-cashier-form');
-const shopItems = {berries:'Basket of strawberries · $6.50',milk:'Bottle of oat milk · $4.25',
-  bread:'Little sourdough loaf · $5.00',jam:'Jar of raspberry jam · $7.25'};
+const shopItems = new Map(window.woodlandCatalog.map(product => [product.id,product]));
 function moneyCents(value) { return Math.round(Number(value) * 100); }
 function showCash(amount) { displayText('resident-cash', money.format(amount/100) + ' in play cash'); }
 function chooseBankAction(action) {
@@ -499,55 +498,86 @@ atm.addEventListener('submit', async event => {
   finally { confirm.disabled = false; }
 });
 
-function showCashier() {
-  if (!Object.hasOwn(shopItems,pendingProduct)) return;
-  cashier.hidden = false;
-  displayText('clover-cashier-item',shopItems[pendingProduct]);
-  byId('clover-cashier-status').textContent = '';
+const groceryTill = byId('clover-cashier-form');
+const fashionTill = byId('tailor-till');
+const tillFor = product => product.kind === 'grocery' ? groceryTill : fashionTill;
+function displaySelectedProduct(focus = false) {
+  const product = shopItems.get(pendingProduct);
+  if (!product) return;
+  const till = tillFor(product);
+  const grocery = till === groceryTill;
+  if (!grocery && location.hash === '#thimble-and-bow' && byId('tailor-shop').hidden) {
+    document.querySelector('[data-tailor-room="shop"]').click();
+  }
+  till.hidden = false;
+  displayText(grocery ? 'clover-cashier-item' : 'tailor-till-item', product.name + ' · ' + money.format(product.cents/100));
+  displayText(grocery ? 'clover-cashier-status' : 'tailor-till-status', '');
+  if (focus) {
+    till.scrollIntoView({block:'nearest'});
+    till.elements.payment.focus({preventScroll:true});
+  }
 }
-for (const button of document.querySelectorAll('[data-clover-product]')) {
-  button.addEventListener('click', () => {
-    pendingProduct = button.dataset.cloverProduct;
-    try { sessionStorage.setItem('fawn-pending-shop-item',pendingProduct); } catch {}
-    showCashier();
-    cashier.elements.payment.focus();
+function showResumedCheckout() {
+  const product = shopItems.get(pendingProduct);
+  if (product && location.hash === (product.kind === 'grocery' ? '#clover-corner' : '#thimble-and-bow')) {
+    displaySelectedProduct();
+  }
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-shop-product]');
+  if (!button) return;
+  groceryTill.hidden = true;
+  fashionTill.hidden = true;
+  pendingProduct = button.dataset.shopProduct;
+  try { sessionStorage.setItem('fawn-pending-shop-item',pendingProduct); } catch {}
+  displaySelectedProduct(true);
+});
+for (const [till, tenderId, cancelId, statusId] of [
+  [groceryTill,'clover-cash-tender','clover-cashier-cancel','clover-cashier-status'],
+  [fashionTill,'tailor-cash-tender','tailor-till-cancel','tailor-till-status']
+]) {
+  till.elements.payment.addEventListener('change', () => {
+    const cash = till.elements.payment.value === 'buy_cash';
+    byId(tenderId).hidden = !cash;
+    till.elements.cash.required = cash;
   });
-}
-cashier.elements.payment.addEventListener('change', () => {
-  const cash = cashier.elements.payment.value === 'buy_cash';
-  byId('clover-cash-tender').hidden = !cash;
-  cashier.elements.cash.required = cash;
-});
-byId('clover-cashier-cancel').addEventListener('click', () => {
-  cashier.hidden = true;
-  pendingProduct = '';
-  try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
-});
-cashier.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (!pendingProduct || needResident('Sign in to pay Clover with your Woodland card or cash.')) return;
-  const version = sessionVersion;
-  const control = cashier.querySelector('button[type="submit"]');
-  control.disabled = true;
-  const payment = cashier.elements.payment.value;
-  try {
-    const {data,error} = await counter(payment,pendingProduct,moneyCents(cashier.elements.cash.value));
-    if (version !== sessionVersion) return;
-    if (error) {
-      displayText('clover-cashier-status',error.code === 'P0001' ? error.message : 'Checkout is unavailable right now.');
-      return;
-    }
-    showCash(data.cash);
-    displayText('clover-cashier-status',payment === 'buy_cash'
-      ? 'Paid. Clover returned ' + money.format(data.change/100) + ' in change to your cash wallet.'
-      : 'Paid. Clover has packed your order.');
+  byId(cancelId).addEventListener('click', () => {
+    till.hidden = true;
     pendingProduct = '';
     try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
-    fetchWallet();
-  } catch { if (version === sessionVersion) displayText('clover-cashier-status','Couldn’t reach the till. Check your activity before trying again.'); }
-  finally { control.disabled = false; }
-});
-showCashier();
+  });
+  till.addEventListener('submit', async event => {
+    event.preventDefault();
+    const product = shopItems.get(pendingProduct);
+    if (!product || tillFor(product) !== till || needResident('Sign in to pay with your Woodland card or cash.')) return;
+    const version = sessionVersion;
+    const control = till.querySelector('button[type="submit"]');
+    const payment = till.elements.payment.value;
+    control.disabled = true;
+    try {
+      const {data,error} = await counter(payment,product.id,moneyCents(till.elements.cash.value));
+      if (version !== sessionVersion) return;
+      if (error) {
+        displayText(statusId,error.code === 'P0001' ? error.message : 'Checkout is unavailable right now.');
+        return;
+      }
+      showCash(data.cash);
+      const finish = product.kind === 'fashion' ? 'The piece is in your My Space wardrobe.' : 'Clover has packed your order.';
+      const change = payment === 'buy_cash' ? ' ' + money.format(data.change/100) + ' in change went to your cash wallet.' : '';
+      displayText(statusId, 'Paid. ' + finish + change);
+      if (pendingProduct === product.id) {
+        pendingProduct = '';
+        try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
+      }
+      fetchWallet();
+      if (product.kind === 'fashion') loadCloset();
+    } catch {
+      if (version === sessionVersion) displayText(statusId,'Couldn’t reach the till. Check your activity before trying again.');
+    } finally { control.disabled = false; }
+  });
+}
+window.addEventListener('hashchange',showResumedCheckout);
+showResumedCheckout();
 
 const messenger = byId('resident-messages');
 const messagesApp = byId('resident-messages-app');
@@ -574,12 +604,19 @@ byId('resident-show-pin').addEventListener('click', event => {
 });
 async function loadCloset() {
   const version = sessionVersion;
-  const {data,error} = await client.from('woodland_owned_clothes').select('name,image_path').order('id');
+  const {data,error} = await client.from('woodland_owned_clothes').select('name,image_path,product_code').order('id');
   if (error || version !== sessionVersion) return;
   const garments = data.map(garment => {
     const item = document.createElement('li');
     item.textContent = garment.name;
-    if (/^decor\/[a-zA-Z0-9_-]+\.(webp|png|jpe?g)$/i.test(garment.image_path || '')) {
+    const product = shopItems.get(garment.product_code);
+    if (product) {
+      const image = document.createElement('div');
+      image.className = 'shop-photo';
+      image.setAttribute('aria-hidden','true');
+      window.setWoodlandProductPhoto(image,product);
+      item.prepend(image);
+    } else if (/^decor\/[a-zA-Z0-9_-]+\.(webp|png|jpe?g)$/i.test(garment.image_path || '')) {
       const image = document.createElement('img');
       image.src = garment.image_path;
       image.alt = '';
