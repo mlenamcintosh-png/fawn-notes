@@ -104,7 +104,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .profile-phone {max-width:27rem;text-align:center}
 .profile-phone-top {position:relative;isolation:isolate;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .profile-phone-frame {display:block;width:100%;height:auto}
-  box-sizing:border-box;position:absolute;inset:15.3% auto auto 12.56%;width:56.6%;height:54.5%;
+  box-sizing:border-box;position:absolute;inset:14.87% auto auto 11.29%;width:57.89%;height:55.28%;
   overflow:auto;overscroll-behavior:contain;padding:.35rem;background:#fff0f6;text-align:center;
   border-radius:0;color:#69334e;scrollbar-width:thin
 }
@@ -128,7 +128,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .fawn-app-grid a,.fawn-app-grid button {display:grid;place-content:center;min-width:0;min-height:2.05rem;margin:0;padding:.1rem .05rem;border:1px solid #d8a6bf;border-radius:.35rem;background:#fff8fc;color:#69334e;text-decoration:none;font:600 clamp(.53rem,1.3vw,.69rem)/1.12 system-ui;overflow-wrap:anywhere}
 .fawn-app-grid span {font-size:.78rem}
 #fawn-lock,#fawn-unlock {margin:.28rem 0 0;padding:.17rem .4rem;font-size:.72rem}
-#fawn-phone-key {position:absolute;left:29.8%;top:79%;width:23%;height:16%;border:0;border-radius:50%;background:transparent;cursor:pointer}
+#fawn-phone-key {position:absolute;left:28.5%;top:79%;width:23.2%;height:16.5%;border:0;border-radius:50%;background:transparent;cursor:pointer}
 @media(max-width:660px) {#profile .profile-layout {grid-template-columns:1fr}}
 
 .woodland-id .woodland-id-portrait {aspect-ratio:3/4;object-position:50% 42%;display:block}
@@ -275,7 +275,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="profile-phone" aria-labelledby="profile-phone-title">
       <h3 id="profile-phone-title">Fawn’s phone</h3>
       <div class="profile-phone-top">
-        <img class="profile-phone-frame" src="decor/phone-v2.webp" width="756" height="1029" alt="">
+        <img class="profile-phone-frame" src="decor/profile-phone-supplied.webp" width="558" height="767" alt="">
         <div class="fawn-device-screen">
           <div class="fawn-device-clock"><time id="fawn-phone-time"></time><time id="fawn-phone-date"></time></div>
           <div id="fawn-lock-screen" class="fawn-lock-screen">
@@ -284,18 +284,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           </div>
           <div id="fawn-home-screen" hidden>
             <nav class="fawn-app-grid" aria-label="Phone apps">
-              <a href="#home"><span aria-hidden="true">🏠</span>Home</a>
-              <a href="#about"><span aria-hidden="true">🦌</span>About</a>
-              <a href="#recipes"><span aria-hidden="true">🍓</span>Recipes</a>
-              <a href="#profile"><span aria-hidden="true">🎀</span>Profile</a>
-              <a href="#moods"><span aria-hidden="true">♡</span>Moods</a>
-              <a href="#bedroom"><span aria-hidden="true">🛏</span>Room</a>
-              <a href="#wardrobe"><span aria-hidden="true">👗</span>Wardrobe</a>
-              <a href="#bookshelf"><span aria-hidden="true">📚</span>Books</a>
-              <a href="#journal"><span aria-hidden="true">📝</span>Journal</a>
-              <a href="#study"><span aria-hidden="true">✎</span>Study</a>
-              <a href="#bedroom" id="fawn-music-app"><span aria-hidden="true">♫</span>Music</a>
               <button type="button" id="fawn-settings-app"><span aria-hidden="true">⚙</span>Settings</button>
+              <a href="#bedroom" id="fawn-music-app"><span aria-hidden="true">♫</span>Music</a>
+              <a href="#study"><span aria-hidden="true">✎</span>Study</a>
+              <a href="#recipes"><span aria-hidden="true">🍓</span>Recipes</a>
+              <a href="#bookshelf"><span aria-hidden="true">📚</span>Books</a>
+              <a href="#wardrobe"><span aria-hidden="true">👗</span>Wardrobe</a>
+              <a href="#moods"><span aria-hidden="true">♡</span>Moods</a>
+              <a href="#journal"><span aria-hidden="true">📝</span>Journal</a>
             </nav>
             <button type="button" id="fawn-lock">Lock screen</button>
           </div>
