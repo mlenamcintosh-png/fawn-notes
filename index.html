@@ -185,7 +185,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .profile-phone {max-width:24rem}
 .profile-phone-top::after {content:none}
 .profile-phone-frame {filter:none;mix-blend-mode:multiply}
-.fawn-device-screen {inset:16.67% auto auto 15.98%;width:68.04%;height:50%;padding:.45rem;background:linear-gradient(#feeef7,#fff8fc)}
+.fawn-device-screen {inset:16.67% auto auto 15.98%;width:68.04%;height:66.67%;padding:.45rem;background:linear-gradient(#feeef7,#fff8fc)}
 #fawn-phone-key {left:43.6%;top:85.1%;width:12.9%;height:7.2%}
 .fawn-device-clock {margin:.4rem 0 .65rem}
 .woodland-id-back-marks {gap:1rem;margin:.75rem 0}
@@ -257,6 +257,15 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .fawn-dessert-tile {position:relative;min-width:0;min-height:0}
 .fawn-app-grid .fawn-dessert-widget {position:absolute;inset:0}
 .fawn-app-dock {flex:none}
+
+.fawn-app-grid .fawn-dessert-widget {background:#fff;mix-blend-mode:normal}
+.fawn-app-group {height:clamp(4.4rem,43cqw,7.4rem)}
+.fawn-app-grid .fawn-app-cluster .phone-app-picture {width:clamp(1.15rem,16cqw,2.8rem)}
+.fawn-app-grid .fawn-app-dock .phone-app-icon {width:clamp(1.05rem,15cqw,2.45rem)}
+.woodland-directory {margin:.4rem auto;text-align:left}
+.woodland-directory summary {cursor:pointer;font-weight:650}
+.woodland-directory div {display:grid;gap:.15rem;margin-top:.35rem}
+.woodland-directory button {display:flex;justify-content:space-between;gap:.35rem;padding:.25rem .45rem;color:inherit;background:#fff;border:1px solid #ead3e1;border-radius:.38rem;text-align:left;cursor:pointer;font:inherit;font-size:.82rem}
 </style>
 </head>
 <body>
@@ -490,17 +499,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <label for="fawn-mail-search">Search mail</label><input id="fawn-mail-search" type="search" placeholder="Search your inbox">
     <h3>Inbox</h3>
     <div class="fawn-mail-rows">
+<button type="button" data-mail="fairy"><span class="fawn-mail-avatar" aria-hidden="true">✦</span><span><strong>The Dewdrop Dispatch</strong><span>December issue · A fairy’s guide to moonlit baking</span><small>Your fairy magazine subscription has arrived.</small></span><time>Dec 14</time></button>
       <button type="button" data-mail="welcome"><span class="fawn-mail-avatar">F</span><span><strong>Fawn</strong><span>A note from Fawn ♡</span><small>Hi! I’m glad you found my little corner.</small></span><time>Dec 14</time></button>
       <button type="button" data-mail="recipe"><span class="fawn-mail-avatar">F</span><span><strong>Fawn</strong><span>Recipe book</span><small>A sweet little note from the kitchen.</small></span><time>Dec 13</time></button>
     </div>
     <p id="fawn-mail-empty" hidden>No matching mail.</p>
   </div>
-  <article id="fawn-mail-message" hidden><button id="fawn-mail-back" type="button">Back to inbox</button><h3 id="fawn-mail-subject"></h3><p class="fawn-mail-sender">Fawn · Pink Clover Woods</p><p id="fawn-mail-body"></p><a id="fawn-mail-recipe-link" href="#recipes" hidden>Open the recipe book</a></article>
+  <article id="fawn-mail-message" hidden><button id="fawn-mail-back" type="button">Back to inbox</button><h3 id="fawn-mail-subject"></h3><p class="fawn-mail-sender" id="fawn-mail-sender"></p><p id="fawn-mail-body"></p><a id="fawn-mail-recipe-link" href="#recipes" hidden>Open the recipe book</a></article>
 </dialog>
 <dialog id="fawn-call-dialog" class="fawn-dialer" aria-labelledby="phone-call-title">
   <form method="dialog" class="fawn-call-close"><button aria-label="Close phone">×</button></form>
   <h2 id="phone-call-title">Phone</h2>
-  <div id="fawn-dial-screen"><p>Fawn’s woodland extension is <strong>0427</strong>.</p>
+  <div id="fawn-dial-screen"><details class="woodland-directory" open><summary>Woodland directory · fictional calls</summary><div><button type="button" data-extension="0427">Fawn <strong>0427</strong></button><button type="button" data-extension="0314">Woodland Animal Rescue <strong>0314</strong></button><button type="button" data-extension="0816">Fairy Magazine Desk <strong>0816</strong></button><button type="button" data-extension="0240">Moonbeam Bakery <strong>0240</strong></button></div></details>
     <output id="fawn-dial-number" aria-label="Number entered">Enter an extension</output>
     <div class="fawn-dial-keys"><button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button><button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button><button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button><button type="button" data-digit="*">*</button><button type="button" data-digit="0">0</button><button type="button" data-digit="#">#</button></div>
     <div class="fawn-dial-actions"><button type="button" id="fawn-dial-delete">Delete</button><button type="button" id="fawn-call-toggle" disabled>Call</button></div>
@@ -508,11 +518,11 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
   <div id="fawn-active-call" hidden>
     <img src="decor/fawn-portrait.webp" alt="">
-    <h3>Fawn</h3><p id="fawn-call-status" role="status"></p>
+    <h3 id="fawn-call-contact">Fawn</h3><p id="fawn-call-status" role="status"></p>
     <p id="fawn-call-transcript"></p>
     <button id="fawn-end-call" type="button">End call</button>
   </div>
 </dialog>
-<script src="profile-phone.js?v=4" defer></script>
+<script src="profile-phone.js?v=5" defer></script>
 </body>
 </html>

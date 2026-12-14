@@ -35,6 +35,7 @@ const mailMessage = document.getElementById('fawn-mail-message');
 const mailBack = document.getElementById('fawn-mail-back');
 const mailRows = [...phoneMail.querySelectorAll('[data-mail]')];
 const messages = {
+  fairy: {sender:'The Dewdrop Dispatch · Fairy magazine', subject:'December issue · A fairy’s guide to moonlit baking', body:'Dear Fawn, your monthly fairy magazine is here! This issue has sugared violet biscuits, a tiny interview with a moth who keeps eating the guest list, and three ways to dry your wings without smudging the glitter.'},
   welcome: { subject:'A note from Fawn ♡', body:'Hi! I’m glad you found my little corner. Make yourself at home.' },
   recipe: { subject:'Recipe book', body:'I’m keeping my baking notes in the recipe book. If anything looks pink enough to eat, it probably ended up in there.' }
 };
@@ -49,6 +50,7 @@ for (const row of mailRows) {
   row.addEventListener('click', () => {
     const message = messages[row.dataset.mail];
     document.getElementById('fawn-mail-subject').textContent = message.subject;
+    document.getElementById('fawn-mail-sender').textContent = message.sender || 'Fawn · Pink Clover Woods';
     document.getElementById('fawn-mail-body').textContent = message.body;
     document.getElementById('fawn-mail-recipe-link').hidden = row.dataset.mail !== 'recipe';
     openedMail = row;
@@ -73,8 +75,9 @@ const callButton = document.getElementById('fawn-call-toggle');
 const endButton = document.getElementById('fawn-end-call');
 const callStatus = document.getElementById('fawn-call-status');
 const callTranscript = document.getElementById('fawn-call-transcript');
-const fawnExtension = '0427';
-const fawnAnswer = 'Oh, hello! Fawn speaking. I’d stay and chat, but I put icing on a warm cake and it’s making a run for the edge. Bye, darling!';
+
+const woodlandContacts = { '0427': ['Fawn', 'Oh, hello! Fawn speaking. I’d stay and chat, but I put icing on a warm cake and it’s making a run for the edge. Bye, darling!'], ...{"0314":["Woodland Animal Rescue","Juniper speaking! Our smallest patient got stuck in a teacup. The teacup has been discharged and the hedgehog is demanding a biscuit."],"0816":["Fairy Magazine Desk","The Dewdrop Dispatch! Your issue is in Fawn Mail. I’d read you the cover story, but our moth editor has eaten half the proof."],"0240":["Moonbeam Bakery","The strawberry buns are cooling by the window. If anyone asks, the missing one was a quality control incident."]} };
+const callContact = document.getElementById('fawn-call-contact');
 let dialed = '';
 let ringContext;
 let answerTimer;
@@ -135,13 +138,13 @@ function resetDialer() {
   callTranscript.textContent = '';
   endButton.textContent = 'End call';
 }
-function answerFawnCall() {
+function answerFawnCall([, reply]) {
   stopRinging();
   callStatus.textContent = 'Connected';
-  callTranscript.textContent = fawnAnswer;
+  callTranscript.textContent = reply;
   hangupTimer = setTimeout(endFawnCall, 14000);
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-  callVoice = new SpeechSynthesisUtterance(fawnAnswer);
+  callVoice = new SpeechSynthesisUtterance(reply);
   callVoice.lang = 'en-GB';
   callVoice.pitch = 1.2;
   callVoice.rate = .95;
@@ -159,21 +162,30 @@ for (const key of phoneCall.querySelectorAll('[data-digit]')) {
     showDigits();
   });
 }
+for (const entry of phoneCall.querySelectorAll('[data-extension]')) {
+  entry.addEventListener('click', () => {
+    dialed = entry.dataset.extension;
+    showDigits();
+    callButton.focus();
+  });
+}
 document.getElementById('fawn-dial-delete').addEventListener('click', () => {
   dialed = dialed.slice(0, -1);
   showDigits();
 });
 callButton.addEventListener('click', () => {
-  if (dialed !== fawnExtension) {
-    dialError.textContent = 'That extension isn’t listed. Try 0427.';
+  const contact = woodlandContacts[dialed];
+  if (!contact) {
+    dialError.textContent = 'That extension isn’t listed. Choose a number from the woodland directory.';
     return;
   }
   dialScreen.hidden = true;
   activeCall.hidden = false;
+  callContact.textContent = contact[0];
   callStatus.textContent = 'Ringing…';
   endButton.focus();
   ring();
-  answerTimer = setTimeout(answerFawnCall, 5000);
+  answerTimer = setTimeout(() => answerFawnCall(contact), 5000);
 });
 endButton.addEventListener('click', () => {
   if (callStatus.textContent === 'Call ended') {
