@@ -244,6 +244,13 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .fawn-app-grid .fawn-app-dock #fawn-call-app {grid-column:1;justify-self:start}
 .fawn-app-grid .fawn-app-dock #fawn-mail-app {grid-column:3;justify-self:end}
 .fawn-app-grid .fawn-app-dock #fawn-lock {grid-column:2;padding:.18rem .37rem;align-self:center;margin:0;min-height:1.25rem}
+
+.fawn-device-screen #fawn-home-screen {min-height:0}
+.fawn-device-screen .fawn-app-grid {display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}
+.fawn-app-group,.fawn-app-cluster {min-height:0}
+.fawn-app-cluster {grid-template-rows:repeat(2,minmax(0,1fr))}
+.fawn-app-cluster .phone-app-picture {width:clamp(.9rem,11cqw,2rem)}
+.fawn-app-grid .fawn-app-dock .phone-app-icon {width:clamp(.9rem,12cqw,2rem)}
 </style>
 </head>
 <body>
