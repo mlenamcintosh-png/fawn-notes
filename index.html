@@ -327,9 +327,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .bakery-index button[aria-pressed="true"] {background:#854263;color:#fff}
 .bakery-index button:disabled {opacity:.4}
 .bakery-list {grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));align-items:stretch}
-#recipes .bakery-list .collection-card {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.35rem;padding:.45rem .45rem .75rem;background:#fbe0ec;border-color:#dcb6c6;text-align:center}
-#recipes .bakery-list .collection-card span {font-weight:700;font-size:1rem;padding-inline:.2rem}
-.bakery-tile-photo {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.65rem;background:#f8cfdf}
+#recipes .bakery-list .collection-card {display:grid;grid-template-rows:minmax(0,1fr) 3.25em;align-items:stretch;aspect-ratio:1;min-height:0;min-width:0;gap:.25rem;padding:.4rem;background:#fbe0ec;border-color:#dcb6c6;text-align:center}
+#recipes .bakery-list .collection-card span {align-self:center;font-weight:700;font-size:clamp(.75rem,2.5vw,1rem);line-height:1.08;padding-inline:.1rem}
+.bakery-tile-photo {display:block;width:100%;height:100%;min-height:0;object-fit:contain;border-radius:.65rem;background:#f8cfdf}
 .bakery-corner-photo {display:block;width:min(100%,10rem);aspect-ratio:1;object-fit:cover;border-radius:1rem;margin:1rem 0 0 auto}
 @media(max-width:450px) {.bakery-index {padding:.3rem}.bakery-index > div {grid-template-columns:1fr}.bakery-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}}
 
