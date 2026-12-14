@@ -29,3 +29,23 @@
 .pixel-room[data-layout="reading"] .pixel-lamp {left:25%}
 .pixel-room[data-theme="lavender"] .pixel-bed,.pixel-room[data-theme="lavender"] .pixel-rug {filter:hue-rotate(28deg)}
 .pixel-room[data-theme="fawn"] .pixel-bed,.pixel-room[data-theme="fawn"] .pixel-rug {filter:sepia(.5)}
+
+/* Interior free tiles supplied for Fawn’s room. */
+.pixel-room {
+  background:linear-gradient(var(--room-wash,#f3bdd699),var(--room-wash,#f3bdd699)),
+    url("room-assets/interior-wall.png") 0 0/64px 112px repeat;
+  image-rendering:pixelated;
+}
+.pixel-room[data-theme="lavender"] {--room-wash:#c9b9eeaa}
+.pixel-room[data-theme="fawn"] {--room-wash:#f4cf9c77}
+.pixel-room::before {background:linear-gradient(#ffe1be44,#ffe1be44),url("room-assets/interior-floor.png") 0 0/64px 64px repeat}
+.pixel-room .pixel-window,.pixel-room .pixel-bed {image-rendering:auto}
+.pixel-room .pixel-desk {--sprite:url("room-assets/interior-desk.png")}
+.pixel-room .pixel-dresser {--sprite:url("room-assets/interior-dresser.png")}
+.pixel-room .pixel-shelf {--sprite:url("room-assets/interior-bookcase.png")}
+.pixel-room .pixel-journal {--sprite:url("room-assets/interior-books.png")}
+.pixel-room .pixel-radio {--sprite:url("room-assets/interior-radio.png")}
+.pixel-room .pixel-lamp {left:11%;bottom:42%;height:15%;background-image:url("room-assets/interior-candles.png")}
+.pixel-room .pixel-plant {background-image:url("room-assets/interior-plant.png")}
+.pixel-room .pixel-rug {background-image:url("room-assets/interior-rug-round.png");background-size:100% 100%}
+.pixel-room[data-rug="check"] .pixel-rug {background-image:url("room-assets/rugRectangle.webp");background-size:100% 100%}
