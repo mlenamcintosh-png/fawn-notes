@@ -183,6 +183,39 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   .woodland-id-front dl {grid-template-columns:minmax(0,1fr);gap:.08rem}
   .woodland-id-front dd {margin-bottom:.22rem}
 }
+
+.profile-phone {max-width:24rem}
+.profile-phone-top::after {content:none}
+.profile-phone-frame {filter:none;mix-blend-mode:multiply}
+.fawn-device-screen {inset:16.67% auto auto 15.98%;width:68.04%;height:50%;padding:.45rem;background:linear-gradient(#feeef7,#fff8fc)}
+#fawn-phone-key {left:43.6%;top:85.1%;width:12.9%;height:7.2%}
+.fawn-device-clock {margin:.4rem 0 .65rem}
+.woodland-id-back-marks {gap:1rem;margin:.75rem 0}
+.woodland-id-barcode {flex:1;max-width:15rem;margin:0 auto;padding:.35rem .28rem;background:#fff;color:#201823;border-radius:.25rem}
+.woodland-id-barcode img {width:100%;height:2.9rem;max-width:none;margin:0}
+.woodland-id-barcode figcaption {font:600 clamp(.75rem,2vw,1.03rem)/1.25 ui-monospace,monospace;letter-spacing:.11em;white-space:nowrap}
+.fawn-inbox,.fawn-dialer {box-sizing:border-box;width:min(92vw,29rem);max-height:88vh;overflow:auto;border:1px solid #dba7c4;border-radius:1rem;background:#fff8fc;padding:1rem;color:#643650}
+.fawn-inbox-header {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.fawn-inbox-header h2,.fawn-dialer h2 {margin:0 0 .55rem}
+.fawn-inbox label {display:block;font-weight:650;margin:.3rem 0}
+.fawn-inbox input {box-sizing:border-box;width:100%;padding:.55rem .75rem;border-radius:1rem;border:1px solid #e0bfd2;background:#f6ecf7;color:inherit;font:inherit}
+.fawn-mail-rows {display:grid;gap:.25rem}
+.fawn-mail-rows button {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.65rem;text-align:left;padding:.65rem;border:1px solid #ead3e1;border-radius:.65rem;background:#fff;color:inherit;cursor:pointer}
+.fawn-mail-rows button:hover {background:#fbe8f2}
+.fawn-mail-rows button span span,.fawn-mail-rows small {display:block}
+.fawn-mail-rows time {font-size:.72rem}
+.fawn-mail-avatar {display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#ebc4dc}
+.fawn-mail-sender {font-size:.85rem;font-weight:650}
+.fawn-dialer {text-align:center;max-width:23rem}
+.fawn-call-close {float:right}
+.fawn-dialer h2 {clear:both}
+#fawn-dial-number {display:block;min-height:1.5rem;margin:.5rem 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.fawn-dial-keys {display:grid;grid-template-columns:repeat(3,1fr);gap:.38rem;max-width:13rem;margin:.5rem auto}
+.fawn-dial-keys button {min-height:2.4rem;border:1px solid #e2b9d1;border-radius:1rem;background:#fff;color:inherit;font-size:1rem;cursor:pointer}
+.fawn-dial-actions {display:flex;justify-content:center;gap:.5rem;margin:.6rem}
+#fawn-call-toggle:not(:disabled) {background:#d4eadc;color:#214d32}
+#fawn-end-call {background:#f7ccdf;color:#66334f}
+#fawn-active-call img {width:4rem;height:4rem;object-fit:cover;border-radius:50%}
 </style>
 </head>
 <body>
@@ -302,14 +335,16 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <summary aria-label="Read Fawn’s woodland ID chip"><span class="woodland-chip-contacts" aria-hidden="true"></span><span>Tap chip</span></summary>
             <p>Chip read ♡ Fawn · PCW-00427</p>
           </details>
-          <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn <span style="font: .85em Georgia,serif">♡</span></p>
+          <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn</p>
         </div>
         <p class="woodland-id-caption">Fictional keepsake · Fawn Notes</p>
-        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack:</dt><dd>Wild strawberries</dd><dt>Usually found:</dt><dd>Reading by the window when it rains</dd></dl><div class="woodland-id-back-marks"><span class="woodland-id-stamp"><img src="decor/woodland-deer-stamp.webp" alt="Stamp with a resting deer and stars"></span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg?v=6042719038" alt="Woodland barcode"><figcaption>6042719038</figcaption></figure></div></div></details>
+        <details class="woodland-id-back"><summary>See the back</summary><div><div class="woodland-id-back-marks"><span class="woodland-id-stamp"><img src="decor/woodland-deer-stamp.webp" alt="Stamp with a resting deer and stars"></span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg?v=6042719038" alt="Woodland barcode"><figcaption aria-label="6042719038">60427 19038</figcaption></figure></div></div></details>
       </div>
       <div class="profile-card profile-notes">
         <div class="profile-notes-heading"><img class="fawn-bow" src="decor/bow.webp" alt=""><h3>Little things about me</h3><img class="fawn-bow" src="decor/bow.webp" alt=""></div>
         <img class="profile-bunny-sticker" src="decor/widget-bunny.webp" alt="">
+        <details><summary>Favourite snack</summary><p>Wild strawberries.</p></details>
+        <details><summary>Where to find me</summary><p>Reading by the window when it rains.</p></details>
         <details><summary>Things I collect</summary><p>Ribbons, cute little trinkets, and books I know I’ll want to open again.</p></details>
         <details><summary>My perfect rainy day</summary><p>Reading by the window, listening to the rain, and writing down whatever comes to mind.</p></details>
         <details><summary>What I like to make</summary><p>Little poems, chibi sketches, and cute things I can make with my hands.</p></details>
@@ -318,8 +353,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="profile-phone" aria-labelledby="profile-phone-title">
       <h3 id="profile-phone-title">Fawn’s phone</h3>
       <div class="profile-phone-top">
-        <img class="profile-phone-frame" src="decor/profile-phone-supplied.webp" width="558" height="767" alt="">
-        <svg class="phone-filter" aria-hidden="true" width="0" height="0"><filter id="phone-clean-edge" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.8"/><feMorphology operator="dilate" radius="0.8" result="clean"/><feComposite in="SourceGraphic" in2="clean" operator="in"/></filter></svg>
+        <img class="profile-phone-frame" src="decor/white-phone-template.webp" width="845" height="1536" alt="">
         <div class="fawn-device-screen">
           <div class="fawn-device-clock"><time id="fawn-phone-time"></time><time id="fawn-phone-date"></time></div>
           <div id="fawn-lock-screen" class="fawn-lock-screen">
@@ -399,8 +433,35 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="actions"><button class="primary" type="submit" data-owner-only hidden>Save</button><button id="collection-remove" type="button" hidden>Delete</button></div>
   </form>
 </dialog>
-<dialog id="fawn-mail-dialog" aria-labelledby="phone-mail-title"><form method="dialog"><button class="close" aria-label="Close mail">×</button></form><h2 id="phone-mail-title">Fawn’s inbox</h2><details><summary>A note from Fawn ♡</summary><p>Hi! I’m glad you found my little corner. Make yourself at home.</p></details></dialog>
-<dialog id="fawn-call-dialog" aria-labelledby="phone-call-title"><form method="dialog"><button class="close" aria-label="Close phone">×</button></form><h2 id="phone-call-title">Call Fawn</h2><p id="fawn-call-status" aria-live="polite">Pretend call to Fawn’s woodland voicemail.</p><button id="fawn-call-toggle" type="button">Call</button></dialog>
-<script src="profile-phone.js?v=3" defer></script>
+<dialog id="fawn-mail-dialog" class="fawn-inbox" aria-labelledby="phone-mail-title">
+  <header class="fawn-inbox-header"><h2 id="phone-mail-title">Fawn Mail</h2><form method="dialog"><button aria-label="Close mail">×</button></form></header>
+  <div id="fawn-inbox-list">
+    <label for="fawn-mail-search">Search mail</label><input id="fawn-mail-search" type="search" placeholder="Search your inbox">
+    <h3>Inbox</h3>
+    <div class="fawn-mail-rows">
+      <button type="button" data-mail="welcome"><span class="fawn-mail-avatar">F</span><span><strong>Fawn</strong><span>A note from Fawn ♡</span><small>Hi! I’m glad you found my little corner.</small></span><time>Dec 14</time></button>
+      <button type="button" data-mail="recipe"><span class="fawn-mail-avatar">F</span><span><strong>Fawn</strong><span>Recipe book</span><small>A sweet little note from the kitchen.</small></span><time>Dec 13</time></button>
+    </div>
+    <p id="fawn-mail-empty" hidden>No matching mail.</p>
+  </div>
+  <article id="fawn-mail-message" hidden><button id="fawn-mail-back" type="button">Back to inbox</button><h3 id="fawn-mail-subject"></h3><p class="fawn-mail-sender">Fawn · Pink Clover Woods</p><p id="fawn-mail-body"></p><a id="fawn-mail-recipe-link" href="#recipes" hidden>Open the recipe book</a></article>
+</dialog>
+<dialog id="fawn-call-dialog" class="fawn-dialer" aria-labelledby="phone-call-title">
+  <form method="dialog" class="fawn-call-close"><button aria-label="Close phone">×</button></form>
+  <h2 id="phone-call-title">Phone</h2>
+  <div id="fawn-dial-screen"><p>Fawn’s woodland extension is <strong>0427</strong>.</p>
+    <output id="fawn-dial-number" aria-label="Number entered">Enter an extension</output>
+    <div class="fawn-dial-keys"><button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button><button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button><button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button><button type="button" data-digit="*">*</button><button type="button" data-digit="0">0</button><button type="button" data-digit="#">#</button></div>
+    <div class="fawn-dial-actions"><button type="button" id="fawn-dial-delete">Delete</button><button type="button" id="fawn-call-toggle" disabled>Call</button></div>
+    <p id="fawn-dial-error" role="status"></p>
+  </div>
+  <div id="fawn-active-call" hidden>
+    <img src="decor/fawn-portrait.webp" alt="">
+    <h3>Fawn</h3><p id="fawn-call-status" role="status"></p>
+    <p id="fawn-call-transcript"></p>
+    <button id="fawn-end-call" type="button">End call</button>
+  </div>
+</dialog>
+<script src="profile-phone.js?v=4" defer></script>
 </body>
 </html>
