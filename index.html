@@ -377,6 +377,20 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 #fawn-mail-app {position:relative}
 .woodland-mail-badge {position:absolute;top:0;right:0;padding:.06rem .24rem;border-radius:1rem;background:#8d3860;color:white;font:700 .63rem/1.2 system-ui}
 .fawn-mail-rows button[data-unread] {background:#fbe8f2;border-color:#d58eb1}
+.fairy-cover {position:relative;margin:.85rem 0;padding:1.1rem .8rem;text-align:center;border:3px double #d691b1;border-radius:.7rem;background:repeating-linear-gradient(90deg,#fff0f7 0 18px,#fbe3ee 18px 36px)}
+.fairy-cover p {margin:.2rem 0}
+.fairy-cover .fawn-bow {width:3rem}
+.fairy-columns {display:grid;grid-template-columns:1.1fr 1fr;gap:1rem}
+.fairy-columns h3 {margin:0 0 .65rem}
+.fairy-columns details,.fairy-proof {padding:.7rem .85rem;border:1px solid #e3b6cd;border-radius:.65rem;background:#fff}
+.fairy-columns details + details {margin-top:.45rem}
+.fairy-columns summary {cursor:pointer;font-weight:650}
+.fairy-columns details p {margin:.45rem 0}
+.fairy-proof {background:#fff0f7}
+.fairy-proof label {display:grid;gap:.25rem;margin:.65rem 0}
+.fairy-proof select {width:100%}
+#fairy-print-status:empty {display:none}
+@media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
 <script src="rescue-clinic.js?v=1" defer></script>
@@ -629,16 +643,38 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" id="rescue-action" class="primary"></button>
   </article>
 </section>
-<section hidden id="fairy-magazine" class="section woodland-page" aria-labelledby="fairy-magazine-title">
-  <a href="#woodland-directory">‹ Woodland directory</a>
-  <h2 id="fairy-magazine-title">Fairy Magazine Desk</h2>
-  <p class="eyebrow">The Dewdrop Dispatch</p>
-  <p>A monthly magazine from the fairies of Pink Clover Woods, printed on paper that smells faintly of violets.</p>
-  <article class="woodland-page-note">
-    <h3>In this issue</h3>
-    <p>Sugared violet biscuits, a moth editor’s interview, and three ways to dry your wings without smudging the glitter. Read the full welcome note in Fawn’s phone under Mail.</p>
-  </article>
-  <button type="button" data-dial-contact="0816">Open phone · 0816</button>
+<section hidden id="fairy-magazine" class="section woodland-page fairy-desk" aria-labelledby="fairy-magazine-title">
+  <div class="rescue-top">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="0816">Open phone · 0816</button>
+  </div>
+  <header class="fairy-cover">
+    <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285">
+    <h2 id="fairy-magazine-title">Fairy Magazine Desk</h2>
+    <p>The Dewdrop Dispatch <span aria-hidden="true">·</span> December issue</p>
+  </header>
+  <div class="fairy-columns">
+    <section aria-labelledby="fairy-issue-title">
+      <h3 id="fairy-issue-title">Read the issue</h3>
+      <details><summary>Sugared violet biscuits</summary><p>The bakery fairies brought a tin of shortbread dusted with violet-colored sugar to the December picnic. Fawn took two for the walk home and found a third tucked in her coat pocket with a note signed “the baker’s mouse.”</p></details>
+      <details><summary>Five minutes with the moth editor</summary><p><strong>Dispatch:</strong> Why is the guest list missing a corner?</p><p><strong>Moth:</strong> I was checking the paper quality.</p><p><strong>Dispatch:</strong> And the other three corners?</p><p><strong>Moth:</strong> I’m very thorough.</p></details>
+      <details><summary>How to dry your wings after rain</summary><p>Find a dry windowsill, give your wings a little shake, and wait for the glitter to settle before you fold them. The fashion desk reminds readers that a hair ribbon doubles as a tiny clothesline.</p></details>
+    </section>
+    <section class="fairy-proof" aria-labelledby="fairy-proof-title">
+      <h3 id="fairy-proof-title">Editor’s desk</h3>
+      <p>A moth nibbled the proof. Pick the right wording for each line before it goes to print.</p>
+      <form id="fairy-proof-form">
+        <label>The picnic basket was full of
+          <select name="biscuits" required><option value="">Choose a word</option><option value="boots">boots</option><option value="biscuits">biscuits</option></select>
+        </label>
+        <label>After the rain, the fairies dried their
+          <select name="wings" required><option value="">Choose a word</option><option value="wings">wings</option><option value="teacups">teacups</option></select>
+        </label>
+        <button class="primary" type="submit">Send to print</button>
+      </form>
+      <p id="fairy-print-status" role="status"></p>
+    </section>
+  </div>
 </section>
 <section hidden id="bramble-library" class="section woodland-page" aria-labelledby="bramble-library-title">
   <a href="#woodland-directory">‹ Woodland directory</a>
@@ -775,6 +811,28 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
 <script src="profile-phone.js?v=11" defer></script>
+<script>
+(() => {
+  const form = document.getElementById('fairy-proof-form');
+  const status = document.getElementById('fairy-print-status');
+  const savedKey = 'fawn-fairy-magazine-printed';
+  const finish = () => {
+    form.hidden = true;
+    status.textContent = 'Sent to print! The moth has promised to leave this copy alone. — The Dewdrop Dispatch';
+  };
+  try { if (localStorage.getItem(savedKey) === 'true') finish(); } catch {}
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const proof = new FormData(form);
+    if (proof.get('biscuits') !== 'biscuits' || proof.get('wings') !== 'wings') {
+      status.textContent = 'One or more words need another look. The December stories have the clues.';
+      return;
+    }
+    finish();
+    try { localStorage.setItem(savedKey, 'true'); } catch {}
+  });
+})();
+</script>
 </body>
 </html>
 
