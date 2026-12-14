@@ -76,12 +76,103 @@ const endButton = document.getElementById('fawn-end-call');
 const callStatus = document.getElementById('fawn-call-status');
 const callTranscript = document.getElementById('fawn-call-transcript');
 
-const woodlandContacts = { '0427': ['Fawn', 'Oh, hello! Fawn speaking. I’d stay and chat, but I put icing on a warm cake and it’s making a run for the edge. Bye, darling!'], ...{"0314":["Woodland Animal Rescue","Juniper speaking! Our smallest patient got stuck in a teacup. The teacup has been discharged and the hedgehog is demanding a biscuit."],"0816":["Fairy Magazine Desk","The Dewdrop Dispatch! Your issue is in Fawn Mail. I’d read you the cover story, but our moth editor has eaten half the proof."],"0240":["Moonbeam Bakery","The strawberry buns are cooling by the window. If anyone asks, the missing one was a quality control incident."]} };
+const woodlandContacts = [
+  ['0427', 'Fawn', [
+    'Oh, hello! Fawn speaking. I’d stay and chat, but I put icing on a warm cake and it’s making a run for the edge. Bye, darling!',
+    'Oh hi! I can’t stay. There’s a ribbon tied to the kettle and I’m about to learn why. Bye, darling!',
+    'Hello, love! I’d chat longer, but the rain just started and I’ve left my book open on the windowsill.'
+  ]],
+  ['0314', 'Woodland Animal Rescue', [
+    'Juniper speaking! Our smallest patient got stuck in a teacup. The teacup has been discharged and the hedgehog is demanding a biscuit.',
+    'Today we rescued a duckling from a flowerpot. The duckling is adamant it was gardening.',
+    'A siskin flew into our waiting room, inspected the seed mix, and left a strongly worded chirp.'
+  ]],
+  ['0816', 'Fairy Magazine Desk', [
+    'The Dewdrop Dispatch! Your issue is in Fawn Mail. I’d read you the cover story, but our moth editor has eaten half the proof.',
+    'Next month we are interviewing a fairy who rents out umbrellas to beetles.',
+    'Our mushroom recipe called for a pinch of moonlight, which is unfortunately not sold by the spoonful.'
+  ]],
+  ['0240', 'Moonbeam Bakery', [
+    'The strawberry buns are cooling by the window. If anyone asks, the missing one was a quality control incident.',
+    'The cake is ready, but the sugar mice have negotiated first slice.',
+    'The oven is warm and the jam tarts are cooling. Please disregard the flour tracks. They are our baker’s.'
+  ]],
+  ['0612', 'Bramble Library', [
+    'Your book is ready. A mouse is still using page forty as a blanket, but we’ll have a word.',
+    'The reading room is open. Whisper gently today, the encyclopedias are napping.'
+  ]],
+  ['0735', 'Petal Post Office', [
+    'We can send that letter by butterfly, but she takes a flower break every three minutes.',
+    'One parcel for Fawn arrived wrapped in a leaf. The return address just says under the big mushroom.'
+  ]],
+  ['0528', 'Thimble & Bow Tailors', [
+    'Your dress is ready. We had to let the pockets out to fit two emergency biscuits.',
+    'The ribbon fitting ran late. A beetle insisted on trying every shade of pink.'
+  ]],
+  ['0903', 'Firefly Weather Desk', [
+    'Tonight’s forecast is a little mist, a little moon, and an unreasonable number of glittery bugs.',
+    'We’re expecting a chance of rain. The frogs have already cancelled their indoor plans.'
+  ]]
+];
+const contactsByNumber = new Map(woodlandContacts.map(([number, name, replies]) => [number, {name, replies}]));
 const callContact = document.getElementById('fawn-call-contact');
-const alternateReplies = {"0427":["Oh hi! I can’t stay. There’s a ribbon tied to the kettle and I’m about to learn why. Bye, darling!","Hello, love! I’d chat longer, but the rain just started and I’ve left my book open on the windowsill."],"0314":["Rescue desk, Juniper here. Today we rescued a duckling from a flowerpot. The duckling is adamant it was gardening.","A siskin flew into our waiting room, inspected the seed mix, and left a strongly worded chirp."],"0816":["Dewdrop Dispatch here! Next month we are interviewing a fairy who rents out umbrellas to beetles.","This issue has a correction. Our mushroom recipe called for a pinch of moonlight, which is unfortunately not sold by the spoonful."],"0240":["Moonbeam Bakery! The cake is ready, but the sugar mice have negotiated first slice.","The oven is warm and the jam tarts are cooling. Please disregard the flour tracks. They are our baker’s."]};
+const contactList = document.getElementById('fawn-woodland-contacts');
+for (const [number, name] of woodlandContacts) {
+  const entry = document.createElement('button');
+  const extension = document.createElement('strong');
+  entry.type = 'button';
+  extension.textContent = number;
+  entry.append(name + ' ', extension);
+  entry.addEventListener('click', () => {
+    dialed = number;
+    showDigits();
+    callButton.focus();
+  });
+  contactList.append(entry);
+}
+
 const callCounts = Object.create(null);
 let dialed = '';
 let ringContext;
+let keypadContext;
+let keypadTone;
+const keypadDigits = '123456789*0#';
+const keypadRows = [697, 770, 852, 941];
+const keypadColumns = [1209, 1336, 1477];
+
+function playKeypadTone(digit) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    keypadContext ??= new Audio();
+    if (keypadContext.state === 'suspended') keypadContext.resume().catch(() => {});
+    const index = keypadDigits.indexOf(digit);
+    const start = keypadContext.currentTime;
+    for (const oscillator of keypadTone || []) oscillator.stop(start);
+    const envelope = keypadContext.createGain();
+    envelope.gain.setValueAtTime(0, start);
+    envelope.gain.linearRampToValueAtTime(.075, start + .006);
+    envelope.gain.setValueAtTime(.075, start + .085);
+    envelope.gain.linearRampToValueAtTime(0, start + .11);
+    envelope.connect(keypadContext.destination);
+    keypadTone = [keypadRows[Math.floor(index / 3)], keypadColumns[index % 3]].map(frequency => {
+      const oscillator = keypadContext.createOscillator();
+      oscillator.frequency.value = frequency;
+      oscillator.connect(envelope);
+      oscillator.start(start);
+      oscillator.stop(start + .115);
+      return oscillator;
+    });
+    keypadTone[0].onended = () => envelope.disconnect();
+  } catch {
+    // The keypad remains usable when browser audio is unavailable.
+  }
+}
+function enterDialDigit(digit) {
+  playKeypadTone(digit);
+  if (dialed.length < 8) dialed += digit;
+  showDigits();
+}
 let answerTimer;
 let hangupTimer;
 let callVoice;
@@ -140,7 +231,7 @@ function resetDialer() {
   callTranscript.textContent = '';
   endButton.textContent = 'End call';
 }
-function answerFawnCall([, reply]) {
+function answerFawnCall(reply) {
   stopRinging();
   callStatus.textContent = 'Connected';
   callTranscript.textContent = reply;
@@ -157,40 +248,41 @@ document.getElementById('fawn-call-app').addEventListener('click', () => {
   resetDialer();
   phoneCall.showModal();
 });
-phoneCall.addEventListener('close', endFawnCall);
+phoneCall.addEventListener('close', () => {
+  endFawnCall();
+  if (keypadContext) keypadContext.close().catch(() => {});
+  keypadContext = undefined;
+  keypadTone = undefined;
+});
 for (const key of phoneCall.querySelectorAll('[data-digit]')) {
-  key.addEventListener('click', () => {
-    if (dialed.length < 8) dialed += key.dataset.digit;
-    showDigits();
-  });
+  key.addEventListener('click', () => enterDialDigit(key.dataset.digit));
 }
-for (const entry of phoneCall.querySelectorAll('[data-extension]')) {
-  entry.addEventListener('click', () => {
-    dialed = entry.dataset.extension;
-    showDigits();
-    callButton.focus();
-  });
-}
+phoneCall.addEventListener('keydown', event => {
+  if (dialScreen.hidden || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key.length !== 1 || !keypadDigits.includes(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat) enterDialDigit(event.key);
+});
 document.getElementById('fawn-dial-delete').addEventListener('click', () => {
   dialed = dialed.slice(0, -1);
   showDigits();
 });
 callButton.addEventListener('click', () => {
-  const contact = woodlandContacts[dialed];
+  const contact = contactsByNumber.get(dialed);
   if (!contact) {
     dialError.textContent = 'That extension isn’t listed. Choose a number from the woodland directory.';
     return;
   }
   dialScreen.hidden = true;
   activeCall.hidden = false;
-  callContact.textContent = contact[0];
+  callContact.textContent = contact.name;
   callStatus.textContent = 'Ringing…';
   endButton.focus();
   ring();
-  const replies = [contact[1], ...alternateReplies[dialed]];
+  const {replies} = contact;
   const count = callCounts[dialed] || 0;
   callCounts[dialed] = count + 1;
-  answerTimer = setTimeout(() => answerFawnCall([contact[0], replies[count % replies.length]]), 5000);
+  answerTimer = setTimeout(() => answerFawnCall(replies[count % replies.length]), 5000);
 });
 endButton.addEventListener('click', () => {
   if (callStatus.textContent === 'Call ended') {

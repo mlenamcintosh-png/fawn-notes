@@ -57,11 +57,10 @@ main>.scrapbook {box-sizing:border-box;width:min(94%,57rem);margin:0 auto;paddin
 .scrapbook-card p {margin:.48rem 0;line-height:1.5}
 .scrapbook-card a {color:#743b58;text-decoration:underline;text-underline-offset:.16em}
 .scrapbook-profile {text-align:center}
-.scrapbook-portrait {display:grid;place-items:center;min-height:8.4rem;border:3px double #d69ab9;border-radius:.5rem;background:repeating-linear-gradient(45deg,#f9ddeb 0 13px,#fff2f8 13px 26px);font-size:3.5rem}
+.scrapbook-portrait {display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border:3px double #d69ab9;border-radius:.5rem}
 .scrapbook-room-link {display:grid;justify-items:center;gap:.4rem}
 .scrapbook-room-link img {width:100%;height:7.5rem;object-fit:contain;background:#fff6fa;border:1px dashed #d69ab9;border-radius:.5rem}
 .scrapbook-links a {display:block;padding:.18rem 0}
-html[data-soft-patterns] .scrapbook-portrait {background:#fff1f8}
 @media(max-width:680px) {.masthead{justify-content:center}.masthead nav{order:3;width:100%}}
 @media(max-width:580px) {.scrapbook-grid{grid-template-columns:1fr}.scrapbook-profile{order:0}.scrapbook-column:nth-child(2){grid-row:1}.scrapbook-banner{min-height:6rem}}
 
@@ -373,7 +372,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="scrapbook-column">
       <section class="scrapbook-card scrapbook-profile">
         <h2>Profile</h2>
-        <div class="scrapbook-portrait"><span aria-hidden="true">🦌</span></div>
+        <img class="scrapbook-portrait" src="decor/fawn-portrait.webp" alt="Fawn standing among pink wildflowers">
         <p><strong>Fawn</strong><br>Currently in Pink Clover Woods.</p>
         <a href="#profile">Meet Fawn</a>
       </section>
@@ -606,7 +605,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <dialog id="fawn-call-dialog" class="fawn-dialer" aria-labelledby="phone-call-title">
   <form method="dialog" class="fawn-call-close"><button aria-label="Close phone">×</button></form>
   <h2 id="phone-call-title">Phone</h2>
-  <div id="fawn-dial-screen"><p class="fawn-support-link"><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find real crisis support</a></p><details class="woodland-directory" open><summary>Woodland directory · fictional calls</summary><div><button type="button" data-extension="0427">Fawn <strong>0427</strong></button><button type="button" data-extension="0314">Woodland Animal Rescue <strong>0314</strong></button><button type="button" data-extension="0816">Fairy Magazine Desk <strong>0816</strong></button><button type="button" data-extension="0240">Moonbeam Bakery <strong>0240</strong></button></div></details>
+  <div id="fawn-dial-screen"><p class="fawn-support-link"><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find real crisis support</a></p><details class="woodland-directory" open><summary>Woodland directory · fictional calls</summary><div id="fawn-woodland-contacts"></div></details>
     <output id="fawn-dial-number" aria-label="Number entered">Enter an extension</output>
     <div class="fawn-dial-keys"><button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button><button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button><button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button><button type="button" data-digit="*">*</button><button type="button" data-digit="0">0</button><button type="button" data-digit="#">#</button></div>
     <div class="fawn-dial-actions"><button type="button" id="fawn-dial-delete">Delete</button><button type="button" id="fawn-call-toggle" disabled>Call</button></div>
@@ -630,7 +629,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=8" defer></script>
+<script src="profile-phone.js?v=9" defer></script>
 </body>
 </html>
 
