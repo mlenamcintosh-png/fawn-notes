@@ -116,6 +116,7 @@ const woodlandContacts = [
 ];
 const contactsByNumber = new Map(woodlandContacts.map(([number, name, replies]) => [number, {name, replies}]));
 const callContact = document.getElementById('fawn-call-contact');
+const contactPages = new Map([['0427', 'profile'], ['0314', 'animal-rescue'], ['0816', 'fairy-magazine'], ['0240', 'recipes'], ['0612', 'bramble-library'], ['0735', 'petal-post'], ['0528', 'thimble-and-bow'], ['0903', 'firefly-weather']]);
 const contactList = document.getElementById('fawn-woodland-contacts');
 for (const [number, name] of woodlandContacts) {
   const entry = document.createElement('button');
@@ -128,7 +129,15 @@ for (const [number, name] of woodlandContacts) {
     showDigits();
     callButton.focus();
   });
-  contactList.append(entry);
+  const row = document.createElement('div');
+  const pageLink = document.createElement('a');
+  row.className = 'woodland-contact-row';
+  pageLink.href = '#' + contactPages.get(number);
+  pageLink.textContent = 'Visit page';
+  pageLink.setAttribute('aria-label', 'Visit ' + name);
+  pageLink.addEventListener('click', () => phoneCall.close());
+  row.append(entry, pageLink);
+  contactList.append(row);
 }
 
 const callCounts = Object.create(null);
@@ -244,10 +253,17 @@ function answerFawnCall(reply) {
   callVoice.onend = endFawnCall;
   window.speechSynthesis.speak(callVoice);
 }
-document.getElementById('fawn-call-app').addEventListener('click', () => {
+function openWoodlandPhone(number = '') {
   resetDialer();
+  dialed = number;
+  showDigits();
   phoneCall.showModal();
-});
+  if (number) callButton.focus();
+}
+document.getElementById('fawn-call-app').addEventListener('click', () => openWoodlandPhone());
+for (const button of document.querySelectorAll('[data-dial-contact]')) {
+  button.addEventListener('click', () => openWoodlandPhone(button.dataset.dialContact));
+}
 phoneCall.addEventListener('close', () => {
   endFawnCall();
   if (keypadContext) keypadContext.close().catch(() => {});

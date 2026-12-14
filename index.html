@@ -353,6 +353,16 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:520px) {.bakery-columns {grid-template-columns:1fr}}
 #bedroom h2 {margin-top:0}
 .blank-bedroom {aspect-ratio:16/10;border:1px solid #dfb9c7;border-radius:.8rem;background:linear-gradient(to bottom,#f8e2eb 0 67%,#e8cbae 67% 100%)}
+.woodland-page {max-width:48rem}
+.woodland-page h2 {margin:.5rem 0}
+.woodland-page-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.55rem;padding:0;list-style:none}
+.woodland-page-list a {display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding:.6rem;border:1px solid #e6bcd0;border-radius:.65rem;background:white}
+.woodland-page-list span {font-variant-numeric:tabular-nums}
+.woodland-page-note {background:white;border:1px solid #e6bcd0;border-radius:.65rem;padding:.75rem 1rem;margin:1rem 0}
+.woodland-page-note h3,.woodland-page-note p {margin:.25rem 0}
+.woodland-directory .woodland-contact-row {display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin:0}
+.woodland-contact-row button {flex:1}
+.woodland-contact-row a {white-space:nowrap;font-size:.8rem}
 </style>
 </head>
 <body>
@@ -398,6 +408,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <h2>Other corners</h2>
         <a href="#recipes">Recipe book</a>
         <a href="#moods">Mood tracker</a>
+        <a href="#woodland-directory">Woodland directory</a>
       </section>
     </div>
   </div>
@@ -539,6 +550,86 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
 </section>
 <a id="room-back" class="primary room-back" href="#bedroom" hidden>Back to the bedroom</a>
+<section hidden id="woodland-directory" class="section woodland-page" aria-labelledby="woodland-directory-title">
+  <h2 id="woodland-directory-title">Woodland directory</h2>
+  <p>Pick a number to visit its corner of Pink Clover Woods.</p>
+  <ul class="woodland-page-list">
+    <li><a href="#profile">Fawn <span>0427</span></a></li>
+    <li><a href="#animal-rescue">Woodland Animal Rescue <span>0314</span></a></li>
+    <li><a href="#fairy-magazine">Fairy Magazine Desk <span>0816</span></a></li>
+    <li><a href="#recipes">Moonbeam Bakery <span>0240</span></a></li>
+    <li><a href="#bramble-library">Bramble Library <span>0612</span></a></li>
+    <li><a href="#petal-post">Petal Post Office <span>0735</span></a></li>
+    <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>0528</span></a></li>
+    <li><a href="#firefly-weather">Firefly Weather Desk <span>0903</span></a></li>
+  </ul>
+</section>
+<section hidden id="animal-rescue" class="section woodland-page" aria-labelledby="animal-rescue-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="animal-rescue-title">Woodland Animal Rescue</h2>
+  <p class="eyebrow">Juniper’s rescue desk</p>
+  <p>A little woodland clinic for lost ducklings, tired birds, and anyone small enough to get stuck in a teacup.</p>
+  <article class="woodland-page-note">
+    <h3>On the noticeboard</h3>
+    <p>The flowerpot duckling is ready to go home. The hedgehog in recovery has asked for a second biscuit.</p>
+  </article>
+  <button type="button" data-dial-contact="0314">Open phone · 0314</button>
+</section>
+<section hidden id="fairy-magazine" class="section woodland-page" aria-labelledby="fairy-magazine-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="fairy-magazine-title">Fairy Magazine Desk</h2>
+  <p class="eyebrow">The Dewdrop Dispatch</p>
+  <p>A monthly magazine from the fairies of Pink Clover Woods, printed on paper that smells faintly of violets.</p>
+  <article class="woodland-page-note">
+    <h3>In this issue</h3>
+    <p>Sugared violet biscuits, a moth editor’s interview, and three ways to dry your wings without smudging the glitter. Read the full welcome note in Fawn’s phone under Mail.</p>
+  </article>
+  <button type="button" data-dial-contact="0816">Open phone · 0816</button>
+</section>
+<section hidden id="bramble-library" class="section woodland-page" aria-labelledby="bramble-library-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="bramble-library-title">Bramble Library</h2>
+  <p class="eyebrow">A quiet corner in Pink Clover Woods</p>
+  <p>Bramble Library keeps its books in a converted potting shed. The bottom shelves are reserved for readers under six inches tall.</p>
+  <article class="woodland-page-note">
+    <h3>From the return desk</h3>
+    <p>Books can be returned with a pressed leaf tucked inside. Please check for sleeping mice before closing the cover.</p>
+  </article>
+  <button type="button" data-dial-contact="0612">Open phone · 0612</button>
+</section>
+<section hidden id="petal-post" class="section woodland-page" aria-labelledby="petal-post-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="petal-post-title">Petal Post Office</h2>
+  <p class="eyebrow">Letters and parcels</p>
+  <p>Petal Post sorts woodland mail beneath a big mushroom. Butterflies deliver letters and beetles handle the heavier parcels.</p>
+  <article class="woodland-page-note">
+    <h3>Today’s collection</h3>
+    <p>There’s a leaf-wrapped parcel waiting for Fawn. It chirps every time the postmaster moves it.</p>
+  </article>
+  <button type="button" data-dial-contact="0735">Open phone · 0735</button>
+</section>
+<section hidden id="thimble-and-bow" class="section woodland-page" aria-labelledby="thimble-and-bow-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="thimble-and-bow-title">Thimble &amp; Bow Tailors</h2>
+  <p class="eyebrow">Little alterations and ribbon fittings</p>
+  <p>The tailors specialize in ribbon repairs, mended hems, and pockets deep enough to carry two biscuits.</p>
+  <article class="woodland-page-note">
+    <h3>In the window</h3>
+    <p>A blush-pink cape with a cream ribbon is ready for its first fitting.</p>
+  </article>
+  <button type="button" data-dial-contact="0528">Open phone · 0528</button>
+</section>
+<section hidden id="firefly-weather" class="section woodland-page" aria-labelledby="firefly-weather-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="firefly-weather-title">Firefly Weather Desk</h2>
+  <p class="eyebrow">A fictional woodland forecast</p>
+  <p>The fireflies keep watch from the tallest fern and send little weather reports back to the woods.</p>
+  <article class="woodland-page-note">
+    <h3>Tonight in the woods</h3>
+    <p>Light mist near the ferns, moonlight after dusk, and a good chance of fireflies by the pond.</p>
+  </article>
+  <button type="button" data-dial-contact="0903">Open phone · 0903</button>
+</section>
 </main>
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
 <dialog id="reader"><article><form method="dialog" class="close"><button aria-label="Close entry">×</button></form><p class="eyebrow" id="read-category"></p><h2 id="read-title"></h2><div id="read-body"></div><button type="button" id="edit" hidden>Edit note</button></article></dialog>
@@ -629,7 +720,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=9" defer></script>
+<script src="profile-phone.js?v=10" defer></script>
 </body>
 </html>
 
