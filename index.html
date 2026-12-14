@@ -130,6 +130,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 #fawn-lock,#fawn-unlock {margin:.28rem 0 0;padding:.17rem .4rem;font-size:.72rem}
 #fawn-phone-key {position:absolute;left:29.8%;top:79%;width:23%;height:16%;border:0;border-radius:50%;background:transparent;cursor:pointer}
 @media(max-width:660px) {#profile .profile-layout {grid-template-columns:1fr}}
+
+.woodland-id .woodland-id-portrait {aspect-ratio:3/4;object-position:50% 42%;display:block}
+.woodland-resident-id,.woodland-id-barcode figcaption {font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.woodland-id-auth {display:flex;align-items:start;justify-content:space-between;gap:.65rem;padding:0 .85rem .45rem}
+.woodland-id-auth .woodland-id-signature {margin:.3rem 0 0;white-space:nowrap}
+.woodland-id-chip summary {display:flex;align-items:center;gap:.35rem;cursor:pointer;font-size:.76rem;color:#68334e}
+.woodland-chip-contacts {display:block;width:2.1rem;height:1.42rem;border:1px solid #a9834a;border-radius:.35rem;background:linear-gradient(90deg,transparent 30%,#94713c 31% 34%,transparent 35% 65%,#94713c 66% 69%,transparent 70%),linear-gradient(0deg,transparent 31%,#94713c 32% 35%,transparent 36% 64%,#94713c 65% 68%,transparent 69%),linear-gradient(135deg,#fcf0c7,#d6b378)}
+.woodland-id-chip p {margin:.35rem 0 0;font-size:.76rem;color:#68334e}
 </style>
 </head>
 <body>
@@ -242,15 +250,20 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <div class="woodland-id-header"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"><div><h3>Pink Clover Woods</h3><p>Woodland resident card</p></div></div>
         <div class="profile-id woodland-id-front">
           <figure class="profile-photo">
-            <!-- Replace this placeholder with Fawn’s chosen portrait. -->
-            <div class="profile-photo-placeholder"><span aria-hidden="true">🦌</span><span>Portrait spot</span></div>
+            <img class="woodland-id-portrait" src="decor/fawn-portrait.webp" alt="Fawn standing among pink wildflowers">
             <figcaption>Fawn ♡</figcaption>
           </figure>
-          <dl><dt>Name</dt><dd>Fawn</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd></dl>
+          <dl><dt>Name</dt><dd>Fawn</dd><dt>Birthdate</dt><dd><time datetime="2024-04-12">12 April 2024</time></dd><dt>Sex</dt><dd>Female</dd><dt>Resident ID</dt><dd class="woodland-resident-id">PCW-00427</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd></dl>
         </div>
-        <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn ♡</p>
+        <div class="woodland-id-auth">
+          <details id="woodland-id-chip" class="woodland-id-chip" data-resident-id="PCW-00427">
+            <summary aria-label="Read Fawn’s woodland ID chip"><span class="woodland-chip-contacts" aria-hidden="true"></span><span>Tap chip</span></summary>
+            <p>Chip read ♡ Fawn · PCW-00427</p>
+          </details>
+          <p class="woodland-id-signature" aria-label="Signature: Fawn">Fawn ♡</p>
+        </div>
         <p class="woodland-id-caption">Fictional keepsake · Fawn Notes</p>
-        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Usually found</dt><dd>Reading by the window when it rains</dd></dl><div class="woodland-id-back-marks"><span class="woodland-id-stamp">Clover<br>Woods ♡</span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg" alt="Decorative barcode">FAWN NOTES</figure></div><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
+        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Usually found</dt><dd>Reading by the window when it rains</dd></dl><div class="woodland-id-back-marks"><span class="woodland-id-stamp">Clover<br>Woods ♡</span><figure class="woodland-id-barcode"><img src="decor/woodland-barcode.svg?v=6042719038" alt="Woodland barcode"><figcaption>6042719038</figcaption></figure></div><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
       </div>
       <div class="profile-card profile-notes">
         <h3>Little things about me</h3>
