@@ -367,6 +367,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .masthead .woodland-top-nav a {background:#fff2f8;color:#733c58;font-size:.82rem;padding:.28rem .55rem}
 .masthead .woodland-top-nav a[aria-current="page"] {background:#f5d4e5}
 </style>
+<link rel="stylesheet" href="rescue-clinic.css?v=1">
+<script src="rescue-clinic.js?v=1" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -576,15 +578,33 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </ul>
 </section>
 <section hidden id="animal-rescue" class="section woodland-page" aria-labelledby="animal-rescue-title">
-  <a href="#woodland-directory">‹ Woodland directory</a>
+  <div class="rescue-top">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="0314">Open phone · 0314</button>
+  </div>
   <h2 id="animal-rescue-title">Woodland Animal Rescue</h2>
-  <p class="eyebrow">Juniper’s rescue desk</p>
-  <p>A little woodland clinic for lost ducklings, tired birds, and anyone small enough to get stuck in a teacup.</p>
-  <article class="woodland-page-note">
-    <h3>On the noticeboard</h3>
-    <p>The flowerpot duckling is ready to go home. The hedgehog in recovery has asked for a second biscuit.</p>
+  <p>Tap an animal to open their chart and help Juniper care for them.</p>
+  <div class="rescue-board">
+    <div class="rescue-sign"><span aria-hidden="true">✚</span> Juniper’s clinic</div>
+    <div class="rescue-patients">
+      <button type="button" class="rescue-patient" data-patient="duck" aria-controls="rescue-chart" aria-pressed="false">
+        <span class="rescue-bunk" aria-hidden="true">🐥</span><strong>Pip</strong><small>Waiting for care</small>
+      </button>
+      <button type="button" class="rescue-patient" data-patient="hedgehog" aria-controls="rescue-chart" aria-pressed="false">
+        <span class="rescue-bunk" aria-hidden="true">🦔</span><strong>Bramble</strong><small>Waiting for care</small>
+      </button>
+      <button type="button" class="rescue-patient" data-patient="rabbit" aria-controls="rescue-chart" aria-pressed="false">
+        <span class="rescue-bunk" aria-hidden="true">🐇</span><strong>Posy</strong><small>Waiting for care</small>
+      </button>
+    </div>
+  </div>
+  <p id="rescue-count" role="status"></p>
+  <article id="rescue-chart" class="rescue-chart" aria-labelledby="rescue-patient-name" hidden>
+    <h3 id="rescue-patient-name" tabindex="-1"></h3>
+    <p id="rescue-patient-reason"></p>
+    <p id="rescue-result" role="status" tabindex="-1"></p>
+    <button type="button" id="rescue-action" class="primary"></button>
   </article>
-  <button type="button" data-dial-contact="0314">Open phone · 0314</button>
 </section>
 <section hidden id="fairy-magazine" class="section woodland-page" aria-labelledby="fairy-magazine-title">
   <a href="#woodland-directory">‹ Woodland directory</a>
@@ -734,5 +754,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="profile-phone.js?v=10" defer></script>
 </body>
 </html>
+
 
 
