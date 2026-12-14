@@ -162,4 +162,29 @@ showWelcome.checked = !hideWelcome;
 skipWelcome.addEventListener('change', () => setWelcomePreference(skipWelcome.checked));
 showWelcome.addEventListener('change', () => setWelcomePreference(!showWelcome.checked));
 document.querySelector('#settings-button').addEventListener('click', () => settingsDialog.showModal());
-if (!hideWelcome) welcomeDialog.showModal();
+const terms = document.getElementById('terms-dialog');
+const termsKey = 'fawn-house-rules-1';
+let acceptedTerms = false;
+try { acceptedTerms = localStorage.getItem(termsKey) === 'true'; } catch {}
+const termsForm = document.getElementById('terms-accept-form');
+const termsClose = document.getElementById('terms-close');
+function setupTerms() {
+  termsClose.hidden = !acceptedTerms;
+  termsForm.hidden = acceptedTerms;
+}
+setupTerms();
+terms.addEventListener('cancel', event => { if (!acceptedTerms) event.preventDefault(); });
+termsForm.addEventListener('submit', event => {
+  event.preventDefault();
+  acceptedTerms = true;
+  setupTerms();
+  try { localStorage.setItem(termsKey,'true'); } catch {}
+  terms.addEventListener('close', () => {
+    if (!hideWelcome && !welcomeDialog.open) welcomeDialog.showModal();
+  }, {once:true});
+  terms.close();
+});
+if (!acceptedTerms) terms.showModal();
+else if (!hideWelcome) welcomeDialog.showModal();
+
+

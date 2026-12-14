@@ -51,12 +51,16 @@ function renderResident() {
   byId('resident-id-card').hidden = !resident;
   byId('resident-tools').hidden = !resident;
   profileForm.reset();
+  byId('resident-extras').hidden = !resident;
+  byId('resident-edit').hidden = !resident;
+  profileForm.hidden = Boolean(resident);
+  byId('resident-edit').textContent = 'Edit ID';
+  byId('resident-edit').setAttribute('aria-expanded','false');
   if (!resident) return;
   for (const field of ['display_name','animal','birth_day','birth_month','birth_year','sex']) {
     profileForm.elements[field].value = resident[field] ?? '';
   }
-  profileForm.elements.phone_number.value = /^7[1-8]/.test(resident.custom_phone ?? '') ? resident.custom_phone : '';
-  profileForm.elements.phone_number.disabled = Boolean(walletState?.unlimited);
+
   const serial = String(resident.resident_no);
   const barcode = '8' + serial.padStart(10, '0');
   displayText('resident-name', resident.display_name);
@@ -87,8 +91,8 @@ async function loadResident(version) {
   status.textContent = '';
   renderResident();
   if (resident) {
-    if (pendingProduct) showWallet();
-    else fetchWallet();
+    fetchWallet();
+    loadCloset();
     await loadMessages();
   }
 }
@@ -122,7 +126,10 @@ async function syncSession(session) {
     return;
   }
   if (authDialog.open) authDialog.close();
-  if (returnedFromEmail) openSpace();
+  if (returnedFromEmail) {
+    if (pendingProduct) location.hash = 'clover-corner';
+    else openSpace();
+  }
   status.textContent = 'Opening My Space…';
   await loadResident(version);
 }
@@ -189,7 +196,6 @@ profileForm.addEventListener('submit', async event => {
     const row = {display_name:fields.display_name.value.trim(), animal:fields.animal.value.trim(),
       birth_day:Number(fields.birth_day.value) || null, birth_month:Number(fields.birth_month.value) || null, birth_year:Number(fields.birth_year.value),
       sex:fields.sex.value};
-    if (!walletState?.unlimited) row.custom_phone = fields.phone_number.value.trim() || null;
     if (fields.photo.files.length) row.photo = await preparePhoto(fields.photo.files[0]);
     if (version !== sessionVersion) return;
     const table = client.from('fawn_residents');
@@ -203,8 +209,8 @@ profileForm.addEventListener('submit', async event => {
     resident = data;
     renderResident();
     status.textContent = 'Your Resident ID is saved.';
-    if (pendingProduct) showWallet();
-    else fetchWallet();
+    fetchWallet();
+    loadCloset();
     await loadMessages();
   } catch (error) {
     if (version === sessionVersion) status.textContent = error.message || 'Couldn’t save your ID.';
@@ -307,7 +313,6 @@ setInterval(refreshPrivateMail, 12000);
 
 const walletApp = byId('resident-wallet-app');
 const walletPanel = byId('resident-wallet');
-const checkout = byId('resident-checkout');
 const transfer = byId('resident-transfer');
 const deposit = byId('resident-deposit');
 const walletStatus = byId('resident-wallet-status');
@@ -323,17 +328,24 @@ function clearWallet() {
   displayText('resident-card-number', '');
   displayText('resident-balance', '');
   byId('resident-wallet-history').replaceChildren();
+  byId('resident-extras').hidden = true;
+  byId('resident-edit').hidden = true;
+  byId('resident-messages').hidden = true;
+  byId('resident-messages-app').setAttribute('aria-expanded','false');
+  byId('resident-card-pin').hidden = true;
+  displayText('resident-card-pin','');
+  displayText('resident-cash','');
+  byId('resident-closet').replaceChildren();
+  atm.reset();
+  cashier.reset();
   walletPanel.hidden = true;
   walletApp.setAttribute('aria-expanded','false');
 }
 function showWallet() {
   walletPanel.hidden = false;
   walletApp.setAttribute('aria-expanded','true');
-  if (pendingProduct && [...checkout.elements.product.options].some(option => option.value === pendingProduct)) {
-    checkout.elements.product.value = pendingProduct;
-    pendingProduct = '';
-    try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
-  }
+  byId('resident-messages').hidden = true;
+  byId('resident-messages-app').setAttribute('aria-expanded','false');
   fetchWallet();
 }
 function updateWallet(data) {
@@ -349,7 +361,6 @@ function updateWallet(data) {
       avatar.src = 'decor/fawn-portrait.webp';
       avatar.hidden = false;
     }
-    profileForm.elements.phone_number.disabled = true;
   }
   const items = data.activity.map(entry => {
     const item = document.createElement('li');
@@ -362,7 +373,7 @@ async function fetchWallet(action = 'read', reference = '', cents = 0) {
   if (!resident || !user || walletBusy) return;
   const version = sessionVersion;
   walletBusy = true;
-  const controls = [deposit, transfer.querySelector('button'), checkout.querySelector('button')];
+  const controls = [deposit, transfer.querySelector('button')];
   for (const control of controls) control.disabled = true;
   walletStatus.textContent = 'Checking your wallet…';
   try {
@@ -373,6 +384,12 @@ async function fetchWallet(action = 'read', reference = '', cents = 0) {
       return;
     }
     updateWallet(data);
+    const extra = await counter('read');
+    if (version !== sessionVersion) return;
+    if (!extra.error) {
+      displayText('resident-card-pin','Play PIN · ' + extra.data.pin);
+      showCash(extra.data.cash);
+    }
     walletStatus.textContent = {read:'',deposit:'Daily deposit collected.',transfer:'Transfer sent.',buy:'Paid. Clover has packed your order.'}[action];
     if (action === 'transfer') transfer.reset();
   } catch {
@@ -400,21 +417,177 @@ transfer.addEventListener('submit', event => {
   const cents = Math.round(Number(transfer.elements.amount.value) * 100);
   fetchWallet('transfer',transfer.elements.address.value.trim().toUpperCase(),cents);
 });
-checkout.addEventListener('submit', event => {
-  event.preventDefault();
-  fetchWallet('buy',checkout.elements.product.value);
+const atm = byId('clover-atm-form');
+const atmStatus = byId('clover-atm-status');
+let bankAction = 'atm_balance';
+const cashier = byId('clover-cashier-form');
+const shopItems = {berries:'Basket of strawberries · $6.50',milk:'Bottle of oat milk · $4.25',
+  bread:'Little sourdough loaf · $5.00',jam:'Jar of raspberry jam · $7.25'};
+function moneyCents(value) { return Math.round(Number(value) * 100); }
+function showCash(amount) { displayText('resident-cash', money.format(amount/100) + ' in play cash'); }
+function chooseBankAction(action) {
+  bankAction = action;
+  atm.elements.amount.required = action !== 'atm_balance';
+  byId('clover-atm-confirm').textContent = {atm_balance:'Check balance',withdraw:'Withdraw cash',deposit:'Deposit cash'}[action];
+  atmStatus.textContent = byId('clover-atm-confirm').textContent + ' · enter your Woodland card and PIN.';
+  atm.elements.card.focus();
+}
+
+for (const key of ['1','2','3','4','5','6','7','8','9','Clear','0','Enter']) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = key;
+  button.addEventListener('click', () => {
+    if (key === 'Enter') atm.requestSubmit();
+    else if (key === 'Clear') atm.elements.pin.value = '';
+    else if (atm.elements.pin.value.length < 4) atm.elements.pin.value += key;
+  });
+  byId('clover-atm-pad').append(button);
+}
+for (const button of atm.querySelectorAll('[data-bank-action]')) {
+  button.addEventListener('click', () => chooseBankAction(button.dataset.bankAction));
+}
+byId('clover-teller').addEventListener('click', () => {
+  displayText('clover-atm-title','Hazel’s teller window');
+  atmStatus.textContent = 'Hello, dear. Choose balance, withdraw, or deposit and I’ll help you with your Woodland card.';
+  atm.querySelector('[data-bank-action]').focus();
 });
+atm.addEventListener('reset', () => {
+  bankAction = 'atm_balance';
+  atm.elements.amount.required = false;
+  displayText('clover-atm-title','Pink Clover ATM');
+  displayText('clover-atm-status','Choose a service.');
+  displayText('clover-atm-confirm','Check balance');
+});
+function needResident(message) {
+  if (!user) {
+    authNotice(message);
+    authDialog.showModal();
+    return true;
+  }
+  if (!resident) {
+    openSpace();
+    status.textContent = 'Save a Resident ID first to get your play card.';
+    return true;
+  }
+  return false;
+}
+async function counter(action,item='',amount=0,card='',pin='') {
+  return client.rpc('woodland_counter',{p_action:action,p_item:item,p_amount:amount,p_card:card,p_pin:pin});
+}
+atm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (needResident('Sign in to use your Woodland card at the bank.')) return;
+  const version = sessionVersion;
+  const action = bankAction;
+  const confirm = byId('clover-atm-confirm');
+  confirm.disabled = true;
+  try {
+    const {data,error} = await counter(action,'',moneyCents(atm.elements.amount.value),atm.elements.card.value,atm.elements.pin.value);
+    if (version !== sessionVersion) return;
+    if (error) {
+      atmStatus.textContent = error.code === 'P0001' ? error.message : 'The bank is unavailable right now.';
+      return;
+    }
+    atm.elements.pin.value = '';
+    showCash(data.cash);
+    const balance = data.unlimited ? 'Unlimited' : money.format(data.balance/100);
+    atmStatus.textContent = action === 'atm_balance' ? 'Bank balance · ' + balance
+      : (action === 'withdraw' ? 'Cash withdrawn.' : 'Cash deposited.') + ' Wallet · ' + money.format(data.cash/100);
+    fetchWallet();
+  } catch { if (version === sessionVersion) atmStatus.textContent = 'Couldn’t reach the bank.'; }
+  finally { confirm.disabled = false; }
+});
+
+function showCashier() {
+  if (!Object.hasOwn(shopItems,pendingProduct)) return;
+  cashier.hidden = false;
+  displayText('clover-cashier-item',shopItems[pendingProduct]);
+  byId('clover-cashier-status').textContent = '';
+}
 for (const button of document.querySelectorAll('[data-clover-product]')) {
   button.addEventListener('click', () => {
     pendingProduct = button.dataset.cloverProduct;
     try { sessionStorage.setItem('fawn-pending-shop-item',pendingProduct); } catch {}
-    if (!user) {
-      authNotice('Sign in to pay with your private Woodland card.');
-      authDialog.showModal();
+    showCashier();
+    cashier.elements.payment.focus();
+  });
+}
+cashier.elements.payment.addEventListener('change', () => {
+  const cash = cashier.elements.payment.value === 'buy_cash';
+  byId('clover-cash-tender').hidden = !cash;
+  cashier.elements.cash.required = cash;
+});
+byId('clover-cashier-cancel').addEventListener('click', () => {
+  cashier.hidden = true;
+  pendingProduct = '';
+  try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
+});
+cashier.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!pendingProduct || needResident('Sign in to pay Clover with your Woodland card or cash.')) return;
+  const version = sessionVersion;
+  const control = cashier.querySelector('button[type="submit"]');
+  control.disabled = true;
+  const payment = cashier.elements.payment.value;
+  try {
+    const {data,error} = await counter(payment,pendingProduct,moneyCents(cashier.elements.cash.value));
+    if (version !== sessionVersion) return;
+    if (error) {
+      displayText('clover-cashier-status',error.code === 'P0001' ? error.message : 'Checkout is unavailable right now.');
       return;
     }
-    openSpace();
-    if (resident) showWallet();
-    else status.textContent = 'Save a Resident ID to get your Woodland card and check out.';
+    showCash(data.cash);
+    displayText('clover-cashier-status',payment === 'buy_cash'
+      ? 'Paid. Clover returned ' + money.format(data.change/100) + ' in change to your cash wallet.'
+      : 'Paid. Clover has packed your order.');
+    pendingProduct = '';
+    try { sessionStorage.removeItem('fawn-pending-shop-item'); } catch {}
+    fetchWallet();
+  } catch { if (version === sessionVersion) displayText('clover-cashier-status','Couldn’t reach the till. Check your activity before trying again.'); }
+  finally { control.disabled = false; }
+});
+showCashier();
+
+const messenger = byId('resident-messages');
+const messagesApp = byId('resident-messages-app');
+messagesApp.addEventListener('click', () => {
+  messenger.hidden = !messenger.hidden;
+  messagesApp.setAttribute('aria-expanded',String(!messenger.hidden));
+  if (!messenger.hidden) {
+    walletPanel.hidden = true;
+    walletApp.setAttribute('aria-expanded','false');
+    loadMessages();
+  }
+});
+const editId = byId('resident-edit');
+editId.addEventListener('click', () => {
+  profileForm.hidden = !profileForm.hidden;
+  editId.setAttribute('aria-expanded',String(!profileForm.hidden));
+  editId.textContent = profileForm.hidden ? 'Edit ID' : 'Close editor';
+  if (!profileForm.hidden) profileForm.elements.display_name.focus();
+});
+byId('resident-show-pin').addEventListener('click', event => {
+  const pin = byId('resident-card-pin');
+  pin.hidden = !pin.hidden;
+  event.currentTarget.textContent = pin.hidden ? 'Show play PIN' : 'Hide play PIN';
+});
+async function loadCloset() {
+  const version = sessionVersion;
+  const {data,error} = await client.from('woodland_owned_clothes').select('name,image_path').order('id');
+  if (error || version !== sessionVersion) return;
+  const garments = data.map(garment => {
+    const item = document.createElement('li');
+    item.textContent = garment.name;
+    if (/^decor\/[a-zA-Z0-9_-]+\.(webp|png|jpe?g)$/i.test(garment.image_path || '')) {
+      const image = document.createElement('img');
+      image.src = garment.image_path;
+      image.alt = '';
+      image.width = 64;
+      item.prepend(image);
+    }
+    return item;
   });
+  byId('resident-closet-empty').hidden = Boolean(garments.length);
+  byId('resident-closet').replaceChildren(...garments);
 }

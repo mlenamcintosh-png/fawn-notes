@@ -11,7 +11,7 @@
 <script src="mood-log.js?v=1" defer></script>
 <script src="bakery-recipes.js?v=2" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
-<script src="blog.js?v=bedroom-1" defer></script>
+<script src="blog.js?v=house-rules-1" defer></script>
 <script src="room.js?v=blank-bedroom-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
@@ -395,14 +395,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
 <script src="rescue-clinic.js?v=1" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
-<script src="woodland-places.js?v=1" defer></script>
-<link rel="stylesheet" href="my-space.css?v=2">
-<script type="module" src="my-space.js?v=2"></script>
+<script src="woodland-places.js?v=2" defer></script>
+<link rel="stylesheet" href="my-space.css?v=3">
+<script type="module" src="my-space.js?v=3"></script>
 </head>
 <body>
 <header class="masthead">
   <a class="brand" href="#home"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"> Fawn Notes</a>
-  <nav aria-label="Main"><a href="#home">Home</a><a href="#recipes">Recipe book</a><a href="#profile">Profile</a><a href="#moods">Mood tracker</a></nav>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#recipes">Recipe book</a><a href="#profile">Profile</a><a href="#moods">Mood tracker</a><button id="settings-button" type="button">Settings</button><a id="space-nav" href="#my-space" hidden>My Space</a></nav>
   <nav class="woodland-top-nav" aria-label="Woodland pages">
     <a href="#animal-rescue">Animal Rescue</a>
     <a href="#fairy-magazine">Fairy Magazine</a>
@@ -410,9 +410,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <a href="#petal-post">Petal Post</a>
     <a href="#thimble-and-bow">Thimble &amp; Bow</a>
     <a href="#firefly-weather">Firefly Weather</a>
-    <a href="#clover-corner">Supermarket</a>
+    <a href="#clover-corner">Supermarket</a><a href="#clover-bank">Bank</a>
   </nav>
-  <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button><a id="space-nav" href="#my-space" hidden>My Space</a><button id="write" type="button" data-owner-only hidden>Write a note</button><button id="settings-button" type="button">Settings</button></div>
+  <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button><button id="write" type="button" data-owner-only hidden>Write a note</button></div>
 </header>
 <aside id="woodland-job-alert" class="woodland-job-alert" hidden>
   <span id="woodland-job-alert-text" role="status"></span>
@@ -606,7 +606,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <li><a href="#petal-post">Petal Post Office <span>85374619</span></a></li>
     <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>81752863</span></a></li>
     <li><a href="#firefly-weather">Firefly Weather Desk <span>86490327</span></a></li>
-    <li><a href="#clover-corner">Clover Corner Supermarket</a></li>
+    <li><a href="#clover-corner">Clover Corner Supermarket</a></li><li><a href="#clover-bank">Pink Clover Bank</a></li>
   </ul>
   <section class="woodland-job-picker" aria-labelledby="woodland-job-heading">
     <h3 id="woodland-job-heading">Work in Pink Clover Woods</h3>
@@ -735,13 +735,25 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" data-dial-contact="81752863">Open phone · 81752863</button>
     <h2 id="thimble-and-bow-title">Thimble &amp; Bow Tailors</h2>
   </header>
-  <div class="tailor-awning" aria-hidden="true"></div>
-  <div class="tailor-window">
-    <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285">
-    <div><h3>The fitting room</h3><p>Try pieces on the mannequin, style a look, and save an outfit.</p></div>
+  <div class="tailor-storefront" id="tailor-outside">
+    <div class="tailor-awning" aria-hidden="true"></div>
+    <div class="tailor-display" aria-label="Two dressed mannequins in the shop window">
+      <span class="tailor-form tailor-form-dressed" aria-hidden="true"><i></i></span>
+      <span class="tailor-form tailor-form-dressed tailor-form-alt" aria-hidden="true"><i></i></span>
+    </div>
+    <button type="button" data-tailor-room="shop">Enter Thimble &amp; Bow</button>
   </div>
-  <p><a href="https://mlenamcintosh-png.github.io/ribbon-and-fawn/#dressing-room" target="_blank" rel="noopener">Open the full dressing room in a new tab</a></p>
-  <iframe class="tailor-frame" id="tailor-wardrobe" title="Ribbon &amp; Fawn mannequin and wardrobe" data-src="/ribbon-and-fawn/#dressing-room"></iframe>
+  <div class="resident-panel" id="tailor-shop" hidden>
+    <h3>On the sales floor</h3><p>The rails are empty while the tailors prepare the first collection.</p>
+    <button type="button" data-tailor-room="fitting">Enter the fitting room</button>
+    <button type="button" data-tailor-room="outside">Back outside</button>
+  </div>
+  <div class="resident-panel" id="tailor-fitting" hidden>
+    <h3>Fitting room</h3>
+    <div class="tailor-display"><span class="tailor-form" aria-label="Dressmaker’s mannequin" role="img"><i></i></span></div>
+    <p>When the first pieces go on sale, you’ll be able to try them on here.</p>
+    <button type="button" data-tailor-room="shop">Back to the sales floor</button>
+  </div>
 </section>
 <section hidden id="firefly-weather" class="section woodland-page" aria-labelledby="firefly-weather-title">
   <header class="place-heading">
@@ -768,6 +780,42 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <li><span aria-hidden="true">🍞</span><strong>Little sourdough loaf</strong><small>$5.00</small><button type="button" data-clover-product="bread">Take to cashier</button></li>
     <li><span aria-hidden="true">🫙</span><strong>Jar of raspberry jam</strong><small>$7.25</small><button type="button" data-clover-product="jam">Take to cashier</button></li>
   </ul>
+  <form id="clover-cashier-form" class="resident-panel" hidden>
+    <h3>Clover’s till</h3>
+    <p id="clover-cashier-item"></p>
+    <label>Payment <select name="payment"><option value="buy_card">Woodland card</option><option value="buy_cash">Cash</option></select></label>
+    <label id="clover-cash-tender" hidden>Cash handed to Clover <input name="cash" type="number" min=".01" step=".01"></label>
+    <button type="submit" class="primary">Pay Clover</button>
+    <button type="button" id="clover-cashier-cancel">Cancel</button>
+    <p id="clover-cashier-status" role="status"></p>
+  </form>
+</section>
+<section hidden id="clover-bank" class="section woodland-page" aria-labelledby="clover-bank-title">
+  <a href="#woodland-directory">‹ Woodland directory</a>
+  <h2 id="clover-bank-title">Pink Clover Bank</h2>
+  <div class="petal-counter"><span aria-hidden="true">♧</span><div><h3>Hazel, bank teller</h3><p>Withdraw play money to your cash wallet or deposit your cash back into the bank.</p><button type="button" id="clover-teller">Talk to Hazel</button></div></div>
+  <form id="clover-atm-form">
+    <div class="clover-atm">
+      <img src="decor/clover-atm.webp" alt="" width="680" height="892">
+      <div class="clover-atm-screen">
+        <strong id="clover-atm-title">Pink Clover ATM</strong>
+        <p id="clover-atm-status" role="status">Choose a service.</p>
+        <div class="clover-atm-actions">
+          <button type="button" data-bank-action="atm_balance">Balance</button>
+          <button type="button" data-bank-action="withdraw">Withdraw</button>
+          <button type="button" data-bank-action="deposit">Deposit</button>
+        </div>
+      </div>
+      <div class="clover-atm-pad" id="clover-atm-pad" aria-label="Woodland PIN keypad"></div>
+    </div>
+    <fieldset><legend>Woodland card details</legend>
+      <label>Play card number <input name="card" required maxlength="32" autocomplete="off" placeholder="WC-…"></label>
+      <label>Woodland PIN <input name="pin" type="password" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
+      <label>Amount <input name="amount" type="number" min=".01" max="1000" step=".01"></label>
+      <button type="submit" id="clover-atm-confirm">Check balance</button>
+      <button type="reset">Cancel</button>
+    </fieldset>
+  </form>
 </section>
 <section hidden id="my-space" class="section resident-space" aria-labelledby="my-space-title">
   <h2 id="my-space-title">My Space</h2>
@@ -799,6 +847,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           </div>
           <button type="button" id="resident-flip">Flip ID card</button>
         </div>
+        <button type="button" id="resident-edit" aria-expanded="false" hidden>Edit ID</button>
         <form id="resident-form" hidden>
           <p>Use a fictional name and birthday for your animal character.</p>
           <label>Woodland name <input name="display_name" maxlength="32" required></label>
@@ -808,14 +857,52 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <label>Birth month <select name="birth_month"><option value="">Choose a month</option></select></label>
             <label>Birth year <input name="birth_year" type="number" min="1900" max="2099" value="2024" required></label>
           </div>
-          <label>Sex <select name="sex"><option>Unspecified</option><option>Female</option><option>Male</option></select></label>
+          <label>Sex <select name="sex"><option>Unspecified</option><option>Female</option><option>Male</option><option>None</option></select></label>
           <label>Animal portrait <input name="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-          <label>Choose a woodland phone number <input name="phone_number" inputmode="numeric" pattern="7[1-8][0-9]{6}" maxlength="8" placeholder="Leave blank to get a number" aria-describedby="resident-phone-hint"></label>
-          <small id="resident-phone-hint">Custom numbers have eight digits and start with 71–78.</small>
           <button type="submit" class="primary">Save Resident ID</button>
         </form>
+            <div class="resident-credit-card" id="resident-credit-card" hidden>
+              <strong>Pink Clover Credit</strong>
+              <p id="resident-card-number"></p>
+              <button type="button" id="resident-show-pin">Show play PIN</button><p id="resident-card-pin" hidden></p>
+            </div>
       </section>
       <div id="resident-tools" hidden>
+        <section class="resident-panel resident-phone" aria-labelledby="resident-phone-title">
+          <h3 id="resident-phone-title">Your woodland phone</h3>
+          <p id="resident-phone-number"></p>
+          <button type="button" id="resident-wallet-app" aria-controls="resident-wallet" aria-expanded="false">▣ Banking</button>
+          <button type="button" id="resident-messages-app" aria-controls="resident-messages" aria-expanded="false">✉ Messages</button>
+          <section class="resident-wallet" id="resident-wallet" hidden aria-labelledby="resident-wallet-title">
+            <h4 id="resident-wallet-title">Woodland Wallet</h4>
+            <p>Play money for Pink Clover Woods.</p>
+            <p id="resident-balance"></p>
+            <p id="resident-wallet-status" role="status"></p>
+            <button type="button" id="resident-deposit" disabled>Collect today’s $10 deposit</button>
+            <form id="resident-transfer">
+              <label>Send to Resident ID <input name="address" pattern="[Pp][Cc][Ww]-[0-9]{8}" placeholder="PCW-00000001" required></label>
+              <label>Amount <input name="amount" type="number" min=".01" max="100" step=".01" required></label>
+              <button type="submit" disabled>Transfer play money</button>
+            </form>
+            <h5>Recent activity</h5>
+            <ul id="resident-wallet-history"></ul>
+          </section>
+          <section id="resident-messages" aria-label="Messages app" hidden>
+            <label>Conversation <select id="resident-conversations"><option value="">New chat</option></select></label>
+            <div id="resident-text-list"></div>
+            <form id="resident-text">
+              <label>To woodland number <input name="address" inputmode="numeric" pattern="7[0-9]{7}|86142739" maxlength="8" required></label>
+              <label>Text <textarea name="body" rows="2" maxlength="2000" required></textarea></label>
+              <button type="submit" class="primary">Send text</button>
+            </form>
+          </section>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="resident-extras" hidden>
+    <section class="resident-panel"><h3>Cash wallet</h3><p id="resident-cash"></p><a href="#clover-bank">Visit Pink Clover Bank</a></section>
+    <section class="resident-panel"><h3>My wardrobe</h3><p id="resident-closet-empty">Your purchased clothes will appear here.</p><ul id="resident-closet"></ul><a href="#thimble-and-bow">Visit the tailors</a></section>
         <section class="resident-panel" aria-labelledby="resident-post-title">
           <h3 id="resident-post-title">Petal Post Office</h3>
           <form id="resident-letter">
@@ -827,50 +914,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           <h4>Letters</h4>
           <div id="resident-letter-list"></div>
         </section>
-        <section class="resident-panel resident-phone" aria-labelledby="resident-phone-title">
-          <h3 id="resident-phone-title">Your woodland phone</h3>
-          <p id="resident-phone-number"></p>
-          <button type="button" id="resident-wallet-app" aria-controls="resident-wallet" aria-expanded="false">▣ Wallet</button>
-          <section class="resident-wallet" id="resident-wallet" hidden aria-labelledby="resident-wallet-title">
-            <h4 id="resident-wallet-title">Woodland Wallet</h4>
-            <p>Play money for Pink Clover Woods.</p>
-            <div class="resident-credit-card" id="resident-credit-card" hidden>
-              <strong>Pink Clover Credit</strong>
-              <p id="resident-card-number"></p>
-              <p id="resident-balance"></p>
-            </div>
-            <p id="resident-wallet-status" role="status"></p>
-            <button type="button" id="resident-deposit" disabled>Collect today’s $10 deposit</button>
-            <form id="resident-transfer">
-              <label>Send to Resident ID <input name="address" pattern="[Pp][Cc][Ww]-[0-9]{8}" placeholder="PCW-00000001" required></label>
-              <label>Amount <input name="amount" type="number" min=".01" max="100" step=".01" required></label>
-              <button type="submit" disabled>Transfer play money</button>
-            </form>
-            <form id="resident-checkout">
-              <label>Clover Corner checkout <select name="product">
-                <option value="berries">Basket of strawberries · $6.50</option>
-                <option value="milk">Bottle of oat milk · $4.25</option>
-                <option value="bread">Little sourdough loaf · $5.00</option>
-                <option value="jam">Jar of raspberry jam · $7.25</option>
-              </select></label>
-              <button type="submit" disabled>Pay with woodland card</button>
-            </form>
-            <h5>Recent activity</h5>
-            <ul id="resident-wallet-history"></ul>
-          </section>
-          <details open>
-            <summary>✉ Messages</summary>
-            <label>Conversation <select id="resident-conversations"><option value="">New chat</option></select></label>
-            <div id="resident-text-list"></div>
-            <form id="resident-text">
-              <label>To woodland number <input name="address" inputmode="numeric" pattern="7[0-9]{7}|86142739" maxlength="8" required></label>
-              <label>Text <textarea name="body" rows="2" maxlength="2000" required></textarea></label>
-              <button type="submit" class="primary">Send text</button>
-            </form>
-          </details>
-        </section>
-      </div>
-    </div>
   </div>
   <p id="space-status" role="status"></p>
 </section>
@@ -908,11 +951,21 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </form>
 </dialog>
 <dialog id="terms-dialog" aria-labelledby="terms-title">
-  <form method="dialog" class="close"><button aria-label="Close terms">×</button></form>
-  <h2 id="terms-title">Fawn Notes terms</h2>
-  <p>Fawn Notes is my personal scrapbook. I’m the only one who publishes posts, photos, and updates here.</p>
-  <p>You’re welcome to look around and read what I share. Visitor uploads and submissions are closed until I announce otherwise. Your viewing preferences stay in your own browser.</p>
-  <form method="dialog"><button class="primary">Back</button></form>
+  <form method="dialog" class="close" id="terms-close" hidden><button aria-label="Close terms">×</button></form>
+  <h2 id="terms-title">Fawn Notes · Terms and house rules</h2>
+  <p>Fawn Notes is Fawn’s personal blog and a fictional woodland community. It’s for a general audience. You can browse as a guest or sign in to use the resident features.</p>
+  <ul>
+    <li><strong>Keep it respectful.</strong> No cursing, harassment, threats, hate speech, bullying, impersonation, spam, or unwanted repeated contact.</li>
+    <li><strong>Protect people’s privacy.</strong> No doxxing or sharing someone else’s real name, address, contact information, or private messages without permission. Use fictional character details. Keep your sign-in link private.</li>
+    <li><strong>Keep uploads appropriate.</strong> No crude, sexually explicit, or graphic images. Upload only animal portraits and other material you have permission to share in the features that allow uploads.</li>
+    <li><strong>Play money only.</strong> The bank, cards, cash, and purchases are fictional. Enter only your Woodland card and PIN in the ATM and never use real financial details.</li>
+    <li><strong>Accounts and moderation.</strong> Banned conduct can lead to account restrictions or removal. Use the blog for personal enjoyment and respect the creators of the material shared here.</li>
+    <li><strong>What the site stores.</strong> Supabase handles email sign-in and stores resident cards, messages, and game activity. Message recipients can read what you send them. This browser remembers your acceptance and local preferences.</li>
+  </ul>
+  <form method="dialog" id="terms-accept-form">
+    <label class="preference"><input id="terms-agree" type="checkbox" required> I have read and agree to the terms and house rules.</label>
+    <button class="primary" type="submit">Accept and enter</button>
+  </form>
 </dialog>
 <dialog id="collection-dialog" aria-labelledby="collection-title">
   <form id="collection-form">

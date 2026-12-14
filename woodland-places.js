@@ -56,29 +56,16 @@
   window.addEventListener('hashchange', updateWeather);
   updateWeather();
 
-  const frame = document.getElementById('tailor-wardrobe');
   const shop = document.getElementById('thimble-and-bow');
-  let observer;
-  function loadWardrobe() {
-    if (!shop.hidden && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
+  const rooms = ['outside','shop','fitting'];
+  function showTailorRoom(name, focus = false) {
+    for (const room of rooms) document.getElementById('tailor-' + room).hidden = room !== name;
+    if (focus) document.querySelector('#tailor-' + name + ' button')?.focus();
   }
-  frame.addEventListener('load', () => {
-    observer?.disconnect();
-    try {
-      const doc = frame.contentDocument;
-      const wardrobe = doc?.getElementById('dressing-room');
-      if (!wardrobe) return;
-      const styles = doc.createElement('style');
-      styles.textContent = 'body{margin:0;background:#fff7fb}.book{width:100%;max-width:none;margin:0;border:0;padding:0}.book>.masthead,.book>footer,.spread>aside,.fawn-help,.lace,#site-music{display:none!important}.spread{display:block!important}.spread>main{width:100%;max-width:none}.dressing-header h1{font-size:1.6rem}#dressing-room{margin:0}';
-      doc.head.append(styles);
-      const resize = () => { frame.style.height = Math.max(500, wardrobe.scrollHeight + 42) + 'px'; };
-      observer = new ResizeObserver(resize);
-      observer.observe(wardrobe);
-      resize();
-    } catch {
-      // The standalone wardrobe link remains available.
-    }
+  for (const button of shop.querySelectorAll('[data-tailor-room]')) {
+    button.addEventListener('click', () => showTailorRoom(button.dataset.tailorRoom, true));
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#thimble-and-bow') showTailorRoom('outside');
   });
-  window.addEventListener('hashchange', loadWardrobe);
-  loadWardrobe();
 })();

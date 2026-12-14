@@ -36,3 +36,31 @@
 .resident-credit-card {border-radius:.6rem;padding:.75rem;background:linear-gradient(145deg,#f8cddd,#ead4f4);overflow-wrap:anywhere}
 .resident-credit-card p {margin:.35rem 0 0}
 #resident-wallet-history {max-height:13rem;overflow:auto;padding-left:1rem}
+.masthead nav #settings-button {border:0;background:transparent;box-shadow:none;color:#713952;padding:.26rem .4rem;font:inherit;text-decoration:underline;text-underline-offset:.2em}
+.masthead nav #settings-button:hover {background:transparent;color:#51223a}
+.resident-grid {grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.3rem}
+#resident-extras {margin-top:1rem}
+#resident-extras>section {margin-bottom:1rem}
+#resident-extras>section:last-child {margin-top:1.5rem}
+.resident-phone {max-width:24rem;margin-inline:auto;min-height:16rem;border-width:7px;padding:1rem}
+.resident-phone>button {display:inline-block;margin:.2rem .15rem .25rem 0}
+.resident-credit-card {margin-top:.85rem;max-width:24rem;min-height:7rem}
+#resident-show-pin {margin-top:.5rem}
+.clover-atm {position:relative;width:min(100%,30rem);margin:1rem auto;overflow:hidden;border-radius:.75rem}
+.clover-atm>img {display:block;width:100%;height:auto}
+.clover-atm-screen {position:absolute;inset:32.5% 24% 31% 23%;background:#28242e;color:#fff2fc;padding:clamp(.2rem,1.2vw,.6rem);font-size:clamp(.62rem,2vw,.92rem);overflow:auto}
+.clover-atm-screen p {font-size:inherit;line-height:1.2;margin:.3rem 0}
+.clover-atm-actions {display:flex;flex-wrap:wrap;gap:.18rem}
+.clover-atm-actions button,.clover-atm-pad button {font:inherit;padding:.16rem .25rem;border-radius:.22rem;background:#f8cade;color:#481d35}
+.clover-atm-pad {position:absolute;left:35%;width:29%;top:74%;height:9%;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;font-size:clamp(.46rem,1.4vw,.75rem)}
+.clover-atm-pad button {min-width:0;padding:0}
+#clover-atm-form fieldset {margin:1rem auto;width:min(100%,30rem);padding:.8rem;border:1px solid #d9a9c2;border-radius:.6rem;background:#fff5fa}
+#clover-atm-form fieldset label {display:grid;gap:.25rem;margin-bottom:.5rem}
+#clover-cashier-form {margin-top:1rem}
+.tailor-storefront {text-align:center}
+.tailor-display {display:flex;justify-content:space-evenly;align-items:end;min-height:12rem;margin:.45rem 0 .8rem;background:linear-gradient(135deg,#f5d1e5,#fff2f8 45%,#e8cfe2);border:6px solid #c48da8;border-radius:.35rem;box-shadow:inset 0 0 0 2px #fff8fb}
+.tailor-form {position:relative;display:block;margin:.8rem 0;width:4rem;height:9rem;background:linear-gradient(#ae7b72,#ae7b72) center bottom/8% 55% no-repeat,linear-gradient(#ae7b72,#ae7b72) center bottom/64% 5% no-repeat}
+.tailor-form i {position:absolute;inset:0 4% 25%;background:#d4ad97;clip-path:polygon(40% 0,60% 0,60% 11%,88% 22%,73% 47%,67% 61%,92% 89%,75% 100%,25% 100%,8% 89%,33% 61%,27% 47%,12% 22%,40% 11%)}
+.tailor-form-dressed i {background:linear-gradient(#d4ad97 0 12%,#e4a0be 13% 58%,#fbdfed 59% 66%,#d394b4 67%);bottom:17%}
+.tailor-form-alt i {background:linear-gradient(#d4ad97 0 12%,#bca0d7 13% 56%,#fbebff 57% 64%,#a98bbf 65%)}
+@media(max-width:630px){.resident-grid{grid-template-columns:1fr}.resident-phone{width:100%;max-width:none}}
