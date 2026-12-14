@@ -36,6 +36,31 @@ html[data-soft-patterns] .welcome-dialog {background-image:none}
   mask:url("decor/header-lace.webp") repeat-x left top;
   mask-size:736px 66px;
 }
+
+body {background:#fff9fc}
+.masthead {box-sizing:border-box;width:min(94%,57rem);margin:1.5rem auto 0;padding:.8rem 1.2rem;border:1px solid #edc5da;border-radius:.9rem .9rem 0 0;background:#fff}
+.masthead nav {justify-content:center;gap:.35rem}
+.masthead nav a {padding:.26rem .62rem;background:#fae2ef;border-radius:999px;color:#713952}
+.masthead nav a:hover,.masthead nav a[aria-current=page] {background:#f3c9df}
+main>.scrapbook {box-sizing:border-box;width:min(94%,57rem);margin:0 auto;padding:2.75rem 1rem 1rem;background:#fce9f2;border:1px solid #edc5da;border-top:0;border-radius:0 0 .9rem .9rem}
+.scrapbook-banner {min-height:8rem;display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;justify-items:center;text-align:center;background:linear-gradient(110deg,#f2cfe2,#fff8fa 49%,#f2cfe2);border-radius:.7rem;border:1px solid #f0cadd;margin-bottom:.8rem}
+.scrapbook-banner h1 {font-size:clamp(2rem,7vw,4.5rem);line-height:1.05;white-space:normal}
+.scrapbook-banner img {width:min(80%,6.6rem);height:auto;mix-blend-mode:multiply}
+.scrapbook-banner p {margin:.3rem 0;color:#713952}
+.scrapbook-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.scrapbook-column {display:grid;align-content:start;gap:.65rem;min-width:0}
+.scrapbook-card {padding:.65rem;background:#fff;border:1px solid #edc5da;border-radius:.72rem}
+.scrapbook-card h2 {padding:.35rem;margin:0 0 .55rem;background:#f8d6e8;border-radius:999px;text-align:center;color:#743b58;font:700 .98rem system-ui,sans-serif}
+.scrapbook-card p {margin:.48rem 0;line-height:1.5}
+.scrapbook-card a {color:#743b58;text-decoration:underline;text-underline-offset:.16em}
+.scrapbook-profile {text-align:center}
+.scrapbook-portrait {display:grid;place-items:center;min-height:8.4rem;border:3px double #d69ab9;border-radius:.5rem;background:repeating-linear-gradient(45deg,#f9ddeb 0 13px,#fff2f8 13px 26px);font-size:3.5rem}
+.scrapbook-room-link {display:grid;justify-items:center;gap:.4rem}
+.scrapbook-room-link img {width:100%;height:7.5rem;object-fit:contain;background:#fff6fa;border:1px dashed #d69ab9;border-radius:.5rem}
+.scrapbook-links a {display:block;padding:.18rem 0}
+html[data-soft-patterns] .scrapbook-portrait {background:#fff1f8}
+@media(max-width:680px) {.masthead{justify-content:center}.masthead nav{order:3;width:100%}}
+@media(max-width:580px) {.scrapbook-grid{grid-template-columns:1fr}.scrapbook-profile{order:0}.scrapbook-column:nth-child(2){grid-row:1}.scrapbook-banner{min-height:6rem}}
 </style>
 </head>
 <body>
@@ -45,15 +70,45 @@ html[data-soft-patterns] .welcome-dialog {background-image:none}
   <div class="header-tools"><button id="write" type="button" data-owner-only hidden>Write a note</button><button id="settings-button" type="button">Settings</button></div>
 </header>
 <main>
-<section id="home" class="hero" aria-labelledby="welcome">
-<div class="hero-copy">
-<p class="eyebrow">FAWN’S LITTLE CORNER</p>
-<h1 id="welcome">Fawn <em>Notes</em></h1>
-<p>Little things worth keeping.</p>
-<div class="intro">A little scrapbook for creative days, Sunday reflections, and everything I’m learning along the way.</div>
-<a class="primary" href="#bedroom">Enter the bedroom</a>
-</div>
-<div class="art" aria-hidden="true"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"><div class="cover-title">Fawn Notes</div><div class="cover-heart">♡</div></div>
+<section id="home" class="scrapbook" aria-labelledby="welcome">
+  <div class="scrapbook-banner">
+    <img src="decor/bow.webp" width="288" height="285" alt="">
+    <div><h1 id="welcome">Fawn <em>Notes</em></h1><p>Little things worth keeping.</p></div>
+    <img src="decor/bow.webp" width="288" height="285" alt="">
+  </div>
+  <div class="scrapbook-grid">
+    <div class="scrapbook-column">
+      <section class="scrapbook-card scrapbook-profile">
+        <h2>Profile</h2>
+        <div class="scrapbook-portrait"><span aria-hidden="true">🦌</span></div>
+        <p><strong>Fawn</strong><br>Currently in Pink Clover Woods.</p>
+        <a href="#profile">Meet Fawn</a>
+      </section>
+    </div>
+    <div class="scrapbook-column">
+      <section class="scrapbook-card">
+        <h2>Welcome</h2>
+        <p>Hi, I’m Fawn! This is where I keep my recipes, favourite reads, and the thoughts I’d usually scribble in the back of a notebook.</p>
+        <a href="#about">A little about me</a>
+      </section>
+      <section class="scrapbook-card">
+        <h2>From the journal</h2>
+        <p>Creative days, Sunday reflections, and little things I’m learning.</p>
+        <a href="#journal">Read my notes</a>
+      </section>
+    </div>
+    <div class="scrapbook-column">
+      <section class="scrapbook-card scrapbook-room">
+        <h2>The bedroom</h2>
+        <a class="scrapbook-room-link" href="#bedroom"><img src="furniture/bookshelf.webp" width="533" height="666" alt=""><span>Enter the bedroom</span></a>
+      </section>
+      <section class="scrapbook-card scrapbook-links">
+        <h2>Other corners</h2>
+        <a href="#recipes">Recipe book</a>
+        <a href="#moods">Mood tracker</a>
+      </section>
+    </div>
+  </div>
 </section>
 <section hidden id="journal" class="journal" aria-labelledby="journal-title">
 <div class="section-head"><h2 id="journal-title">From the journal</h2><div id="filters" class="filters" aria-label="Filter journal"></div></div>
