@@ -26,11 +26,21 @@
 .welcome-actions .primary {background:#f7d5e7;border:3px double #ab6288;color:#642849}
 .welcome-actions button:hover {background:#fae6f0}
 html[data-soft-patterns] .welcome-dialog {background-image:none}
+
+.fawn-bow {display:inline-block;width:2.45rem;height:auto;vertical-align:middle;mix-blend-mode:multiply}
+.art>.fawn-bow {width:4rem}
+.welcome-ribbon>.fawn-bow {width:3.65rem}
+.masthead::after {
+  height:66px;
+  background:#fff;
+  mask:url("decor/header-lace.webp") repeat-x left top;
+  mask-size:736px 66px;
+}
 </style>
 </head>
 <body>
 <header class="masthead">
-  <a class="brand" href="#home"><span aria-hidden="true">୨ৎ</span> Fawn Notes</a>
+  <a class="brand" href="#home"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"> Fawn Notes</a>
   <nav aria-label="Main"><a href="#home">Home</a><a href="#about">About</a><a href="#recipes">Recipe book</a><a href="#profile">Profile</a><a href="#moods">Mood tracker</a></nav>
   <div class="header-tools"><button id="write" type="button" data-owner-only hidden>Write a note</button><button id="settings-button" type="button">Settings</button></div>
 </header>
@@ -43,14 +53,14 @@ html[data-soft-patterns] .welcome-dialog {background-image:none}
 <div class="intro">A little scrapbook for creative days, Sunday reflections, and everything I’m learning along the way.</div>
 <a class="primary" href="#bedroom">Enter the bedroom</a>
 </div>
-<div class="art" aria-hidden="true"><span>୨ৎ</span><div class="cover-title">Fawn Notes</div><div class="cover-heart">♡</div></div>
+<div class="art" aria-hidden="true"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"><div class="cover-title">Fawn Notes</div><div class="cover-heart">♡</div></div>
 </section>
 <section hidden id="journal" class="journal" aria-labelledby="journal-title">
 <div class="section-head"><h2 id="journal-title">From the journal</h2><div id="filters" class="filters" aria-label="Filter journal"></div></div>
 <div id="entries" class="entries"></div>
 </section>
 <section hidden id="about" class="about">
-<span aria-hidden="true">୨ৎ</span><div><h2>Hi, I’m Fawn.</h2><p>I’m a little woodland deer who collects books, ribbons, and recipes. This is where I keep the little things I want to remember.</p></div>
+<img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"><div><h2>Hi, I’m Fawn.</h2><p>I’m a little woodland deer who collects books, ribbons, and recipes. This is where I keep the little things I want to remember.</p></div>
 </section>
 <section hidden id="bedroom" class="room section" aria-labelledby="room-title">
   <h2 id="room-title">Fawn’s bedroom</h2>
@@ -103,7 +113,7 @@ html[data-soft-patterns] .welcome-dialog {background-image:none}
 <dialog id="reader"><article><form method="dialog" class="close"><button aria-label="Close entry">×</button></form><p class="eyebrow" id="read-category"></p><h2 id="read-title"></h2><div id="read-body"></div><button type="button" id="edit" hidden>Edit note</button></article></dialog>
 <dialog id="editor"><form id="note-form"><div class="close"><button type="button" id="cancel" aria-label="Close editor">×</button></div><h2 id="editor-title">Write a note</h2><p>Journal entries you write here are saved in this browser.</p><label>Title <input name="title" maxlength="100" required></label><label>Category <select name="category"><option>Everyday</option><option>Creative</option><option>Faith</option><option>Study</option></select></label><label>Entry <textarea name="body" rows="7" required></textarea></label><p id="error" role="alert"></p><button class="primary" type="submit">Save note</button></form></dialog>
 <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title">
-  <div class="welcome-ribbon" aria-hidden="true"><span>୨ৎ</span></div>
+  <div class="welcome-ribbon" aria-hidden="true"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"></div>
   <div class="welcome-paper">
     <div class="welcome-seal" aria-hidden="true">♡</div>
     <p class="welcome-kicker">You’re invited to</p>
@@ -135,8 +145,8 @@ html[data-soft-patterns] .welcome-dialog {background-image:none}
 <dialog id="terms-dialog" aria-labelledby="terms-title">
   <form method="dialog" class="close"><button aria-label="Close terms">×</button></form>
   <h2 id="terms-title">Fawn Notes terms</h2>
-  <p>Fawn Notes is a personal scrapbook. Use photos you own or have permission to use.</p>
-  <p>Published entries are shared by Fawn. Visitor preferences are saved in the browser you use.</p>
+  <p>Fawn Notes is my personal scrapbook. I’m the only one who publishes posts, photos, and updates here.</p>
+  <p>You’re welcome to look around and read what I share. Visitor uploads and submissions are closed until I announce otherwise. Your viewing preferences stay in your own browser.</p>
   <form method="dialog"><button class="primary">Back</button></form>
 </dialog>
 <dialog id="collection-dialog" aria-labelledby="collection-title">
