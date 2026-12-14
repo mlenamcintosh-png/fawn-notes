@@ -279,6 +279,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .fawn-calendar-grid td.fawn-holiday {background:#f7d3e6;font-weight:700;color:#6d2b50}
 .fawn-calendar-grid td[aria-current=date] {outline:2px solid #a6557f;outline-offset:-2px}
 #fawn-calendar-events {padding-left:1.15rem;margin:.7rem 0 .25rem}
+
+.fawn-app-extra {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.18rem}
+.fawn-app-grid .fawn-app-extra .phone-app-picture {width:clamp(1.15rem,16cqw,2.8rem)}
+.fawn-gallery-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.65rem}
+.fawn-gallery-grid button,.fawn-gallery-grid figure {margin:0;display:grid;gap:.25rem;justify-items:center;align-content:start;text-align:center;min-width:0;padding:.4rem;border:1px solid #e6b5d0;border-radius:.6rem;background:#fff;color:#643650;font:inherit}
+.fawn-gallery-grid button {cursor:pointer}
+.fawn-gallery-grid img {display:block;width:100%;height:7rem;object-fit:contain;border-radius:.35rem;background:#fff}
+.fawn-gallery-grid figcaption,.fawn-gallery-grid small {font-size:.82rem}
 </style>
 </head>
 <body>
@@ -442,9 +450,10 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
                   <a href="#journal"><img class="phone-app-picture" src="decor/widget-pudding.webp" alt="" width="220" height="220">Journal</a></div>
                 <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/dessert-widget.webp" alt="Dessert with pink glaze" width="230" height="230"></div>
               </div>
+              <div class="fawn-app-extra"><button type="button" id="fawn-calendar-app"><img class="phone-app-picture" src="decor/cocoa-calendar.webp" alt="" width="736" height="736">Calendar</button><button type="button" id="fawn-gallery-app"><img class="phone-app-picture" src="decor/gallery-app.webp" alt="" width="736" height="736">Gallery</button></div>
               <div class="fawn-app-dock">
                 <button type="button" id="fawn-call-app"><span class="phone-app-icon phone-icon-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 4 5c-3 4 10 17 15 15l2-3-5-4-2 2c-3-1-5-3-6-6l2-2z"/></svg></span>Phone</button>
-                <div class="fawn-dock-middle"><button type="button" id="fawn-calendar-app"><img class="phone-app-picture" src="decor/cocoa-calendar.webp" alt="" width="736" height="736">Calendar</button><button type="button" id="fawn-lock">Lock screen</button></div>
+                <div class="fawn-dock-middle"><button type="button" id="fawn-lock">Lock screen</button></div>
                 <button type="button" id="fawn-mail-app"><span class="phone-app-icon phone-icon-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Mail</button>
               </div>
             </nav>
@@ -542,6 +551,11 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <table class="fawn-calendar-grid" aria-labelledby="fawn-calendar-month"><thead><tr><th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th></tr></thead><tbody id="fawn-calendar-days"></tbody></table>
   <ul id="fawn-calendar-events"></ul>
 </dialog>
-<script src="profile-phone.js?v=6" defer></script>
+<dialog id="fawn-gallery-dialog" class="fawn-inbox" aria-labelledby="fawn-gallery-title">
+  <header class="fawn-inbox-header"><h2 id="fawn-gallery-title">Gallery</h2><form method="dialog"><button aria-label="Close gallery">×</button></form></header>
+  <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
+  <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
+</dialog>
+<script src="profile-phone.js?v=7" defer></script>
 </body>
 </html>

@@ -264,3 +264,59 @@ for (const [button, offset] of [['fawn-calendar-prev', -1], ['fawn-calendar-next
     renderCalendar();
   });
 }
+
+const gallery = document.getElementById('fawn-gallery-dialog');
+const galleryTitle = document.getElementById('fawn-gallery-title');
+const galleryContent = document.getElementById('fawn-gallery-content');
+const galleryBack = document.getElementById('fawn-gallery-back');
+const galleryAlbums = {
+  'Fawn': [['fawn-portrait.webp','Fawn in the wildflowers']],
+  'Woodland sketches': [['woodland-deer-stamp.webp','A resting deer and stars']],
+  'Sweet treats': [['app-cake.webp','Strawberry cake'],['cupcake-widget.webp','Bow cupcake'],['dessert-widget.webp','Pink-glazed dessert'],['cocoa-calendar.webp','A cup of woodland cocoa']]
+};
+let lastAlbumButton;
+
+function galleryImage([file, caption], albumCover = false) {
+  const img = document.createElement('img');
+  img.src = 'decor/' + file;
+  img.alt = albumCover ? '' : caption;
+  return img;
+}
+function showGalleryAlbum(name) {
+  galleryTitle.textContent = name;
+  galleryBack.hidden = false;
+  galleryContent.replaceChildren();
+  for (const photo of galleryAlbums[name]) {
+    const figure = document.createElement('figure');
+    const caption = document.createElement('figcaption');
+    caption.textContent = photo[1];
+    figure.append(galleryImage(photo), caption);
+    galleryContent.append(figure);
+  }
+  galleryBack.focus();
+}
+function showGalleryAlbums(focusName) {
+  galleryTitle.textContent = 'Gallery';
+  galleryBack.hidden = true;
+  galleryContent.replaceChildren();
+  for (const [name, photos] of Object.entries(galleryAlbums)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    const label = document.createElement('strong');
+    label.textContent = name;
+    const count = document.createElement('small');
+    count.textContent = photos.length + (photos.length === 1 ? ' photo' : ' photos');
+    button.append(galleryImage(photos[0], true), label, count);
+    button.addEventListener('click', () => {
+      lastAlbumButton = name;
+      showGalleryAlbum(name);
+    });
+    galleryContent.append(button);
+    if (name === focusName) button.focus();
+  }
+}
+document.getElementById('fawn-gallery-app').addEventListener('click', () => {
+  showGalleryAlbums();
+  gallery.showModal();
+});
+galleryBack.addEventListener('click', () => showGalleryAlbums(lastAlbumButton));
