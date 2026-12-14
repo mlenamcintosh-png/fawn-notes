@@ -302,31 +302,132 @@ function ratingField(value) {
 const decorateRoom = byId('decorate-room');
 const decorOptions = byId('room-decor-options');
 const decorStatus = byId('room-decor-status');
+const pieceSelect = byId('room-piece');
+const pieceToggle = byId('toggle-room-piece');
+const nudgeButtons = [...decorOptions.querySelectorAll('[data-room-move]')];
 const decorFields = ['theme', 'layout', 'rug'].map(name => [name, byId('room-' + name)]);
+const roomPieces = new Map([...pixelRoom.querySelectorAll('[data-room-piece]')]
+  .map(piece => [piece.dataset.roomPiece, piece]));
 const savedDecor = readRoom('decor', {}) || {};
+const piecePositions = new Map();
+const hiddenPieces = new Set();
+let roomDrag;
 
 for (const [name, field] of decorFields) {
   if ([...field.options].some(option => option.value === savedDecor[name])) field.value = savedDecor[name];
 }
-function applyDecor() {
+for (const [name, piece] of roomPieces) {
+  pieceSelect.add(new Option(piece.dataset.pieceLabel, name));
+  const position = savedDecor.positions?.[name];
+  if (Array.isArray(position) && position.length === 2 && position.every(Number.isFinite)) {
+    piecePositions.set(name, position);
+  }
+  if (Array.isArray(savedDecor.hidden) && savedDecor.hidden.includes(name)) hiddenPieces.add(name);
+}
+
+function markRoomChanged() {
+  decorStatus.textContent = 'Room changed. Select Save room to keep it on this browser.';
+}
+function displayRoomPieces() {
   for (const [name, field] of decorFields) pixelRoom.dataset[name] = field.value;
-  pixelRoom.querySelector('.pixel-rug').hidden = pixelRoom.dataset.rug === 'none';
+  for (const [name, piece] of roomPieces) {
+    const position = piecePositions.get(name);
+    piece.style.left = position ? position[0] + '%' : '';
+    piece.style.top = position ? position[1] + '%' : '';
+    piece.style.bottom = position ? 'auto' : '';
+    piece.hidden = hiddenPieces.has(name) || (name === 'rug' && pixelRoom.dataset.rug === 'none');
+    piece.toggleAttribute('data-selected', name === pieceSelect.value && !piece.hidden);
+  }
+  const name = pieceSelect.value;
+  const selected = roomPieces.get(name);
+  pieceToggle.textContent = selected.hidden ? 'Show piece' : 'Hide piece';
+  for (const button of nudgeButtons) button.disabled = selected.hidden;
 }
-function saveDecor() {
-  applyDecor();
-  const decor = Object.fromEntries(decorFields.map(([name, field]) => [name, field.value]));
-  if (saveRoom('decor', decor, decorStatus)) decorStatus.textContent = 'Decor saved in this browser.';
+function moveRoomPiece(piece, left, top) {
+  const width = pixelRoom.clientWidth;
+  const height = pixelRoom.clientHeight;
+  if (!width || !height) return;
+  const x = Math.max(0, Math.min(left, width - piece.offsetWidth));
+  const y = Math.max(0, Math.min(top, height - piece.offsetHeight));
+  piecePositions.set(piece.dataset.roomPiece, [100 * x / width, 100 * y / height]);
+  displayRoomPieces();
+  markRoomChanged();
 }
+
 decorateRoom.addEventListener('click', () => {
   decorOptions.hidden = !decorOptions.hidden;
+  pixelRoom.classList.toggle('is-decorating', !decorOptions.hidden);
   decorateRoom.setAttribute('aria-expanded', String(!decorOptions.hidden));
+  decorateRoom.textContent = decorOptions.hidden ? 'Decorate room' : 'Done decorating';
 });
-for (const [, field] of decorFields) field.addEventListener('change', saveDecor);
+pieceSelect.addEventListener('change', displayRoomPieces);
+pieceToggle.addEventListener('click', () => {
+  const name = pieceSelect.value;
+  if (roomPieces.get(name).hidden) {
+    hiddenPieces.delete(name);
+    if (name === 'rug' && byId('room-rug').value === 'none') byId('room-rug').value = 'soft';
+  } else {
+    hiddenPieces.add(name);
+  }
+  displayRoomPieces();
+  markRoomChanged();
+});
+for (const button of nudgeButtons) {
+  button.addEventListener('click', () => {
+    const piece = roomPieces.get(pieceSelect.value);
+    const [dx, dy] = button.dataset.roomMove.split(',').map(Number);
+    moveRoomPiece(piece, piece.offsetLeft + dx * pixelRoom.clientWidth / 40,
+      piece.offsetTop + dy * pixelRoom.clientHeight / 40);
+  });
+}
+pixelRoom.addEventListener('pointerdown', event => {
+  const piece = event.target.closest('[data-room-piece]');
+  if (decorOptions.hidden || !piece || !event.isPrimary || event.button !== 0) return;
+  pieceSelect.value = piece.dataset.roomPiece;
+  displayRoomPieces();
+  roomDrag = {piece, id: event.pointerId, x: event.clientX, y: event.clientY,
+    left: piece.offsetLeft, top: piece.offsetTop};
+  pixelRoom.setPointerCapture(event.pointerId);
+});
+pixelRoom.addEventListener('pointermove', event => {
+  if (roomDrag?.id !== event.pointerId) return;
+  const dx = event.clientX - roomDrag.x;
+  const dy = event.clientY - roomDrag.y;
+  if (Math.hypot(dx, dy) < 3 && !roomDrag.moved) return;
+  roomDrag.moved = true;
+  moveRoomPiece(roomDrag.piece, roomDrag.left + dx, roomDrag.top + dy);
+});
+pixelRoom.addEventListener('lostpointercapture', () => { roomDrag = undefined; });
+pixelRoom.addEventListener('click', event => {
+  const piece = event.target.closest('[data-room-piece]');
+  if (decorOptions.hidden || !piece) return;
+  event.preventDefault();
+  event.stopPropagation();
+  pieceSelect.value = piece.dataset.roomPiece;
+  displayRoomPieces();
+}, true);
+for (const [name, field] of decorFields) {
+  field.addEventListener('change', () => {
+    if (name === 'layout') piecePositions.clear();
+    if (name === 'rug' && field.value !== 'none') hiddenPieces.delete('rug');
+    displayRoomPieces();
+    markRoomChanged();
+  });
+}
+byId('save-room-decor').addEventListener('click', () => {
+  const decor = Object.fromEntries(decorFields.map(([name, field]) => [name, field.value]));
+  decor.positions = Object.fromEntries(piecePositions);
+  decor.hidden = [...hiddenPieces];
+  if (saveRoom('decor', decor, decorStatus)) decorStatus.textContent = 'Your room is saved in this browser.';
+});
 byId('reset-room-decor').addEventListener('click', () => {
   for (const [, field] of decorFields) field.selectedIndex = 0;
-  saveDecor();
+  piecePositions.clear();
+  hiddenPieces.clear();
+  displayRoomPieces();
+  markRoomChanged();
 });
-applyDecor();
+displayRoomPieces();
 
 const radio = document.createElement('input');
     radio.type = 'radio';

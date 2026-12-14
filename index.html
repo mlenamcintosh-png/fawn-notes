@@ -9,12 +9,12 @@
 <link rel="stylesheet" href="lace.css?v=furniture-1">
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
 <link rel="stylesheet" href="pixel-bedroom.css?v=1">
-<link rel="stylesheet" href="room-assets.css?v=interior-1">
+<link rel="stylesheet" href="room-assets.css?v=room-builder-1">
 <script src="mood-log.js?v=1" defer></script>
 <script src="bakery-recipes.js?v=2" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
 <script src="blog.js?v=bedroom-1" defer></script>
-<script src="room.js?v=pixel-room-1" defer></script>
+<script src="room.js?v=room-builder-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap&amp;text=Fawn">
 <style>
 
@@ -417,20 +417,29 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <label>Color palette <select id="room-theme"><option value="rose">Rose pink</option><option value="lavender">Lavender dusk</option><option value="fawn">Fawn beige</option></select></label>
     <label>Furniture layout <select id="room-layout"><option value="cozy">Cozy bedroom</option><option value="reading">Reading nook</option></select></label>
     <label>Rug <select id="room-rug"><option value="soft">Round rug</option><option value="check">Rectangle rug</option><option value="none">No rug</option></select></label>
-    <button type="button" id="reset-room-decor">Reset decor</button>
-    <small id="room-decor-status" role="status">Decor choices are saved in this browser.</small>
+    <label>Furniture <select id="room-piece"></select></label>
+    <button type="button" id="toggle-room-piece">Hide piece</button>
+    <div class="room-nudge" role="group" aria-label="Move selected furniture">
+      <button type="button" data-room-move="-1,0" aria-label="Move left">←</button>
+      <button type="button" data-room-move="0,-1" aria-label="Move up">↑</button>
+      <button type="button" data-room-move="0,1" aria-label="Move down">↓</button>
+      <button type="button" data-room-move="1,0" aria-label="Move right">→</button>
+    </div>
+    <button type="button" id="save-room-decor" class="primary">Save room</button>
+    <button type="button" id="reset-room-decor">Reset layout</button>
+    <small id="room-decor-status" role="status">Drag a piece or use the arrows. Save to keep this room in this browser.</small>
   </div>
   <div class="pixel-room" id="pixel-room">
-    <div class="pixel pixel-window" aria-hidden="true"></div>
-    <div class="pixel pixel-rug" aria-hidden="true"></div>
-    <div class="pixel pixel-bed" aria-hidden="true"></div>
-    <div class="pixel pixel-lamp" aria-hidden="true"></div>
-    <div class="pixel pixel-plant" aria-hidden="true"></div>
-    <a class="pixel-item pixel-dresser" href="#wardrobe"><span class="pixel-prop" aria-hidden="true"></span><span>Dresser</span></a>
-    <a class="pixel-item pixel-shelf" href="#bookshelf"><span class="pixel-prop" aria-hidden="true"></span><span>Bookshelf</span></a>
-    <a class="pixel-item pixel-journal" href="#journal"><span class="pixel-prop" aria-hidden="true"></span><span>Journal</span></a>
-    <a class="pixel-item pixel-desk" href="#study"><span class="pixel-prop" aria-hidden="true"></span><span>Study desk</span></a>
-    <button class="pixel-item pixel-radio" id="radio" type="button" aria-pressed="false"><span class="pixel-prop" aria-hidden="true"></span><span id="radio-label">Play music</span></button>
+    <div class="pixel pixel-window" data-room-piece="window" data-piece-label="Window" aria-hidden="true"></div>
+    <div class="pixel pixel-rug" data-room-piece="rug" data-piece-label="Rug" aria-hidden="true"></div>
+    <div class="pixel pixel-bed" data-room-piece="bed" data-piece-label="Bed" aria-hidden="true"></div>
+    <div class="pixel pixel-lamp" data-room-piece="lamp" data-piece-label="Candles" aria-hidden="true"></div>
+    <div class="pixel pixel-plant" data-room-piece="plant" data-piece-label="Plant" aria-hidden="true"></div>
+    <a class="pixel-item pixel-dresser" data-room-piece="dresser" data-piece-label="Dresser" href="#wardrobe"><span class="pixel-prop" aria-hidden="true"></span><span>Dresser</span></a>
+    <a class="pixel-item pixel-shelf" data-room-piece="shelf" data-piece-label="Bookshelf" href="#bookshelf"><span class="pixel-prop" aria-hidden="true"></span><span>Bookshelf</span></a>
+    <a class="pixel-item pixel-journal" data-room-piece="journal" data-piece-label="Journal" href="#journal"><span class="pixel-prop" aria-hidden="true"></span><span>Journal</span></a>
+    <a class="pixel-item pixel-desk" data-room-piece="desk" data-piece-label="Study desk" href="#study"><span class="pixel-prop" aria-hidden="true"></span><span>Study desk</span></a>
+    <button class="pixel-item pixel-radio" data-room-piece="radio" data-piece-label="Radio" id="radio" type="button" aria-pressed="false"><span class="pixel-prop" aria-hidden="true"></span><span id="radio-label">Play music</span></button>
   </div>
   <p id="radio-status" role="status"></p>
 </section>
