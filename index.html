@@ -110,6 +110,20 @@ html[data-soft-patterns] .scrapbook-portrait {background:#fff1f8}
 .profile-phone-bottom div {width:54%;height:1rem;margin:.3rem;background:radial-gradient(ellipse,#fff1f8 45%,transparent 52%) 0 0/33.33% 50%}
 html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.profile-layout{grid-template-columns:1fr}}
+
+.woodland-id {overflow:hidden;border:2px solid #dca4c0;border-radius:.9rem;background:#fff8fc;color:#69334e;box-shadow:0 .2rem .6rem #8f52711a}
+.woodland-id-header {position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:center;padding:.6rem .5rem .9rem;background:#f6cce1}
+.woodland-id-header h3 {margin:0;font-size:clamp(1.05rem,3vw,1.45rem)}
+.woodland-id-header p {margin:.15rem 0 0;font-size:.82rem;letter-spacing:.06em}
+.woodland-id-header::after {position:absolute;inset:auto 0 0;height:9px;content:"";background:radial-gradient(circle at 5px 0,#fff 5px,transparent 5.5px) repeat-x 0 0/10px 9px;pointer-events:none}
+.woodland-id-front {padding:.75rem}
+.woodland-id-front dt,.woodland-id-back dt {font-size:.8rem;font-weight:700;letter-spacing:.04em;color:#793957}
+.woodland-id-caption {margin:0;padding:.35rem .7rem;text-align:center;background:#fbe3ef;font-size:.8rem}
+.woodland-id-back {border-top:1px dashed #dba7c4;padding:.55rem .75rem;text-align:center}
+.woodland-id-back summary {cursor:pointer;font-weight:650}
+.woodland-id-back dl {display:grid;grid-template-columns:1fr 1.2fr;gap:.3rem .65rem;margin:.65rem auto;text-align:left}
+.woodland-id-back dd {margin:0}
+.woodland-id-back a {color:#793957;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -218,13 +232,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </header>
   <div class="profile-layout">
     <div class="profile-scrapbook">
-      <div class="profile-card profile-id">
-        <figure class="profile-photo">
-          <!-- Replace this placeholder with Fawn’s chosen portrait. -->
-          <div class="profile-photo-placeholder"><span aria-hidden="true">🦌</span><span>Photo coming soon</span></div>
-          <figcaption>Fawn ♡</figcaption>
-        </figure>
-        <dl><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd><dt>Favourite snack</dt><dd>Wild strawberries</dd></dl>
+      <div class="woodland-id">
+        <div class="woodland-id-header"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"><div><h3>Pink Clover Woods</h3><p>Woodland resident card</p></div></div>
+        <div class="profile-id woodland-id-front">
+          <figure class="profile-photo">
+            <!-- Replace this placeholder with Fawn’s chosen portrait. -->
+            <div class="profile-photo-placeholder"><span aria-hidden="true">🦌</span><span>Portrait spot</span></div>
+            <figcaption>Fawn ♡</figcaption>
+          </figure>
+          <dl><dt>Name</dt><dd>Fawn</dd><dt>Species</dt><dd>Spotted woodland deer</dd><dt>Home</dt><dd>Pink Clover Woods</dd></dl>
+        </div>
+        <p class="woodland-id-caption">Fictional keepsake · Fawn Notes</p>
+        <details class="woodland-id-back"><summary>See the back</summary><div><dl><dt>Favourite snack</dt><dd>Wild strawberries</dd><dt>Usually found</dt><dd>Reading by the window when it rains</dd></dl><a href="#bedroom">Return to Fawn’s bedroom ♡</a></div></details>
       </div>
       <div class="profile-card profile-notes">
         <h3>Little things about me</h3>
