@@ -6,7 +6,6 @@ alter table public.woodland_wallets add column if not exists card_pin text not n
 
 -- Random resident IDs use the eight-digit range. Existing addresses are migrated with their letters.
 alter table public.fawn_residents alter column resident_no drop identity if exists;
-create temporary table fawn_address_changes(old_no bigint,new_no bigint) on commit drop;
 do $$
 declare old_id bigint; new_id bigint;
 begin
@@ -17,14 +16,13 @@ begin
       exit when not exists (select 1 from public.fawn_residents where resident_no = new_id);
     end loop;
     update public.fawn_residents set resident_no=new_id where resident_no=old_id;
-    insert into fawn_address_changes values(old_id,new_id);
+    update public.fawn_messages set sender_address='PCW-' || new_id
+      where kind='letter' and sender_address='PCW-' || lpad(old_id::text,8,'0');
+    update public.fawn_messages set recipient_address='PCW-' || new_id
+      where kind='letter' and recipient_address='PCW-' || lpad(old_id::text,8,'0');
   end loop;
 end;
 $$;
-update public.fawn_messages m set sender_address='PCW-' || c.new_no
-  from fawn_address_changes c where m.kind='letter' and m.sender_address='PCW-' || lpad(c.old_no::text,8,'0');
-update public.fawn_messages m set recipient_address='PCW-' || c.new_no
-  from fawn_address_changes c where m.kind='letter' and m.recipient_address='PCW-' || lpad(c.old_no::text,8,'0');
 
 create or replace function public.fawn_pick_number() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -55,15 +53,20 @@ $$;
 revoke insert (custom_phone), update (custom_phone) on public.fawn_residents from authenticated;
 alter table public.fawn_residents drop constraint if exists fawn_residents_sex_check;
 alter table public.fawn_residents add constraint fawn_residents_sex_check check (sex in ('Female','Male','Unspecified','None'));
-create temporary table fawn_phone_changes as select user_id,phone_number as old_phone from public.fawn_residents where custom_phone is null or custom_phone not like '79%';
-update public.fawn_residents set custom_phone=null where user_id in (select user_id from fawn_phone_changes);
-update public.fawn_messages m set sender_address=r.phone_number
-  from fawn_phone_changes c join public.fawn_residents r using(user_id)
-  where m.kind='text' and m.sender=c.user_id and m.sender_address=c.old_phone;
-update public.fawn_messages m set recipient_address=r.phone_number
-  from fawn_phone_changes c join public.fawn_residents r using(user_id)
-  where m.kind='text' and m.recipient=c.user_id and m.recipient_address=c.old_phone;
-drop table fawn_phone_changes;
+do $$
+declare resident record; new_phone text;
+begin
+  for resident in select user_id,phone_number from public.fawn_residents
+      where custom_phone is null or custom_phone not like '79%' loop
+    update public.fawn_residents set custom_phone=null where user_id=resident.user_id
+      returning phone_number into new_phone;
+    update public.fawn_messages set sender_address=new_phone
+      where kind='text' and sender=resident.user_id and sender_address=resident.phone_number;
+    update public.fawn_messages set recipient_address=new_phone
+      where kind='text' and recipient=resident.user_id and recipient_address=resident.phone_number;
+  end loop;
+end;
+$$;
 
 create table if not exists public.woodland_owned_clothes (
   id bigint generated always as identity primary key,
