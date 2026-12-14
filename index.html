@@ -145,8 +145,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 .phone-filter {position:absolute;pointer-events:none}
 .fawn-device-screen {inset:14.87% auto auto 11.29%;width:57.89%;height:55.28%;padding:.32rem}
 #fawn-phone-key {left:28.5%;top:79%;width:23.2%;height:16.5%}
-.phone-widgets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.2rem;margin:.15rem 0 .28rem}
-.phone-widgets img {display:block;width:100%;height:1.65rem;object-fit:contain;border-radius:.32rem;background:#fff;mix-blend-mode:multiply}
 .fawn-app-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
 .fawn-app-grid a,.fawn-app-grid button {border:0;background:none;gap:.1rem;justify-items:center;padding:.08rem;min-height:2.15rem}
 .fawn-app-grid .phone-app-icon {display:grid;place-items:center;width:1.35rem;height:1.35rem;border:1px solid #e6a9c9;border-radius:.34rem;color:#80365f;background:linear-gradient(#fff2f8,#f4bad9);box-shadow:0 1px 1px #ac648b33}
@@ -216,6 +214,15 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 #fawn-call-toggle:not(:disabled) {background:#d4eadc;color:#214d32}
 #fawn-end-call {background:#f7ccdf;color:#66334f}
 #fawn-active-call img {width:4rem;height:4rem;object-fit:cover;border-radius:50%}
+
+.fawn-app-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:.36rem .18rem;margin:.5rem .1rem .25rem}
+.fawn-app-grid a,.fawn-app-grid button {align-content:start;justify-content:stretch;min-height:0;gap:.16rem;font-size:clamp(.59rem,1.1vw,.74rem);text-align:center}
+.fawn-app-grid .phone-app-picture,.fawn-app-grid .phone-app-icon {box-sizing:border-box;width:min(100%,3.25rem);height:auto;aspect-ratio:1;border:1px solid #e6b5d0;border-radius:.65rem;background:#fff9fc}
+.fawn-app-grid .phone-app-picture {display:block;object-fit:contain;padding:.18rem;mix-blend-mode:multiply}
+.fawn-app-grid .phone-app-icon svg {width:58%;height:58%}
+.fawn-app-grid #fawn-mail-app {grid-column:2}
+.fawn-app-grid #fawn-call-app {grid-column:3}
+@media(max-width:360px) {.fawn-app-grid {gap:.25rem .12rem}.fawn-app-grid a,.fawn-app-grid button {font-size:.55rem}}
 </style>
 </head>
 <body>
@@ -361,16 +368,15 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <button type="button" id="fawn-unlock">Unlock</button>
           </div>
           <div id="fawn-home-screen" hidden>
-            <div class="phone-widgets"><a href="#recipes" aria-label="Open recipes from the pudding widget"><img src="decor/widget-pudding.webp" alt=""></a><a href="#recipes" aria-label="Open recipes from the pastry widget"><img src="decor/widget-pastry.webp" alt=""></a><img src="decor/widget-bunny.webp" alt=""></div>
             <nav class="fawn-app-grid" aria-label="Phone apps">
-              <button type="button" id="fawn-settings-app"><span class="phone-app-icon phone-icon-settings" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="8"/></svg></span>Settings</button>
-              <a href="#bedroom" id="fawn-music-app"><span class="phone-app-icon phone-icon-music" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="16" rx="3" ry="2"/></svg></span>Music</a>
-              <a href="#study"><span class="phone-app-icon phone-icon-study" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM8 5v14m3-9h6m-6 4h6"/></svg></span>Study</a>
-              <a href="#recipes"><span class="phone-app-icon phone-icon-recipes" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14a7 7 0 0 1-14 0Zm4-3c-2-2 2-2 0-4m4 4c-2-2 2-2 0-4m3 13h-8"/></svg></span>Recipes</a>
-              <a href="#bookshelf"><span class="phone-app-icon phone-icon-books" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c4-1 6 0 8 2 2-2 4-3 8-2v13c-4-1-6 0-8 2-2-2-4-3-8-2zM12 7v13"/></svg></span>Books</a>
-              <a href="#wardrobe"><span class="phone-app-icon phone-icon-wardrobe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 4 3 4-3 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/></svg></span>Wardrobe</a>
-              <a href="#moods"><span class="phone-app-icon phone-icon-moods" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 4 12C0 7 7 2 12 8c5-6 12-1 8 4Z"/></svg></span>Moods</a>
-              <a href="#journal"><span class="phone-app-icon phone-icon-journal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h13v16H6zM4 8h4m-4 4h4m-4 4h4m3-7h5m-5 4h5"/></svg></span>Journal</a>
+              <button type="button" id="fawn-settings-app"><img class="phone-app-picture" src="decor/app-swirl.webp" alt="" width="220" height="220">Settings</button>
+              <a href="#bedroom" id="fawn-music-app"><img class="phone-app-picture" src="decor/app-jelly.webp" alt="" width="220" height="220">Music</a>
+              <a href="#study"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Study</a>
+              <a href="#recipes"><img class="phone-app-picture" src="decor/app-cake.webp" alt="" width="220" height="220">Recipes</a>
+              <a href="#bookshelf"><img class="phone-app-picture" src="decor/widget-bunny.webp" alt="" width="220" height="220">Books</a>
+              <a href="#wardrobe"><img class="phone-app-picture" src="decor/widget-pastry.webp" alt="" width="220" height="220">Wardrobe</a>
+              <a href="#moods"><img class="phone-app-picture" src="decor/app-mochi.webp" alt="" width="220" height="220">Moods</a>
+              <a href="#journal"><img class="phone-app-picture" src="decor/widget-pudding.webp" alt="" width="220" height="220">Journal</a>
               <button type="button" id="fawn-mail-app"><span class="phone-app-icon phone-icon-mail" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>Mail</button>
               <button type="button" id="fawn-call-app"><span class="phone-app-icon phone-icon-phone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3 4 5c-3 4 10 17 15 15l2-3-5-4-2 2c-3-1-5-3-6-6l2-2z"/></svg></span>Phone</button>
             </nav>
