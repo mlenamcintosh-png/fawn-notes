@@ -406,6 +406,31 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="bramble-library.css?v=2">
 <script src="bramble-library.js?v=2" defer></script>
 <link rel="stylesheet" href="resident-gazette.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
+<style>
+  :root {
+    --fawn-display: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+    --fawn-body: "Quicksand", system-ui, sans-serif;
+  }
+  body { font-family: var(--fawn-body); font-weight: 500; }
+  button, input, select, textarea { font-family: var(--fawn-body); }
+  :is(h1, h2, h3, h4, .brand, .cover-title):not(.dewdrop-paper *) {
+    font-family: var(--fawn-display);
+    font-weight: 600;
+    letter-spacing: .012em;
+  }
+  .masthead .brand, #welcome-title {
+    font-weight: 700;
+    font-style: normal;
+    text-shadow: 0 .08em #ca87aa4d;
+  }
+  .masthead nav :is(a, button),
+  .masthead nav #settings-button { font-family: var(--fawn-display); font-weight: 500; }
+  .bakery-list .collection-card,
+  .shop-product strong,
+  .bramble-course-grid strong { font-family: var(--fawn-display); }
+  .woodland-id-signature, .resident-signature { font-family: "Pinyon Script", "Segoe Script", cursive; }
+</style>
 </head>
 <body>
 <header class="masthead">
