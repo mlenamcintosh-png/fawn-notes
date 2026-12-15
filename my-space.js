@@ -108,6 +108,7 @@ async function syncSession(session) {
   const version = ++sessionVersion;
   resident = null;
   syncJournal();
+  void syncResidentMood();
   messages = [];
   clearWallet();
   conversationPicker.replaceChildren(new Option('New chat',''));
@@ -747,3 +748,88 @@ journalForm.addEventListener('submit',async event=>{
   }
 });
 syncJournal();
+
+const moodForm = byId('resident-mood-form');
+const moodFields = byId('resident-mood-fields');
+const moodDate = byId('resident-mood-date');
+const moodSelect = byId('resident-mood-choice');
+const moodNote = byId('resident-mood-note');
+const moodStatus = byId('resident-mood-status');
+const moodDisclosure = byId('resident-mood-disclosure');
+let moodRequest = 0;
+let moodSaving = false;
+let moodModeReady = false;
+
+function showPublicMoods(data) {
+  const items = (data || []).map(({entry_date, mood, note}) => ({id:entry_date,date:entry_date,title:mood,note}));
+  window.dispatchEvent(new CustomEvent('fawn-public-moods',{detail:items}));
+}
+async function refreshPublicMoods() {
+  const {data,error} = await client.rpc('fawn_public_moods');
+  if (!error) showPublicMoods(data);
+}
+async function loadResidentMood() {
+  const ticket = ++moodRequest;
+  moodSelect.value = '';
+  moodNote.value = '';
+  moodFields.disabled = true;
+  if (!user || !moodModeReady || !moodDate.validity.valid || !moodDate.value) return;
+  moodStatus.textContent = 'Opening this day…';
+  const {data,error} = await client.from('fawn_resident_moods').select('mood,note')
+    .eq('user_id',user.id).eq('entry_date',moodDate.value).maybeSingle();
+  if (ticket !== moodRequest) return;
+  if (error) {
+    moodStatus.textContent = 'Couldn’t open this entry. Try choosing the date again.';
+    return;
+  }
+  moodSelect.value = data?.mood || '';
+  moodNote.value = data?.note || '';
+  moodStatus.textContent = '';
+  moodFields.disabled = false;
+}
+async function syncResidentMood() {
+  const version = sessionVersion;
+  ++moodRequest;
+  moodModeReady = false;
+  moodFields.disabled = true;
+  moodForm.reset();
+  moodDisclosure.textContent = '';
+  moodStatus.textContent = '';
+  if (!user) return;
+  const {data,error} = await client.rpc('fawn_moods_are_public');
+  if (version !== sessionVersion) return;
+  if (error) {
+    moodStatus.textContent = 'The mood tracker is awaiting database setup.';
+    return;
+  }
+  moodModeReady = true;
+  moodDisclosure.textContent = data
+    ? 'Your saved moods and notes appear on Fawn’s public homepage and mood tracker.'
+    : 'Only your signed-in account can see these moods and notes.';
+  moodDate.value = journalToday();
+  await loadResidentMood();
+}
+moodDate.addEventListener('change',loadResidentMood);
+moodForm.addEventListener('submit',async event => {
+  event.preventDefault();
+  if (!user || !moodModeReady || moodFields.disabled || moodSaving) return;
+  const version = sessionVersion;
+  const ticket = moodRequest;
+  moodSaving = true;
+  moodFields.disabled = true;
+  moodDate.disabled = true;
+  moodStatus.textContent = 'Saving…';
+  try {
+    const {error} = await client.from('fawn_resident_moods').upsert({
+      user_id:user.id,entry_date:moodDate.value,mood:moodSelect.value,note:moodNote.value.trim()
+    },{onConflict:'user_id,entry_date'});
+    if (version !== sessionVersion || ticket !== moodRequest) return;
+    moodStatus.textContent = error ? 'Couldn’t save this entry. Try again.' : 'Mood and note saved.';
+    if (!error) void refreshPublicMoods();
+  } finally {
+    moodSaving = false;
+    moodDate.disabled = false;
+    if (version === sessionVersion && ticket === moodRequest) moodFields.disabled = false;
+  }
+});
+void refreshPublicMoods();

@@ -298,6 +298,10 @@ const woodlandContacts = [
     'Your dress is ready. We had to let the pockets out to fit two emergency biscuits.',
     'The ribbon fitting ran late. A beetle insisted on trying every shade of pink.'
   ]],
+  ['87649253', 'Pink Clover Bank', [
+    'Pink Clover Bank. Our teller is at the counter. For cash, the pink ATM is beside the door.',
+    'Pink Clover Bank speaking. Your balance and recent activity are in the banking app in My Space.'
+  ]],
   ['86490327', 'Firefly Weather Desk', [
     'Tonight’s forecast is a little mist, a little moon, and an unreasonable number of glittery bugs.',
     'We’re expecting a chance of rain. The frogs have already cancelled their indoor plans.'
@@ -305,7 +309,7 @@ const woodlandContacts = [
 ];
 const contactsByNumber = new Map(woodlandContacts.map(([number, name, replies]) => [number, {name, replies}]));
 const callContact = document.getElementById('fawn-call-contact');
-const contactPages = new Map([['86142739', 'profile'], ['82431976', 'animal-rescue'], ['87961825', 'fairy-magazine'], ['83570246', 'recipes'], ['89261437', 'bramble-library'], ['85374619', 'petal-post'], ['81752863', 'thimble-and-bow'], ['86490327', 'firefly-weather']]);
+const contactPages = new Map([['86142739', 'profile'], ['82431976', 'animal-rescue'], ['87961825', 'fairy-magazine'], ['83570246', 'recipes'], ['89261437', 'bramble-library'], ['85374619', 'petal-post'], ['81752863', 'thimble-and-bow'], ['86490327', 'firefly-weather'], ['87649253', 'clover-bank']]);
 const contactList = document.getElementById('fawn-woodland-contacts');
 for (const [number, name] of woodlandContacts) {
   const entry = document.createElement('button');

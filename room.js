@@ -265,6 +265,19 @@ bakerySearch.addEventListener('input', () => {
   renderCollection('recipes');
 });
 
+let onlineMoods = [];
+window.addEventListener('fawn-public-moods', event => {
+  onlineMoods = event.detail;
+  const latest = onlineMoods[0];
+  const card = byId('home-fawn-mood');
+  card.hidden = !latest;
+  if (latest) {
+    byId('home-fawn-mood-label').textContent = moodDateLabel.format(new Date(latest.date+'T12:00:00Z')) + ' · ' + latest.title;
+    byId('home-fawn-mood-note').textContent = latest.note;
+  }
+  renderCollection('moods');
+});
+
 function renderCollection(key) {
   const config = collections[key];
   const container = byId(key + '-list');
@@ -275,7 +288,8 @@ function renderCollection(key) {
     return;
   }
   if (key === 'moods') {
-    renderMoodSheet(container, items);
+    const updatedDates = new Set(onlineMoods.map(entry => entry.date));
+    renderMoodSheet(container, [...onlineMoods, ...items.filter(entry => !updatedDates.has(entry.date))]);
     return;
   }
   if (!items.length) {
@@ -296,6 +310,13 @@ function renderCollection(key) {
     }[key];
     if (key === 'bookshelf') {
       button.classList.add('bramble-book');
+      if (item.id === 'the-day-of-the-door') {
+        const cover = element('img', '', 'bramble-book-cover');
+        cover.src = 'study-decor/day-of-door.webp';
+        cover.alt = '';
+        cover.loading = 'lazy';
+        button.append(cover);
+      }
       button.append(element('span', item.title, 'bramble-book-title'), element('small', detail, 'bramble-book-rating'));
     } else button.append(element('span', item.title), element('small', detail));
     button.addEventListener('click', () => openCollection(key, item));

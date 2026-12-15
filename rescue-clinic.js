@@ -77,7 +77,7 @@
     get('count').textContent = complete + ' closed · ' + transferred + ' transferred · ' + patients.length + ' on today’s roster';
     get('roster').replaceChildren(...patients.map(patient => {
       const entry = records[patient.id];
-      const status = entry?.finished || (entry?.passed ? 'Transferred' : patient.stabilization ? 'Emergency' : 'Scheduled');
+      const status = entry?.finished || (entry?.passed ? 'Transferred' : entry?.stable ? 'Stabilized' : patient.stabilization ? 'Emergency' : 'Scheduled');
       const control = button('', () => {
         selected = patient;
         tab = 'Chart';
@@ -91,8 +91,21 @@
       const thumb = node('img','');
       thumb.src = 'clinic-assets/' + patient.id + '.webp';
       thumb.alt = '';
-      control.append(thumb,node('strong',patient.name),node('small',patient.species + ' · ' + status));
-      return control;
+      const portrait = node('span','');
+      portrait.className = 'juniper-portrait';
+      portrait.append(thumb);
+      if (status === 'Emergency') {
+        const badge = node('span','✚');
+        badge.className = 'juniper-emergency';
+        badge.setAttribute('aria-hidden','true');
+        portrait.append(badge);
+      }
+      const card = node('div','');
+      card.className = 'juniper-roster-card';
+      control.append(portrait,node('small',patient.species + ' · ' + status));
+      control.setAttribute('aria-label',patient.name + ' · ' + patient.species + ' · ' + status);
+      card.append(control,node('strong',patient.name));
+      return card;
     }));
   }
   function renderTimer() {

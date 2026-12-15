@@ -14,7 +14,7 @@
 <script src="audited-recipe-photos.js?v=1" defer></script>
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
-<script src="room.js?v=verified-photos-1" defer></script>
+<script src="room.js?v=resident-moods" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -395,19 +395,21 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
-<script src="rescue-clinic.js?v=4" defer></script>
+<script src="rescue-clinic.js?v=5" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=2" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
-<script type="module" src="my-space.js?v=6"></script>
+<script type="module" src="my-space.js?v=7"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=2" defer></script>
 <link rel="stylesheet" href="bramble-library.css?v=2">
-<script src="bramble-library.js?v=2" defer></script>
+<script src="bramble-library.js?v=3" defer></script>
 <link rel="stylesheet" href="resident-gazette.css?v=1">
 <link rel="stylesheet" href="juniper-clinic.css">
+<link rel="stylesheet" href="resident-study.css">
+<script defer src="resident-study.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
@@ -485,9 +487,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </div>
     <div class="scrapbook-column">
       <section class="scrapbook-card">
-        <h2>Welcome</h2>
-        <p>Hi, I’m Fawn! This is where I keep my recipes, favourite reads, and the thoughts I’d usually scribble in the back of a notebook.</p>
+        <h2>Welcome <span aria-hidden="true">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</span></h2>
+        <p>Hi, I’m Fawn! This is where I keep my recipes, favourite reads, and the thoughts I’d usually scribble in the back of a notebook. <span aria-hidden="true">(˶˃ ᵕ ˂˶) ♡</span></p>
         <a href="#profile">Meet Fawn</a>
+      </section>
+      <section id="home-fawn-mood" class="scrapbook-card" hidden>
+        <h2>Fawn’s mood</h2><p id="home-fawn-mood-label"></p><p id="home-fawn-mood-note"></p><a href="#moods">Mood tracker</a>
       </section>
       <section class="scrapbook-card">
         <h2>Private journal</h2>
@@ -692,7 +697,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <li><a href="#petal-post">Petal Post Office <span>85374619</span></a></li>
     <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>81752863</span></a></li>
     <li><a href="#firefly-weather">Firefly Weather Desk <span>86490327</span></a></li>
-    <li><a href="#clover-corner">Clover Corner Supermarket</a></li><li><a href="#clover-bank">Pink Clover Bank</a></li>
+    <li><a href="#clover-corner">Clover Corner Supermarket</a></li><li><a href="#clover-bank">Pink Clover Bank <span>87649253</span></a></li>
   </ul>
   <section class="woodland-job-picker" aria-labelledby="woodland-job-heading">
     <h3 id="woodland-job-heading">Work in Pink Clover Woods</h3>
@@ -714,6 +719,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <div class="rescue-board">
     <div class="rescue-sign"><span aria-hidden="true">✚</span> Juniper’s clinic</div>
     <div class="rescue-patients" id="rescue-roster"></div>
+    <p class="juniper-legend"><span aria-hidden="true">✚</span> Red cross marks a timed emergency.</p>
   </div>
   <p id="rescue-count" role="status"></p>
   <article id="rescue-chart" class="rescue-chart rescue-workstation" aria-labelledby="rescue-patient-name" hidden>
@@ -813,14 +819,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" data-bramble-panel="study" aria-pressed="true">Study</button>
     <button type="button" data-bramble-panel="courses">Courses</button>
     <button type="button" data-bramble-panel="calendar">Calendar</button>
-    <button type="button" id="bramble-inbox">Inbox</button>
+    <button type="button" data-bramble-panel="flashcards">Flashcards</button>
     <button type="button" data-bramble-panel="help">Help</button>
     <a href="#bookshelf">Bookshelf</a>
   </nav>
   <div class="bramble-dashboard-body">
     <header class="bramble-dashboard-head">
-      <div><p class="eyebrow">Bramble Library</p><h2 id="bramble-library-title">Study dashboard</h2></div>
-      <label class="bramble-search">Search assignments <input type="search" id="bramble-search" placeholder="Search your checklist"></label>
+      <div><p class="eyebrow">Bramble Library</p><h2 id="bramble-library-title">Study dashboard</h2><span aria-hidden="true">₍ᐢ. .ᐢ₎ ♡ (˶ᵔ ᵕ ᵔ˶)</span></div>
+      <img class="bramble-dessert" src="study-decor/cupcake.png" alt=""><label class="bramble-search">Search assignments <input type="search" id="bramble-search" placeholder="Search your checklist"></label>
     </header>
     <div class="bramble-dashboard-columns">
       <div class="bramble-study">
@@ -847,6 +853,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             </section>
             <section class="bramble-published bramble-sound" aria-labelledby="bramble-ambient-title">
               <h3 id="bramble-ambient-title">Ambient sound</h3>
+              <label>Sound preset <select id="bramble-sound-preset"><option value="">Custom mix</option><option value="rain">Rainy window</option><option value="ocean">Seaside</option><option value="quiet">Quiet focus</option></select></label>
               <div class="bramble-timer-inputs">
                 <label>Rain <input id="bramble-rain" type="range" min="0" max="100" value="45"></label>
                 <label>Brown noise <input id="bramble-brown" type="range" min="0" max="100" value="25"></label>
@@ -858,6 +865,21 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             </section>
           </div>
         </div>
+        <section id="bramble-panel-flashcards" class="bramble-published" data-bramble-view hidden>
+          <h3>Flashcards <span aria-hidden="true">♡</span></h3>
+          <form id="bramble-flash-form">
+            <label>Question <input name="front" maxlength="240" required></label>
+            <label>Answer <textarea name="back" maxlength="600" required rows="2"></textarea></label>
+            <button type="submit">Add flashcard</button>
+          </form>
+          <p id="bramble-flash-count" role="status"></p>
+          <button type="button" id="bramble-flash-card" hidden></button>
+          <div id="bramble-flash-controls" class="bramble-tool-actions" hidden>
+            <button type="button" id="bramble-flash-prev">Previous</button>
+            <button type="button" id="bramble-flash-next">Next</button>
+            <button type="button" id="bramble-flash-delete">Delete card</button>
+          </div>
+        </section>
         <section id="bramble-panel-tasks" class="bramble-published" data-bramble-view hidden>
           <h3>Assignments</h3>
           <form id="bramble-task-form">
@@ -898,7 +920,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         </section>
       </div>
       <aside class="bramble-todo" aria-labelledby="bramble-todo-title">
-        <h3 id="bramble-todo-title">Assignments</h3>
+        <img class="bramble-dessert" src="study-decor/pudding.png" alt=""><h3 id="bramble-todo-title">Assignments</h3>
         <div class="bramble-ring" id="bramble-progress"><div><strong id="bramble-percent">0%</strong><small id="bramble-progress-count">0 of 0 complete</small></div></div>
         <button type="button" id="bramble-open-tasks">Add assignment</button>
         <button type="button" id="bramble-clear-filter" hidden>Show all subjects</button>
@@ -1023,6 +1045,21 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <h2 id="my-space-title">My Space</h2>
   <div id="space-private" hidden>
     <button type="button" id="space-signout">Sign out</button>
+    <details class="resident-panel resident-mood-panel">
+      <summary>My mood tracker</summary>
+      <p id="resident-mood-disclosure"></p>
+      <form id="resident-mood-form">
+        <label>Date <input id="resident-mood-date" type="date" required min="1900-01-01" max="2199-12-31"></label>
+        <fieldset id="resident-mood-fields" disabled>
+          <label>Mood <select required id="resident-mood-choice">
+            <option value="">Choose a mood</option><option>Amazing</option><option>Good</option><option>Okay</option><option>Sad</option><option>Stressed</option><option>Overwhelmed</option><option>Calm</option><option>Tired</option><option>Grateful</option>
+          </select></label>
+          <label>Notes <textarea id="resident-mood-note" rows="3" maxlength="1000"></textarea></label>
+          <button type="submit">Save mood and notes</button>
+        </fieldset>
+      </form>
+      <p id="resident-mood-status" role="status"></p>
+    </details>
     <div class="resident-grid">
       <section class="resident-panel" aria-labelledby="resident-heading">
         <h3 id="resident-heading">Your Resident ID</h3>
@@ -1129,7 +1166,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <h2 id="welcome-title">Fawn Notes</h2>
     <div class="welcome-divider" aria-hidden="true">୨୧  (˶ᵔ ᵕ ᵔ˶)  ୨୧</div>
     <div class="welcome-copy">
-      <p>Hi, I’m Fawn! I made this little corner for the books I get a bit too attached to, the recipes I want to make again, and the thoughts I’d usually scribble in the back of a notebook.</p>
+      <p>Hi, I’m Fawn! I made this little corner for the books I get a bit too attached to, the recipes I want to make again, and the thoughts I’d usually scribble in the back of a notebook. <span aria-hidden="true">(˶˃ ᵕ ˂˶) ♡</span></p>
       <p class="welcome-signature">With love, Fawn <span aria-hidden="true">૮꒰ ˶• ༝ •˶꒱ა ♡</span></p>
     </div>
     <form method="dialog">
@@ -1146,7 +1183,11 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <p id="welcome-storage-message" class="settings-hint" role="status">This preference is saved in this browser.</p>
     <label class="preference"><input id="large-text" type="checkbox"> Larger text</label>
     <label class="preference"><input id="quiet-patterns" type="checkbox"> Softer patterns</label>
-    <label>Appearance <select id="fawn-appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label><span id="fawn-language-label">Language</span> <select id="fawn-language">
+      <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option>
+    </select></label>
+    <p id="fawn-language-hint" class="settings-hint">Changes navigation and selected interface labels.</p>
+    <label><span id="fawn-appearance-label">Appearance</span> <select id="fawn-appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
     <input id="radio-volume" type="range" min="0" max="100" value="45" hidden>
     <div class="actions"><button class="primary">Done</button><button id="settings-terms" type="button">Terms</button></div>
   </form>
@@ -1218,7 +1259,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=13" defer></script>
+<script src="profile-phone.js?v=14" defer></script>
 <script>
 (() => {
   const form = document.getElementById('fairy-proof-form');

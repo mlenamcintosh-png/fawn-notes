@@ -39,7 +39,6 @@
   }
   for (const button of panelButtons) button.addEventListener('click',()=>showPanel(button.dataset.bramblePanel));
   id('bramble-open-tasks').addEventListener('click',()=>{showPanel('tasks');form.elements.title.focus();});
-  id('bramble-inbox').addEventListener('click',()=>id('fawn-mail-app').click());
 
   const getToday = () => dateKey.format();
   let month = new Date(getToday()+'T12:00:00Z');
@@ -185,6 +184,18 @@
 
   const levels=['bramble-rain','bramble-brown','bramble-ocean','bramble-volume']
     .map((name,i)=>field(name,[45,25,0,35][i]));
+  const preset = id('bramble-sound-preset');
+  const mixes = {rain:[85,12,0], ocean:[0,10,85], quiet:[10,48,0]};
+  preset.addEventListener('change', () => {
+    const mix = mixes[preset.value];
+    if (!mix) return;
+    mix.forEach((value,index) => {
+      levels[index].value = value;
+      remember(levels[index]);
+    });
+    updateMix();
+  });
+  for (const level of levels.slice(0,3)) level.addEventListener('input', () => { preset.value = ''; });
   const soundButton=id('bramble-sound-toggle');
   const soundStatus=id('bramble-sound-status');
   let ambience, soundRequest=0;
