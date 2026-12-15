@@ -87,6 +87,7 @@ async function loadResident(version) {
     return;
   }
   resident = data;
+  syncJournal();
   profileForm.hidden = false;
   status.textContent = '';
   renderResident();
@@ -106,6 +107,7 @@ async function syncSession(session) {
   user = identity;
   const version = ++sessionVersion;
   resident = null;
+  syncJournal();
   messages = [];
   clearWallet();
   conversationPicker.replaceChildren(new Option('New chat',''));
@@ -127,7 +129,13 @@ async function syncSession(session) {
   }
   if (authDialog.open) authDialog.close();
   if (returnedFromEmail) {
-    if (shopItems.has(pendingProduct)) location.hash = shopItems.get(pendingProduct).kind === 'grocery' ? 'clover-corner' : 'thimble-and-bow';
+    let journalReturn=false;
+    try {
+      journalReturn=sessionStorage.getItem('fawn-return-to-journal')==='true';
+      sessionStorage.removeItem('fawn-return-to-journal');
+    } catch {}
+    if (journalReturn) location.hash='journal';
+    else if (shopItems.has(pendingProduct)) location.hash = shopItems.get(pendingProduct).kind === 'grocery' ? 'clover-corner' : 'thimble-and-bow';
     else openSpace();
   }
   status.textContent = 'Opening My Space…';
@@ -207,6 +215,7 @@ profileForm.addEventListener('submit', async event => {
       return;
     }
     resident = data;
+  syncJournal();
     renderResident();
     status.textContent = 'Your Resident ID is saved.';
     fetchWallet();
@@ -628,3 +637,113 @@ async function loadCloset() {
   byId('resident-closet-empty').hidden = Boolean(garments.length);
   byId('resident-closet').replaceChildren(...garments);
 }
+
+
+const journalCover = byId('journal-open');
+const journalPages = byId('journal-pages');
+const journalGate = byId('journal-gate');
+const journalForm = byId('private-journal-form');
+const journalDate = journalForm.elements.entry_date;
+const journalBody = journalForm.elements.body;
+const journalSave = byId('journal-save');
+const journalStatus = byId('private-journal-status');
+let journalRequest = 0;
+let journalSaving = false;
+let journalLoadedDate = "";
+let journalSavedBody = "";
+const journalToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Barbados',year:'numeric',month:'2-digit',day:'2-digit'}).format();
+
+function syncJournal() {
+  journalRequest++;
+  journalBody.value = '';
+  journalLoadedDate = '';
+  journalSavedBody = '';
+  journalStatus.textContent = '';
+  journalCover.hidden = false;
+  journalPages.hidden = true;
+  journalGate.hidden = Boolean(resident);
+  byId('journal-signin').hidden = Boolean(user);
+  byId('journal-id-link').hidden = !user || Boolean(resident);
+  journalCover.setAttribute('aria-expanded','false');
+}
+function toggleJournal(open) {
+  journalCover.hidden = open;
+  journalPages.hidden = !open;
+  journalCover.setAttribute('aria-expanded',String(open));
+  (open ? journalDate : journalCover).focus();
+}
+async function loadJournal() {
+  const nonce = ++journalRequest;
+  const version = sessionVersion;
+  if (!resident || !user || !journalDate.value) return;
+  journalBody.disabled = true;
+  journalSave.disabled = true;
+  journalBody.value = '';
+  journalStatus.textContent = 'Opening this page…';
+  try {
+    const {data,error} = await client.from('fawn_private_journal').select('body').eq('entry_date',journalDate.value).maybeSingle();
+    if (version !== sessionVersion || nonce !== journalRequest) return;
+    if (error) { journalStatus.textContent = 'Your journal couldn’t be opened. Please try again.'; return; }
+    journalBody.value = data?.body || '';
+    journalSavedBody = journalBody.value;
+    journalLoadedDate = journalDate.value;
+    journalBody.disabled = false;
+    journalSave.disabled = false;
+    journalStatus.textContent = '';
+  } catch {
+    if (version === sessionVersion && nonce === journalRequest) journalStatus.textContent = 'Couldn’t reach your journal.';
+  }
+}
+function signInForJournal() {
+  try { sessionStorage.setItem('fawn-return-to-journal','true'); } catch {}
+  authNotice('Sign in to open your private journal.');
+  authDialog.showModal();
+}
+journalCover.addEventListener('click',() => {
+  if (!user) { signInForJournal(); return; }
+  if (!resident) { openSpace(); return; }
+  journalDate.value ||= journalToday();
+  toggleJournal(true);
+  loadJournal();
+});
+byId('journal-signin').addEventListener('click',signInForJournal);
+function confirmJournalPage() {
+  return journalBody.value === journalSavedBody || window.confirm('Leave this page without saving your changes?');
+}
+byId('journal-close').addEventListener('click',() => {
+  if (!journalSaving && confirmJournalPage()) {
+    journalBody.value = journalSavedBody;
+    toggleJournal(false);
+  }
+});
+journalDate.addEventListener('change',() => {
+  if (confirmJournalPage()) loadJournal();
+  else journalDate.value=journalLoadedDate;
+});
+journalForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if (!user || !resident || journalSaving || journalBody.disabled) return;
+  const version=sessionVersion;
+  const nonce=journalRequest;
+  const body=journalBody.value;
+  journalSaving=true;
+  journalSave.disabled=true;
+  journalDate.disabled=true;
+  journalStatus.textContent='Saving…';
+  try {
+    const {error}=await client.from('fawn_private_journal').upsert({
+      user_id:user.id,entry_date:journalDate.value,body
+    },{onConflict:'user_id,entry_date'});
+    if (version===sessionVersion && nonce===journalRequest) {
+      if (!error) journalSavedBody=body;
+      journalStatus.textContent=error?'Couldn’t save this page.':'Page saved.';
+    }
+  } catch {
+    if (version===sessionVersion && nonce===journalRequest) journalStatus.textContent='Couldn’t save this page.';
+  } finally {
+    journalSaving=false;
+    journalDate.disabled=false;
+    if (version===sessionVersion && nonce===journalRequest) journalSave.disabled=false;
+  }
+});
+syncJournal();

@@ -20,87 +20,131 @@
   ];
   const dateFormat = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Barbados',year:'numeric',month:'2-digit',day:'2-digit'});
   const shiftFormat = new Intl.DateTimeFormat('en-BB',{dateStyle:'full',timeZone:'UTC'});
-  const storageKey = 'fawn-clinic-daily-v1';
-  let day = '', patients = [], progress = {}, selected = null;
-  function button(text, action) {
+  const storageKey = 'fawn-clinic-workstations-v1';
+  const ages = ['3 weeks','2 years','11 months','1 year','4 months','6 months','2 weeks','8 years','1 year','5 months','4 weeks','7 months'];
+  const tabs = ['Chart','Exam','Investigations','Care plan','Handoff'];
+  const summary = byId('rescue-chart-summary');
+  const tabBar = byId('rescue-workstations');
+  const scene = byId('rescue-ward');
+  const log = byId('rescue-case-log');
+  let day = '', patients = [], progress = {}, selected = null, tab = 0;
+  function button(text, action, disabled = false) {
     const item = document.createElement('button');
     item.type = 'button';
     item.textContent = text;
+    item.disabled = disabled;
     item.addEventListener('click',action);
     return item;
   }
   function save() {
     try { localStorage.setItem(storageKey,JSON.stringify({day,progress})); } catch {}
   }
-  function advance(stage) {
-    progress[selected] = stage;
+  function current() { return progress[selected] || (progress[selected]={stage:0,events:[]}); }
+  function note(detail) {
+    current().events.push(detail);
     save();
-    render();
-    const next = actions.querySelector('button');
-    (next || result).focus();
+    renderCase();
   }
-  function render() {
-    const ready = patients.filter(index => progress[index] === 4).length;
-    byId('rescue-count').textContent = ready + ' of ' + patients.length + ' patients discharged today';
+  function advance(stage, detail) {
+    current().stage=stage;
+    note(detail);
+    renderRoster();
+    result.focus();
+  }
+  function renderRoster() {
+    const done = patients.filter(index => progress[index]?.stage === 5).length;
+    byId('rescue-count').textContent = done + ' of ' + patients.length + ' patients discharged today';
     roster.replaceChildren(...patients.map(index => {
       const [name,species,icon] = cases[index];
       const card = button('',() => {
-        selected = index;
-        render();
+        selected=index;
+        tab=0;
+        renderRoster();
+        renderCase();
         byId('rescue-patient-name').focus();
       });
       card.className = 'rescue-patient';
-      card.setAttribute('aria-pressed',String(index === selected));
+      card.setAttribute('aria-pressed',String(index===selected));
       card.setAttribute('aria-controls','rescue-chart');
-      const art = document.createElement('span');
-      art.className = 'rescue-bunk';
-      art.setAttribute('aria-hidden','true');
-      art.textContent = icon;
-      const title = document.createElement('strong');
-      title.textContent = name;
-      const status = document.createElement('small');
-      status.textContent = species + ' · ' + (progress[index] === 4 ? 'Discharged' : progress[index] ? 'In care' : 'Waiting');
-      card.append(art,title,status);
+      const art=document.createElement('span');art.className='rescue-bunk';art.textContent=icon;art.setAttribute('aria-hidden','true');
+      const title=document.createElement('strong');title.textContent=name;
+      const small=document.createElement('small');small.textContent=species+' · '+(progress[index]?.stage===5?'Discharged':progress[index]?.stage?'In care':'Waiting');
+      card.append(art,title,small);
       return card;
     }));
-    chart.hidden = selected === null;
-    if (selected === null) return;
-    const [name,species,,reason,clue,correct,alternate,feedback] = cases[selected];
-    const step = progress[selected] || 0;
-    byId('rescue-patient-name').textContent = name + ' · ' + species;
-    byId('rescue-patient-reason').textContent = reason;
-    result.textContent = ['', 'Checked in. Review Juniper’s note before choosing what to do.', clue, feedback, feedback + ' Discharged.'][step];
+  }
+  function selectTab(index, focus = false) {
+    tab=index;
+    renderCase();
+    if (focus) tabBar.children[index]?.focus();
+  }
+  function line(tag,text) {
+    const el=document.createElement(tag);
+    el.textContent=text;
+    return el;
+  }
+  function renderCase() {
+    chart.hidden=selected===null;
+    if(selected===null) return;
+    const [name,species,icon,reason,clue,correct,alternate,feedback]=cases[selected];
+    const data=current();
+    byId('rescue-patient-name').textContent=name+' · '+species;
+    byId('rescue-patient-reason').textContent=reason;
+    scene.textContent=icon;
+    byId('rescue-bed-label').textContent='Exam room '+(patients.indexOf(selected)+1);
+    tabBar.replaceChildren(...tabs.map((label,index)=>{
+      const control=button(label,()=>selectTab(index,true));
+      control.setAttribute('aria-pressed',String(index===tab));
+      return control;
+    }));
+    const stageName=['Waiting','Checked in','Exam recorded','Investigation recorded','Ready for handoff','Discharged'][data.stage];
+    summary.replaceChildren(...[['Name',name],['Species',species],['Age',ages[selected]],['Status',stageName]].flatMap(([title,value])=>[line('dt',title),line('dd',value)]));
+    log.replaceChildren(...(data.events.length ? data.events : ['No activity recorded.']).map(event=>line('li',event)));
     actions.replaceChildren();
-    if (step === 0) actions.append(button('Check in patient',() => advance(1)));
-    if (step === 1) actions.append(button('Review chart',() => advance(2)));
-    if (step === 2) {
-      const wrong = () => { result.textContent = 'Try again. ' + clue; };
-      const choices = [button(correct,() => advance(3)),button(alternate,wrong)];
-      actions.append(...(selected % 2 ? choices.reverse() : choices));
+    result.textContent='';
+    byId('rescue-tab-title').textContent=tabs[tab];
+    if(tab===0) {
+      result.textContent=data.stage?'Juniper has checked in the patient.':'Review the intake note, then check the patient in.';
+      if(!data.stage) actions.append(button('Check in patient',()=>{selectTab(1);advance(1,'Patient checked in.');tabBar.children[1]?.focus();}));
+    } else if(tab===1) {
+      result.textContent=!data.stage?'Check in the patient from the chart first.': data.stage>1
+        ? name+' is alert and responsive in this simulation. Juniper recorded the observation.'
+        :'Observe how the patient is responding in the exam room.';
+      if(data.stage===1) actions.append(button('Record observation',()=>advance(2,'Exam recorded: alert and responsive.')));
+    } else if(tab===2) {
+      result.textContent=data.stage<2?'Record an exam first.':data.stage>=3?clue:'Review the intake notes and case materials for the key clue.';
+      if(data.stage===2) actions.append(button('Review case evidence',()=>advance(3,'Evidence: '+clue)));
+    } else if(tab===3) {
+      result.textContent=data.stage<3?'Review the case evidence before choosing a plan.':data.stage>=4?feedback:clue;
+      if(data.stage===3) {
+        const choices=[button(correct,()=>advance(4,'Care chosen: '+correct+'.')),button(alternate,()=>{ result.textContent='Juniper suggests reviewing the evidence: '+clue; })];
+        actions.append(...(selected%2 ? choices.reverse() : choices));
+      }
+    } else {
+      result.textContent=data.stage<4?'Finish the care plan before handing the case back to Juniper.':data.stage===4?feedback+' Give Juniper your handoff to finish the case.':name+' has been discharged. The case is complete.';
+      if(data.stage===4) actions.append(button('Hand off and discharge',()=>advance(5,'Handoff completed. Patient discharged.')));
     }
-    if (step === 3) actions.append(button('Discharge patient',() => advance(4)));
   }
   function refreshShift() {
-    const next = dateFormat.format();
-    if (day === next) return;
-    day = next;
-    const date = new Date(day + 'T12:00:00Z');
-    const offset = Math.floor(date.getTime()/86400000)*5 % cases.length;
-    patients = [0,1,2].map(i => (offset+i)%cases.length);
-    progress = {};
-    selected = null;
+    const next=dateFormat.format();
+    if(day===next) return;
+    day=next;
+    const date=new Date(day+'T12:00:00Z');
+    const offset=Math.floor(date.getTime()/86400000)*5 % cases.length;
+    patients=[0,1,2].map(i=>(offset+i)%cases.length);
+    progress={}; selected=null;tab=0;
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved?.day === day) {
-        for (const index of patients) {
-          const stage = saved.progress?.[index];
-          if (Number.isInteger(stage) && stage >= 1 && stage <= 4) progress[index] = stage;
+      const saved=JSON.parse(localStorage.getItem(storageKey));
+      if(saved?.day===day) for(const index of patients) {
+        const entry=saved.progress?.[index];
+        if(Number.isInteger(entry?.stage)&&entry.stage>=0&&entry.stage<=5&&Array.isArray(entry.events)) {
+          progress[index]={stage:entry.stage,events:entry.events.filter(event=>typeof event==='string').slice(0,5)};
         }
       }
     } catch {}
-    byId('rescue-shift').textContent = 'Daily rounds · ' + shiftFormat.format(date) + ' · Barbados time';
-    byId('dispatch-clinic-tip').textContent = 'On today’s roster: ' + new Intl.ListFormat('en').format(patients.map(index => cases[index][0])) + '. Check in at the clinic to see their cases.';
-    render();
+    byId('rescue-shift').textContent='Daily rounds · '+shiftFormat.format(date)+' · Barbados time';
+    byId('dispatch-clinic-tip').textContent='On today’s roster: '+new Intl.ListFormat('en').format(patients.map(index=>cases[index][0]))+'.';
+    renderRoster();renderCase();
   }
   refreshShift();
   window.addEventListener('hashchange',refreshShift);

@@ -8,7 +8,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "115 g butter\n120 g brown sugar\n1 egg\n160 g flour\n½ tsp baking soda\n75 g chopped pecans",
     "directions": "Brown the butter in a pan and let it cool until lukewarm.\nMix in the sugar and egg, then stir in flour, soda and pecans. Chill 20 minutes.\nScoop onto a lined tray and bake at 175°C (350°F) for 10–12 minutes.",
-    "yield": "16 cookies"
+    "yield": "16 cookies",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 0,
+    "photoY": 0,
+    "photoCredit": "https://www.santenuts.com/cdn/shop/articles/Sante_Cookies_Horizontal1_2000x.jpg?v=1613155302"
   },
   {
     "id": "cinnamon-snickerdoodles",
@@ -19,7 +23,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "115 g softened butter\n125 g sugar plus 2 tbsp for coating\n1 egg\n170 g flour\n½ tsp baking soda\n1 tsp cream of tartar\n1 tsp ground cinnamon",
     "directions": "Cream butter and 125 g sugar, then beat in the egg.\nMix in flour, baking soda and cream of tartar. Roll into balls.\nRoll in remaining sugar mixed with cinnamon. Bake at 175°C (350°F) for 9–11 minutes.",
-    "yield": "16 cookies"
+    "yield": "16 cookies",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 25,
+    "photoY": 0,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/snickerdoodle.jpg"
   },
   {
     "id": "coconut-macaroons",
@@ -30,7 +38,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "150 g unsweetened shredded coconut\n2 egg whites\n100 g sugar\n1 tsp vanilla\nPinch of salt",
     "directions": "Whisk whites, sugar, vanilla and salt until foamy.\nStir in coconut and press into 12 mounds on parchment.\nBake at 165°C (330°F) for 16–19 minutes until golden at the edges.",
-    "yield": "12 macaroons"
+    "yield": "12 macaroons",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 50,
+    "photoY": 0,
+    "photoCredit": "https://recipesblob.blob.core.windows.net/assets/416cd224f3ea4b7b99606ab9722dde39/1272x764/coconut-macaroons-11.jpg"
   },
   {
     "id": "oatmeal-raisin-cookies",
@@ -41,7 +53,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "115 g softened butter\n100 g brown sugar\n1 egg\n95 g flour\n100 g rolled oats\n½ tsp baking soda\n½ tsp cinnamon\n70 g raisins",
     "directions": "Cream butter and sugar and beat in the egg.\nStir in dry ingredients and raisins. Scoop onto a lined tray.\nBake at 175°C (350°F) for 11–13 minutes and cool on the tray.",
-    "yield": "16 cookies"
+    "yield": "16 cookies",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 75,
+    "photoY": 0,
+    "photoCredit": "https://itsonly.recipes/images/recipeimages/classic-soft-oatmeal-raisin-cookies.webp"
   },
   {
     "id": "cocoa-crinkle-cookies",
@@ -52,7 +68,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "110 g flour\n35 g cocoa powder\n1 tsp baking powder\n125 g sugar\n2 eggs\n50 ml neutral oil\n45 g icing sugar",
     "directions": "Combine sugar, eggs and oil. Stir in flour, cocoa and baking powder.\nChill 2 hours. Roll into balls and thickly coat with icing sugar.\nBake at 175°C (350°F) for 10–12 minutes until cracked and set at the edges.",
-    "yield": "16 cookies"
+    "yield": "16 cookies",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 100,
+    "photoY": 0,
+    "photoCredit": "https://itsonly.recipes/images/recipeimages/old-fashioned-chocolate-crackle-cookies.webp"
   },
   {
     "id": "orange-almond-biscotti",
@@ -63,7 +83,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "220 g flour\n115 g sugar\n1 tsp baking powder\n2 eggs\nZest of 1 orange\n90 g almonds",
     "directions": "Mix ingredients into a dough and shape into two logs on parchment.\nBake at 175°C (350°F) for 25 minutes. Cool 10 minutes, then slice diagonally.\nBake slices at 150°C (300°F) for 10 minutes per side, until dry and crisp.",
-    "yield": "18 biscotti"
+    "yield": "18 biscotti",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 0,
+    "photoY": 100,
+    "photoCredit": "https://beginnerbakes.com/uploads/recipes/1782554066963-aa2a7388-almond-amaretto-biscotti-v2-inline-process-openai.webp"
   },
   {
     "id": "lemon-yogurt-loaf",
@@ -74,7 +98,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "190 g flour\n2 tsp baking powder\n145 g sugar\n2 eggs\n125 g plain yogurt\n85 ml oil\nZest of 2 lemons",
     "directions": "Whisk eggs, sugar, yogurt, oil and zest.\nFold in flour and baking powder. Pour into a lined 23×13 cm loaf tin.\nBake at 175°C (350°F) for 45–55 minutes, until a skewer comes out clean.",
-    "yield": "1 loaf"
+    "yield": "1 loaf",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 25,
+    "photoY": 100,
+    "photoCredit": "https://images.squarespace-cdn.com/content/v1/659824917b97f66ca01a28bb/1707174379578-2IKSK826UAO52X7SXMT9/3.jpg"
   },
   {
     "id": "banana-walnut-loaf",
@@ -85,7 +113,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "3 ripe bananas\n75 g melted butter\n110 g brown sugar\n1 egg\n190 g flour\n1 tsp baking soda\n65 g walnuts",
     "directions": "Mash bananas and stir in butter, sugar and egg.\nFold in flour, soda and walnuts. Scrape into a lined 23×13 cm loaf tin.\nBake at 175°C (350°F) for 50–60 minutes until a skewer comes out clean.",
-    "yield": "1 loaf"
+    "yield": "1 loaf",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 50,
+    "photoY": 100,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/wonderful_banana_bread.jpg"
   },
   {
     "id": "coconut-tea-cake",
@@ -96,7 +128,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "115 g softened butter\n145 g sugar\n2 eggs\n160 g flour\n1½ tsp baking powder\n45 g shredded coconut\n100 ml coconut milk",
     "directions": "Cream butter and sugar and beat in eggs, one at a time.\nFold in flour, baking powder and coconut, alternating with coconut milk.\nBake in a lined 20 cm round tin at 175°C (350°F) for 30–38 minutes.",
-    "yield": "8 slices"
+    "yield": "8 slices",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 75,
+    "photoY": 100,
+    "photoCredit": "https://theblackfarmer.com/cdn/shop/files/coconut-cake-slice.png?crop=center&height=1080&v=1756824208&width=1080"
   },
   {
     "id": "apple-cinnamon-snack-cake",
@@ -107,7 +143,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "165 g flour\n1½ tsp baking powder\n1 tsp cinnamon\n110 g brown sugar\n2 eggs\n80 ml oil\n80 ml milk\n1 apple diced",
     "directions": "Whisk sugar, eggs, oil and milk.\nFold in flour, baking powder, cinnamon and apple. Spread into a lined 20 cm square tin.\nBake at 175°C (350°F) for 30–36 minutes until the center springs back.",
-    "yield": "9 squares"
+    "yield": "9 squares",
+    "photoSheet": "moonbeam-photo-1.webp",
+    "photoX": 100,
+    "photoY": 100,
+    "photoCredit": "https://producteurslaitiersducanada.ca/sites/default/files/image_file_browser/conso_recipe/2021/Apple%20Spice%20Snacking%20Cake.jpg"
   },
   {
     "id": "pear-almond-cake",
@@ -118,7 +158,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "115 g softened butter\n110 g sugar\n2 eggs\n110 g flour\n45 g ground almonds\n1 tsp baking powder\n2 pears cored and sliced",
     "directions": "Cream butter and sugar and add the eggs.\nFold in flour, almonds and baking powder. Spoon into a lined 20 cm tin and fan pears over the top.\nBake at 175°C (350°F) for 38–45 minutes until a skewer comes out clean.",
-    "yield": "8 slices"
+    "yield": "8 slices",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 0,
+    "photoY": 0,
+    "photoCredit": "https://public-storage.qoqa.ch/lzovl4hgu7zvlzyardpr31io2a31"
   },
   {
     "id": "chocolate-orange-cupcakes",
@@ -129,7 +173,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "140 g flour\n30 g cocoa\n1½ tsp baking powder\n135 g sugar\n2 eggs\n90 ml oil\n115 ml milk\nZest of 1 orange",
     "directions": "Whisk eggs, oil, milk, sugar and zest.\nFold in flour, cocoa and baking powder. Divide among 12 lined muffin cups.\nBake at 175°C (350°F) for 17–21 minutes until the tops spring back.",
-    "yield": "12 cupcakes"
+    "yield": "12 cupcakes",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 25,
+    "photoY": 0,
+    "photoCredit": "https://static.wixstatic.com/media/128d9f_6de556a2495141769783336ad079dbb6~mv2.jpeg/v1/fill/w_500%2Ch_500%2Cal_c%2Cq_80/chococlate%20orange%20cupcakes.jpeg"
   },
   {
     "id": "blueberry-lemon-muffins",
@@ -140,7 +188,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "200 g flour\n2 tsp baking powder\n115 g sugar\n1 egg\n150 ml milk\n70 ml oil\nZest of 1 lemon\n120 g blueberries",
     "directions": "Stir flour, baking powder and sugar. Separately whisk egg, milk, oil and zest.\nStir wet into dry briefly and fold in berries. Fill 10 muffin cups.\nBake at 190°C (375°F) for 20–25 minutes.",
-    "yield": "10 muffins"
+    "yield": "10 muffins",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 50,
+    "photoY": 0,
+    "photoCredit": "https://itsonly.recipes/images/recipeimages/heavenly-lemon-blueberry-muffins.webp"
   },
   {
     "id": "carrot-spice-muffins",
@@ -151,7 +203,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "180 g flour\n2 tsp baking powder\n1 tsp cinnamon\n110 g brown sugar\n2 eggs\n75 ml oil\n60 ml milk\n145 g grated carrot",
     "directions": "Whisk sugar, eggs, oil and milk. Stir in carrots.\nFold in flour, baking powder and cinnamon just until combined.\nFill 10 muffin cups and bake at 185°C (365°F) for 20–25 minutes.",
-    "yield": "10 muffins"
+    "yield": "10 muffins",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 75,
+    "photoY": 0,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/carrot_muffins_sugar_free.jpg"
   },
   {
     "id": "raspberry-white-chocolate-muffins",
@@ -162,7 +218,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "200 g flour\n2 tsp baking powder\n100 g sugar\n1 egg\n150 ml milk\n70 ml oil\n100 g raspberries\n65 g white chocolate chunks",
     "directions": "Mix dry ingredients and whisk egg, milk and oil separately.\nCombine briefly and fold in berries and chocolate. Divide into 10 muffin cups.\nBake at 190°C (375°F) for 20–25 minutes.",
-    "yield": "10 muffins"
+    "yield": "10 muffins",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 100,
+    "photoY": 0,
+    "photoCredit": "https://content.jwplatform.com/thumbs/bmc5LZk7-720.jpg"
   },
   {
     "id": "cream-tea-scones",
@@ -173,7 +233,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "250 g flour\n2½ tsp baking powder\n35 g sugar\n60 g cold butter\n145 ml milk\nPinch of salt",
     "directions": "Rub butter into flour, baking powder, sugar and salt.\nStir in milk just until a dough forms. Pat 2.5 cm thick and cut eight rounds.\nBake at 215°C (420°F) for 12–16 minutes. Serve with jam.",
-    "yield": "8 scones"
+    "yield": "8 scones",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 0,
+    "photoY": 100,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/english_cream_tea_scones.jpg"
   },
   {
     "id": "cheddar-chive-scones",
@@ -184,7 +248,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "240 g flour\n2½ tsp baking powder\n½ tsp salt\n60 g cold butter\n90 g grated cheddar\n2 tbsp chives\n145 ml milk",
     "directions": "Rub butter into flour, baking powder and salt. Add cheddar and chives.\nAdd milk just to bind, pat 2.5 cm thick and cut into eight wedges.\nBake at 210°C (410°F) for 14–18 minutes until golden.",
-    "yield": "8 scones"
+    "yield": "8 scones",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 25,
+    "photoY": 100,
+    "photoCredit": "https://art.whisk.com/image/upload/fl_progressive%2Ch_560%2Cw_560%2Cc_fill%2Cdpr_2.0/v1772798179/recipe/13411e27c05847be0f88edcd3c0661f4.jpg"
   },
   {
     "id": "orange-cranberry-scones",
@@ -195,7 +263,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "250 g flour\n2½ tsp baking powder\n40 g sugar\n60 g cold butter\nZest of 1 orange\n65 g dried cranberries\n140 ml milk",
     "directions": "Rub butter into flour, baking powder and sugar. Add zest and cranberries.\nStir in milk, pat out the dough and cut into eight wedges.\nBake at 210°C (410°F) for 14–18 minutes until lightly golden.",
-    "yield": "8 scones"
+    "yield": "8 scones",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 50,
+    "photoY": 100,
+    "photoCredit": "https://cleaneatingplates.com/storage/2025/12/Cranberry-Orange-Scones-1.png"
   },
   {
     "id": "raspberry-oat-crumble-bars",
@@ -206,7 +278,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "150 g flour\n120 g rolled oats\n100 g brown sugar\n130 g melted butter\n190 g raspberry jam",
     "directions": "Mix flour, oats, sugar and butter until crumbly.\nPress two-thirds into a lined 20 cm square tin. Spread with jam and scatter the rest on top.\nBake at 175°C (350°F) for 30–35 minutes. Cool before slicing.",
-    "yield": "12 bars"
+    "yield": "12 bars",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 75,
+    "photoY": 100,
+    "photoCredit": "https://d3s8tbcesxr4jm.cloudfront.net/recipe-images/v3/raspberry-bars-with-oat-crumble-topping/0_medium.jpg"
   },
   {
     "id": "chewy-lemon-squares",
@@ -217,7 +293,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "150 g flour\n100 g cold butter\n30 g icing sugar\n2 eggs\n135 g sugar\n65 ml lemon juice\n15 g flour for filling",
     "directions": "Rub the first three ingredients into crumbs and press into a lined 20 cm tin.\nBake at 175°C (350°F) for 19 minutes. Whisk remaining ingredients and pour over the hot base.\nBake another 18–22 minutes until set. Cool, then chill before cutting.",
-    "yield": "12 squares"
+    "yield": "12 squares",
+    "photoSheet": "moonbeam-photo-2.webp",
+    "photoX": 100,
+    "photoY": 100,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/so_easy_lemon_bars.jpg"
   },
   {
     "id": "toasted-coconut-blondies",
@@ -228,7 +308,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "115 g melted butter\n165 g brown sugar\n1 egg\n1 tsp vanilla\n145 g flour\n½ tsp baking powder\n55 g toasted coconut",
     "directions": "Beat butter and sugar, then whisk in egg and vanilla.\nFold in flour, baking powder and coconut. Spread into a lined 20 cm square tin.\nBake at 175°C (350°F) for 23–28 minutes until the edges are set.",
-    "yield": "12 bars"
+    "yield": "12 bars",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 0,
+    "photoY": 0,
+    "photoCredit": "https://images.squarespace-cdn.com/content/v1/529388e0e4b08385d90db207/1579467794187-V3STRIX6FH0YVBOQGW5O/White%2BChocolate%2BCoconut%2BBars.jpg"
   },
   {
     "id": "chocolate-date-truffles",
@@ -239,7 +323,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "180 g pitted soft dates\n70 g rolled oats\n2 tbsp cocoa powder\n2 tbsp almond butter\nShredded coconut for coating",
     "directions": "Pulse dates, oats, cocoa and almond butter into a sticky dough.\nRoll into 12 balls. Coat in coconut.\nRefrigerate 30 minutes before serving.",
-    "yield": "12 truffles"
+    "yield": "12 truffles",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 25,
+    "photoY": 0,
+    "photoCredit": "https://image.idntimes.com/post/20250308/screenshot-2025-03-08-205358-729cf6c4f291ffce1d7960e8c2669322-22984f31f6e045604f8e141f7f8cc462.png"
   },
   {
     "id": "marshmallow-cereal-squares",
@@ -250,7 +338,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "40 g butter\n200 g marshmallows\n140 g crisp rice cereal",
     "directions": "Melt butter and marshmallows over low heat, stirring until smooth.\nRemove from heat and fold in cereal.\nGently press into a lined 20 cm square pan and cool before slicing.",
-    "yield": "12 squares"
+    "yield": "12 squares",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 50,
+    "photoY": 0,
+    "photoCredit": "https://www.ricekrispies.ca/fr/media_1d7f62d1c4213cc5b235991f1cb46233c35301969.jpg?format=pjpg&optimize=medium&width=1200"
   },
   {
     "id": "apricot-almond-granola-bars",
@@ -261,7 +353,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "180 g rolled oats\n55 g sliced almonds\n55 g chopped dried apricots\n80 g honey\n55 g almond butter\nPinch of salt",
     "directions": "Warm honey and almond butter until mixable.\nStir into oats, almonds, apricots and salt. Press firmly into a lined 20 cm tin.\nBake at 165°C (330°F) for 22–26 minutes. Cool completely before cutting.",
-    "yield": "10 bars"
+    "yield": "10 bars",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 75,
+    "photoY": 0,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/apricot_bumper_bar.jpg"
   },
   {
     "id": "apple-hand-pies",
@@ -272,7 +368,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "1 sheet chilled puff pastry\n2 apples finely diced\n30 g brown sugar\n½ tsp cinnamon\n1 tsp cornstarch\n1 beaten egg",
     "directions": "Simmer apples, sugar and cinnamon until barely tender. Stir in cornstarch and cool.\nCut pastry into six rectangles, fill one half of each, then fold and crimp. Brush with egg.\nBake at 200°C (400°F) for 22–26 minutes until puffed and golden.",
-    "yield": "6 pies"
+    "yield": "6 pies",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 100,
+    "photoY": 0,
+    "photoCredit": "https://d1yfn1dfres2va.cloudfront.net/012/cc/6a/cc6ae8d9cbce605703d840e9e628aaa5_640m.jpg"
   },
   {
     "id": "pear-puff-pastry-tart",
@@ -283,7 +383,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "1 sheet puff pastry\n2 pears thinly sliced\n2 tbsp sugar\n1 tbsp melted butter\n2 tbsp apricot jam",
     "directions": "Score a 1 cm border around the pastry and prick the center.\nLayer pears inside the border. Brush with butter and sprinkle with sugar.\nBake at 200°C (400°F) for 22–28 minutes. Brush warm pears with jam.",
-    "yield": "6 slices"
+    "yield": "6 slices",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 0,
+    "photoY": 100,
+    "photoCredit": "https://alicerezepte.de/assets/images/1762963680037-kl1xpyll.jpg"
   },
   {
     "id": "strawberry-cream-tartlets",
@@ -294,7 +398,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "1 sheet shortcrust pastry\n150 g cream cheese\n30 g icing sugar\n½ tsp vanilla\n160 g strawberries",
     "directions": "Line six small tart tins with pastry. Prick, chill and bake at 190°C (375°F) for 12–15 minutes until cooked. Cool.\nBeat cream cheese, icing sugar and vanilla.\nFill cooled shells and top with sliced strawberries. Keep chilled until serving.",
-    "yield": "6 tartlets"
+    "yield": "6 tartlets",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 25,
+    "photoY": 100,
+    "photoCredit": "https://www.einfachbacken.de/sites/einfachbacken.de/files/styles/1536_1152/public/2018-07/erdbeertartelettes-1-png-converted.jpg?h=a1e1a043&itok=uniWshkk"
   },
   {
     "id": "cinnamon-palmier-hearts",
@@ -305,7 +413,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "1 sheet puff pastry\n60 g sugar\n1 tsp ground cinnamon",
     "directions": "Scatter cinnamon sugar over both sides of the pastry.\nRoll the two long sides toward the middle. Chill 15 minutes, then slice 1 cm thick.\nBake at 205°C (400°F) for 14–18 minutes, turning once, until caramelized.",
-    "yield": "16 palmiers"
+    "yield": "16 palmiers",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 50,
+    "photoY": 100,
+    "photoCredit": "https://sweetsavoryandsassy.com/wp-content/uploads/2025/04/Cinnamon-Roll-Palmiers-Main.jpg"
   },
   {
     "id": "lemon-curd-turnovers",
@@ -316,7 +428,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "1 sheet puff pastry\n90 g thick chilled lemon curd\n1 egg beaten\nIcing sugar for serving",
     "directions": "Cut pastry into six squares. Put 1 tablespoon curd in the middle of each.\nFold into triangles, crimp and vent the tops. Brush with egg.\nBake at 200°C (400°F) for 18–23 minutes. Cool before dusting with sugar.",
-    "yield": "6 turnovers"
+    "yield": "6 turnovers",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 75,
+    "photoY": 100,
+    "photoCredit": "https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/chausson_au_citron.jpg"
   },
   {
     "id": "chocolate-puff-twists",
@@ -327,7 +443,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "1 sheet puff pastry\n60 g chocolate-hazelnut spread\n1 beaten egg",
     "directions": "Spread chocolate over half the pastry and fold the other half over.\nCut eight strips, twist and place on a lined sheet. Brush with egg.\nBake at 200°C (400°F) for 16–20 minutes until deep golden.",
-    "yield": "8 twists"
+    "yield": "8 twists",
+    "photoSheet": "moonbeam-photo-3.webp",
+    "photoX": 100,
+    "photoY": 100,
+    "photoCredit": "https://www.thetimes.com/imageserver/image/d79e5ca6-4a3e-42fc-92b7-f9c9b4dc08ba.jpg?crop=5413px%2C4801px%2C0px%2C255px&format=webp&resize=2360&strip=all"
   },
   {
     "id": "vanilla-berry-parfaits",
@@ -338,7 +458,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "400 g Greek yogurt\n2 tbsp honey\n1 tsp vanilla\n180 g mixed berries\n60 g granola",
     "directions": "Stir honey and vanilla into yogurt.\nLayer yogurt and berries in four glasses and refrigerate.\nTop with granola just before serving.",
-    "yield": "4 cups"
+    "yield": "4 cups",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 0,
+    "photoY": 0,
+    "photoCredit": "https://s1.15min.lt/images/photos/2024/02/13/original/1793699401-65cb6941b8e9f.jpg"
   },
   {
     "id": "chocolate-banana-pudding-cups",
@@ -349,7 +473,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "2 ripe bananas\n200 g Greek yogurt\n2 tbsp cocoa powder\n2 tbsp maple syrup\n40 g crushed biscuits",
     "directions": "Blend bananas, yogurt, cocoa and syrup until smooth.\nDivide biscuit crumbs and pudding between four cups.\nChill an hour and serve cold.",
-    "yield": "4 cups"
+    "yield": "4 cups",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 25,
+    "photoY": 0,
+    "photoCredit": "https://kitchen-by-the-sea.com/wp-content/uploads/2023/06/Chocolate-Banana-Pudding-8.jpg"
   },
   {
     "id": "mango-coconut-ice-pops",
@@ -360,7 +488,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "320 g ripe mango\n180 ml coconut milk\n1 tbsp lime juice\n1 tbsp honey optional",
     "directions": "Blend mango, coconut milk, lime and honey until smooth.\nPour into molds, add sticks and freeze for at least 6 hours.\nDip the molds briefly in warm water to release.",
-    "yield": "6 pops"
+    "yield": "6 pops",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 50,
+    "photoY": 0,
+    "photoCredit": "https://images.cookjunkie.com/recipes/69f1a8fd4848683dc3ff11cb77bc4759f63eb43829824a00ed788ce60361967f.jpg"
   },
   {
     "id": "no-bake-berry-cheesecake-cups",
@@ -371,7 +503,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "100 g crushed biscuits\n40 g melted butter\n225 g cream cheese\n75 g Greek yogurt\n40 g icing sugar\n150 g berries",
     "directions": "Mix crumbs with butter and divide among six glasses.\nBeat cream cheese, yogurt and sugar until smooth and spoon over crumbs.\nTop with berries and chill for 2 hours.",
-    "yield": "6 cups"
+    "yield": "6 cups",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 75,
+    "photoY": 0,
+    "photoCredit": "https://tn.com.ar/resizer/v2/cheesecake-en-vasito-mas-simple-y-estetico-foto-imagen-generada-con-ia-NEPF72ZKIBGIXD7Y7IPBTBYJ4Q.png?auth=5da6f528c51066714148e65eeffc570fc775610fd2584c4183eacde3c4005241&width=1440"
   },
   {
     "id": "coconut-chia-pudding",
@@ -382,7 +518,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "400 ml light coconut milk\n45 g chia seeds\n1½ tbsp maple syrup\n½ tsp vanilla\n1 mango sliced",
     "directions": "Whisk coconut milk, chia, maple and vanilla.\nWait 10 minutes, whisk again and chill at least 4 hours.\nDivide into cups and top with mango.",
-    "yield": "4 cups"
+    "yield": "4 cups",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 100,
+    "photoY": 0,
+    "photoCredit": "https://cdn.prod.website-files.com/672bd21d0898ab46dae4fc46/67f7eb452c4a9875d3be5868_67f6d71de83b2ff0e215b50b__Coconut_Chia_Seed_Pudding%25202.webp"
   },
   {
     "id": "peach-yogurt-bark",
@@ -393,7 +533,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "360 g thick Greek yogurt\n2 tbsp honey\n1 ripe peach thinly sliced\n35 g pistachios",
     "directions": "Stir yogurt and honey and spread on lined tray about 7 mm thick.\nPress in peach and pistachios then freeze for at least 4 hours.\nBreak into pieces and store covered in the freezer.",
-    "yield": "8 pieces"
+    "yield": "8 pieces",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 0,
+    "photoY": 100,
+    "photoCredit": "https://producteurslaitiersducanada.ca/sites/default/files/styles/recipe_image/public/image_file_browser/conso_recipe/2024/Cre%CC%81ation%20sans%20titre%20%2811%29.png.jpeg?itok=EEIxcbbr"
   },
   {
     "id": "honey-lime-cooler",
@@ -404,7 +548,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "90 ml fresh lime juice\n3 tbsp honey\n750 ml cold water\nIce\nLime slices",
     "directions": "Dissolve honey in 60 ml warm water from the measured amount.\nStir in lime juice and remaining cold water.\nPour over ice with lime slices.",
-    "yield": "4 glasses"
+    "yield": "4 glasses",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 25,
+    "photoY": 100,
+    "photoCredit": "https://tb-static.uber.com/prod/image-proc/processed_images/864305a5c1520765c820196561ca98b3/70aa2a4db7f990373ca9c376323e3dea.jpeg"
   },
   {
     "id": "iced-peach-tea",
@@ -415,7 +563,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "4 black tea bags\n700 ml hot water\n2 ripe peaches sliced\n2 tbsp sugar\nIce",
     "directions": "Steep tea for 4 minutes and remove the bags.\nMash one peach with sugar and stir into the tea. Chill, then strain.\nPour over ice and add slices from the second peach.",
-    "yield": "4 glasses"
+    "yield": "4 glasses",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 50,
+    "photoY": 100,
+    "photoCredit": "https://dolceflav.com/cdn/shop/articles/20260406111815-568f7dab-c251-415b-aefa-7c99c929c824.png?v=1775474301"
   },
   {
     "id": "ginger-pineapple-spritz",
@@ -426,7 +578,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "350 ml pineapple juice\n500 ml chilled ginger ale\n30 ml lime juice\nIce",
     "directions": "Mix pineapple and lime juices in a chilled pitcher.\nStir in ginger ale just before serving.\nDivide over ice.",
-    "yield": "4 glasses"
+    "yield": "4 glasses",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 75,
+    "photoY": 100,
+    "photoCredit": "https://edge.sitecorecloud.io/aaacluballi1493-aaacluballi9b10-production-179a/media/Images/Global/AAA-Content-Hub/Series/Foodie-Find/Mocktail-Recipes-for-Dry-January/body-pineapple-spritz.jpg"
   },
   {
     "id": "vanilla-cinnamon-cocoa",
@@ -437,7 +593,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "450 ml milk\n2 tbsp cocoa powder\n2 tbsp sugar\n¼ tsp cinnamon\n½ tsp vanilla",
     "directions": "Make a paste with cocoa, sugar, cinnamon and a little milk.\nWhisk in the remaining milk and heat gently until steaming.\nTake off the heat, stir in vanilla and pour into mugs.",
-    "yield": "2 mugs"
+    "yield": "2 mugs",
+    "photoSheet": "moonbeam-photo-4.webp",
+    "photoX": 100,
+    "photoY": 100,
+    "photoCredit": "https://greatvita.de/cdn/shop/articles/Kakaopulver_richtig_dosieren_so_wird_dein_Getraenk_perfekt.jpg?v=1780912187"
   },
   {
     "id": "strawberry-oat-smoothie",
@@ -448,7 +608,11 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "200 g frozen strawberries\n1 banana\n240 ml oat milk\n2 tbsp rolled oats",
     "directions": "Put milk, oats, banana and strawberries in a blender.\nBlend until smooth, adding a splash of oat milk if needed.\nDivide into two cold glasses.",
-    "yield": "2 glasses"
+    "yield": "2 glasses",
+    "photoSheet": "moonbeam-photo-5.webp",
+    "photoX": 0,
+    "photoY": 0,
+    "photoCredit": "https://imgs.elpais.com.uy/dims4/default/5cd4f33/2147483647/strip/true/crop/1489x1024%2B24%2B0/resize/1440x990%21/format/webp/quality/90/?url=https%3A%2F%2Fel-pais-uruguay-production-web.s3.us-east-1.amazonaws.com%2Fbrightspot%2F76%2F44%2F14f0e689409d922180ae4d03d43c%2Fchatgpt-image-18-sept-2025-11-11-46-a-m.png"
   },
   {
     "id": "rose-raspberry-soda",
@@ -459,6 +623,10 @@ moonbeamRecipes.push(...[
     "difficulty": 2,
     "ingredients": "100 g raspberries\n35 g sugar\n40 ml water\n½ tsp food-grade rose water\n600 ml sparkling water",
     "directions": "Simmer raspberries, sugar and still water for 3 minutes. Strain and cool.\nStir rose water into the syrup a drop at a time to taste.\nDivide over ice and top with sparkling water.",
-    "yield": "4 glasses"
+    "yield": "4 glasses",
+    "photoSheet": "moonbeam-photo-5.webp",
+    "photoX": 25,
+    "photoY": 0,
+    "photoCredit": "https://assets.sharkninja.com/image/upload/f_auto/q_auto/recipes/Raspberry-Rose-Lemonade.jpg"
   }
 ]);

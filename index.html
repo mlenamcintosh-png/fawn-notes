@@ -10,10 +10,10 @@
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
 <script src="mood-log.js?v=1" defer></script>
 <script src="bakery-recipes.js?v=2" defer></script>
-<script src="moonbeam-recipes-added.js?v=1" defer></script>
+<script src="moonbeam-recipes-added.js?v=2" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
-<script src="blog.js?v=house-rules-1" defer></script>
-<script src="room.js?v=bramble-1" defer></script>
+<script src="blog.js?v=private-journal-1" defer></script>
+<script src="room.js?v=recipe-photos-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -394,17 +394,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
-<script src="rescue-clinic.js?v=2" defer></script>
+<script src="rescue-clinic.js?v=3" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=2" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
-<script type="module" src="my-space.js?v=5"></script>
+<script type="module" src="my-space.js?v=6"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
-<script src="reading-room.js?v=1" defer></script>
+<script src="reading-room.js?v=2" defer></script>
 <link rel="stylesheet" href="bramble-library.css?v=1">
 <script src="bramble-library.js?v=1" defer></script>
+<link rel="stylesheet" href="resident-gazette.css?v=1">
 </head>
 <body>
 <header class="masthead">
@@ -419,7 +420,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <a href="#firefly-weather">Firefly Weather</a>
     <a href="#clover-corner">Supermarket</a><a href="#clover-bank">Bank</a>
   </nav>
-  <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button><button id="write" type="button" data-owner-only hidden>Write a note</button></div>
+  <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button></div>
 </header>
 <aside id="woodland-job-alert" class="woodland-job-alert" hidden>
   <span id="woodland-job-alert-text" role="status"></span>
@@ -448,9 +449,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <a href="#profile">Meet Fawn</a>
       </section>
       <section class="scrapbook-card">
-        <h2>From the journal</h2>
-        <p>Creative days, Sunday reflections, and little things I’m learning.</p>
-        <a href="#journal">Read my notes</a>
+        <h2>Private journal</h2>
+        <p>Open your own journal and write a dated page.</p>
+        <a href="#journal">Open journal</a>
       </section>
     </div>
     <div class="scrapbook-column">
@@ -468,16 +469,29 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
 </section>
 <section hidden id="journal" class="journal" aria-labelledby="journal-title">
-  <h2 id="journal-title">Fawn’s journal</h2>
+  <h2 id="journal-title">My journal</h2>
+  <div id="journal-gate" class="journal-gate">
+    <p>Sign in and create a Resident ID to open your private journal.</p>
+    <button type="button" id="journal-signin">Sign in</button>
+    <a href="#my-space" id="journal-id-link" hidden>Create Resident ID</a>
+  </div>
   <div class="journal-book" id="journal-book">
     <button type="button" id="journal-open" class="journal-cover" aria-controls="journal-pages" aria-expanded="false">
       <img src="decor/journal-cover.webp" alt="" width="620" height="888">
       <span>Open journal</span>
     </button>
-    <div id="journal-pages" class="journal-pages" hidden>
-      <div class="section-head"><h3>Journal entries</h3><button type="button" id="journal-close">Close journal</button></div>
-      <div id="filters" class="filters" aria-label="Filter journal"></div>
-      <div id="entries" class="entries"></div>
+    <div id="journal-pages" hidden>
+      <form id="private-journal-form">
+        <div class="journal-page-tools">
+          <label>Page date <input type="date" name="entry_date" min="1900-01-01" max="2099-12-31" required></label>
+          <button type="submit" id="journal-save" disabled>Save page</button>
+          <button type="button" id="journal-close">Close journal</button>
+        </div>
+        <div class="journal-single-sheet">
+          <textarea name="body" aria-label="Write on your journal page" maxlength="12000" disabled></textarea>
+        </div>
+        <p id="private-journal-status" role="status"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -661,11 +675,22 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="rescue-patients" id="rescue-roster"></div>
   </div>
   <p id="rescue-count" role="status"></p>
-  <article id="rescue-chart" class="rescue-chart" aria-labelledby="rescue-patient-name" hidden>
-    <h3 id="rescue-patient-name" tabindex="-1"></h3>
-    <p id="rescue-patient-reason"></p>
-    <p id="rescue-result" role="status" tabindex="-1"></p>
-    <div id="rescue-actions" class="clinic-actions"></div>
+  <article id="rescue-chart" class="rescue-chart rescue-workstation" aria-labelledby="rescue-patient-name" hidden>
+    <header><h3 id="rescue-patient-name" tabindex="-1"></h3><p id="rescue-patient-reason"></p></header>
+    <div class="rescue-case-layout">
+      <div class="rescue-case-scene" aria-label="Illustrated animal exam room">
+        <span id="rescue-bed-label"></span>
+        <div class="rescue-exam-table"><span id="rescue-ward" aria-hidden="true"></span></div>
+        <dl id="rescue-chart-summary"></dl>
+      </div>
+      <div class="rescue-case-events">
+        <nav id="rescue-workstations" aria-label="Clinic workstation"></nav>
+        <h4 id="rescue-tab-title"></h4>
+        <p id="rescue-result" role="status" tabindex="-1"></p>
+        <div id="rescue-actions" class="clinic-actions"></div>
+        <details><summary>Case activity</summary><ol id="rescue-case-log"></ol></details>
+      </div>
+    </div>
   </article>
 </section>
 <section hidden id="fairy-magazine" class="section woodland-page fairy-desk" aria-labelledby="fairy-magazine-title">
@@ -989,8 +1014,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 </section>
 </main>
 <footer>Fawn Notes <span aria-hidden="true">♡</span> A little corner of my own</footer>
-<dialog id="reader"><article><form method="dialog" class="close"><button aria-label="Close entry">×</button></form><p class="eyebrow" id="read-category"></p><h2 id="read-title"></h2><div id="read-body"></div><button type="button" id="edit" hidden>Edit note</button></article></dialog>
-<dialog id="editor"><form id="note-form"><div class="close"><button type="button" id="cancel" aria-label="Close editor">×</button></div><h2 id="editor-title">Write a note</h2><p>Journal entries you write here are saved in this browser.</p><label>Title <input name="title" maxlength="100" required></label><label>Category <select name="category"><option>Everyday</option><option>Creative</option><option>Faith</option><option>Study</option></select></label><label>Entry <textarea name="body" rows="7" required></textarea></label><p id="error" role="alert"></p><button class="primary" type="submit">Save note</button></form></dialog>
 <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title">
   <div class="welcome-ribbon" aria-hidden="true"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"></div>
   <div class="welcome-paper">
@@ -1017,7 +1040,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <label class="preference"><input id="large-text" type="checkbox"> Larger text</label>
     <label class="preference"><input id="quiet-patterns" type="checkbox"> Softer patterns</label>
     <label>Appearance <select id="fawn-appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <label>Music volume <input id="radio-volume" type="range" min="0" max="100" value="45"></label>
+    <input id="radio-volume" type="range" min="0" max="100" value="45" hidden>
     <div class="actions"><button class="primary">Done</button><button id="settings-terms" type="button">Terms</button></div>
   </form>
 </dialog>
@@ -1121,19 +1144,16 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </form>
   <p id="space-auth-status" role="status"></p>
 </dialog>
-<dialog id="fawn-music-player" class="fawn-player" aria-labelledby="fawn-player-title">
-  <form method="dialog" class="close"><button aria-label="Close music player">×</button></form>
-  <header class="player-cover"><img src="decor/bow.webp" alt="" width="61" height="60"><div><h2 id="fawn-player-title">Fawn’s Music</h2><p>Pink Clover Sessions</p></div></header>
-  <div id="player-track-list" class="player-track-list" aria-label="Tracks"></div>
-  <div class="player-now">
-    <strong id="player-track-name"></strong>
-    <div class="player-seek"><input id="player-position" type="range" min="0" max="60" value="0" step=".1" aria-label="Track position"><output id="player-time"></output></div>
-    <div class="player-transport"><button type="button" id="player-prev" aria-label="Previous track">‹</button><button type="button" id="player-play" class="primary">Play</button><button type="button" id="player-next" aria-label="Next track">›</button></div>
-    <p id="player-feedback" role="status"></p>
-  </div>
-</dialog>
+<aside id="fawn-music-player" class="fawn-player fawn-player-dock" aria-labelledby="fawn-player-title" hidden>
+  <header class="player-cover">
+    <div><h2 id="fawn-player-title">Fawn’s Music</h2><a href="https://www.youtube.com/playlist?list=PLf15guKA2jus" target="_blank" rel="noopener">Open playlist in YouTube</a></div>
+    <button type="button" id="fawn-stop-music">Stop</button>
+  </header>
+  <div id="fawn-youtube-frame"></div>
+</aside>
 </body>
 </html>
+
 
 
 

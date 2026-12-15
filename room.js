@@ -204,6 +204,14 @@ const bakeryAll = document.querySelector('[data-recipe-letter]');
 let bakeryLetter = '';
 const recipeLetter = recipe => recipe.title.trim().charAt(0).toUpperCase();
 
+function addRecipePhoto(recipe) {
+  const tile = element('div', '', 'bakery-atlas-photo');
+  tile.style.backgroundImage = 'url("decor/' + recipe.photoSheet + '")';
+  tile.style.backgroundPosition = recipe.photoX + '% ' + recipe.photoY + '%';
+  tile.setAttribute('role','img');
+  tile.setAttribute('aria-label',recipe.title);
+  return tile;
+}
 function renderBakery(container, items) {
   const sorted = [...items].sort((a, b) => a.title.localeCompare(b.title, 'en'));
   const availableLetters = new Set(sorted.map(recipeLetter));
@@ -227,7 +235,8 @@ function renderBakery(container, items) {
   for (const recipe of visible) {
     const card = element('button', '', 'collection-card');
     card.type = 'button';
-    {
+    if (recipe.photoSheet) card.append(addRecipePhoto(recipe));
+    else {
       const image = document.createElement('img');
       image.className = 'bakery-tile-photo';
       image.src = 'decor/' + (recipe.photo || 'recipe-whisk.webp');
@@ -363,7 +372,9 @@ function renderBakeryCard(item) {
   whisk.src = 'decor/recipe-whisk.webp';
   whisk.alt = '';
   whisk.className = 'bakery-whisk';
-  card.append(whisk, art, header, stats, columns);
+  card.append(whisk, art, header);
+  if (item.photoSheet) card.append(addRecipePhoto(item));
+  card.append(stats, columns);
   if (item.photoCredit) {
     const credit = element('a', 'Photo source');
     credit.href = item.photoCredit;
@@ -675,6 +686,7 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+
 
 
 
