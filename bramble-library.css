@@ -1,0 +1,69 @@
+.bramble-dashboard {
+  --paper:#f8f1ec;--surface:#fffafb;--rose:#f0dce1;--line:#e4cfd3;--text:#614852;--accent:#a7687c;
+  color:var(--text);background:var(--paper);display:grid;grid-template-columns:7rem minmax(0,1fr);
+  width:min(96%,71rem);max-width:none;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:1rem;
+}
+.bramble-dashboard a {color:var(--text)}
+.bramble-sidebar {display:flex;flex-direction:column;gap:.45rem;padding:.8rem .5rem;background:var(--rose)}
+.bramble-sidebar a {display:flex;align-items:center;gap:.4rem;padding:.45rem .35rem;border-radius:.45rem;font-size:.78rem}
+.bramble-sidebar a[aria-current] {background:var(--surface);font-weight:650}
+.bramble-sidebar a span {font-size:1.05rem}
+.bramble-dashboard-body {min-width:0;padding:clamp(.65rem,3vw,1.4rem)}
+.bramble-dashboard-head {display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:.5rem;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.bramble-dashboard-head h2 {font-size:clamp(1.6rem,4vw,2.75rem);margin:.1rem 0}
+.bramble-dashboard-head p {margin:0}
+.bramble-dashboard-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,16rem);gap:.95rem;align-items:start;margin-top:.75rem}
+.bramble-study h3,.bramble-todo h3 {margin:.15rem 0 .55rem}
+.bramble-search,.bramble-todo label {display:grid;gap:.2rem;font-size:.8rem}
+.bramble-search input,.bramble-todo input:not([type=checkbox]),.bramble-todo select {
+  background:var(--surface);border:1px solid var(--line);color:var(--text);font:inherit;border-radius:.45rem;padding:.4rem;min-width:0;width:100%;
+}
+.bramble-course-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.bramble-course-grid button {display:flex;flex-direction:column;gap:.28rem;padding:0 0 .55rem;min-width:0;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:.7rem;background:var(--surface);color:var(--text);box-shadow:0 3px 5px #55364619}
+.bramble-course-grid button[aria-pressed=true] {outline:2px solid var(--accent);outline-offset:1px}
+.bramble-course-grid :is(strong,small) {margin-inline:.45rem}
+.bramble-course-grid small {font-size:.72rem}
+.bramble-course-art {width:100%;aspect-ratio:1.9;background-color:#e3bdc6;background-size:cover;background-position:center}
+.bramble-course-art.biology {background-image:linear-gradient(#67445833,#67445844),url("decor/fawn-portrait.webp");background-position:50% 34%}
+.bramble-course-art.physics {background-image:linear-gradient(#67445824,#67445844),url("decor/fawn-laptop.webp");background-position:50% 49%}
+.bramble-course-art.reading {background-image:linear-gradient(#67445822,#67445833),url("decor/journal-cover.webp");background-position:50% 41%}
+.bramble-published,.bramble-todo {margin-top:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:.65rem;padding:.65rem .7rem}
+.bramble-todo {margin:0}
+.bramble-todo form {display:grid;gap:.35rem}
+.bramble-todo button {font-size:.78rem}
+.bramble-ring {display:grid;place-items:center;width:6.5rem;aspect-ratio:1;margin:.45rem auto .75rem;border-radius:50%;background:conic-gradient(var(--accent) var(--done,0%),var(--rose) var(--done,0%));box-shadow:0 0 0 3px var(--surface),0 0 0 4px var(--line)}
+.bramble-ring>div {width:78%;aspect-ratio:1;display:grid;align-content:center;text-align:center;background:var(--surface);border-radius:50%}
+.bramble-ring strong {font-size:1.25rem}
+.bramble-ring small,.bramble-local {font-size:.72rem}
+#bramble-tasks {display:grid;gap:.33rem;list-style:none;padding:0;margin:.6rem 0}
+#bramble-tasks li {display:flex;align-items:center;justify-content:space-between;gap:.25rem;background:var(--rose);border-radius:.35rem;padding:.35rem;font-size:.8rem;overflow-wrap:anywhere}
+#bramble-tasks label {display:flex;align-items:center;min-width:0}
+#bramble-tasks input {width:auto;margin:0;accent-color:var(--accent)}
+#bramble-tasks li button {padding:.1rem .35rem}
+#bramble-tasks input:checked+span {text-decoration:line-through}
+#bramble-clear-filter {margin-top:.4rem}
+.bramble-shelf-page {max-width:53rem}
+.bramble-shelf-heading {text-align:center}
+.bramble-shelf-heading h2 {font-size:clamp(2rem,6vw,3.8rem);margin:.45rem 0 .3rem}
+.bramble-shelf-scene {position:relative;isolation:isolate;overflow:hidden;border:1px solid #a67362;border-radius:.8rem;background:radial-gradient(ellipse at 19% 16%,#fff1ce 0%,#eac5a8 41%,#b97971 100%);min-height:16rem}
+.bramble-shelf-scene::after {content:"";position:absolute;z-index:-1;inset:77% 0 0;border-top:5px solid #d49c7f;background:linear-gradient(#bf8b6c 40%,#805444 42%,#6d443b);box-shadow:0 -5px 20px #7a4f4b38}
+.bramble-shelf-window {position:absolute;z-index:-1;left:8%;top:5%;width:18%;height:71%;border:5px solid #bb8879;border-radius:.3rem .3rem 0 0;background:linear-gradient(90deg,transparent 48%,#c99880 49% 53%,transparent 54%),linear-gradient(transparent 47%,#c99880 48% 52%,transparent 53%),linear-gradient(145deg,#fff5d8,#eed8b2);box-shadow:20px 10px 65px #fff7d4a6}
+.bramble-book-row {display:flex;align-items:end;gap:1.2rem;min-height:15rem;overflow-x:auto;padding:2.4rem clamp(.9rem,5vw,2.7rem) 2.1rem;scroll-snap-type:x proximity;perspective:750px;scrollbar-color:#ab7584 #e9c4b2}
+#bookshelf-list .bramble-book {position:relative;flex:0 0 8rem;min-height:10.5rem;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.4rem;padding:.8rem .55rem .7rem .8rem;text-align:left;white-space:normal;border:1px solid #87536a;border-left:5px solid #8d536a;border-radius:.15rem .35rem .35rem .15rem;background:#dba0b4;color:#432335;transform:rotateY(-10deg);box-shadow:.4rem .2rem 0 #fff0db,.55rem .35rem 0 #94666a,.7rem .8rem 10px #482e2d55;transition:transform .24s}
+#bookshelf-list .bramble-book:nth-of-type(3n+2) {background:#ead5af;border-color:#916b52;color:#49332c}
+#bookshelf-list .bramble-book:nth-of-type(3n+3) {background:#c6cdb3;border-color:#677357;color:#303a2d}
+#bookshelf-list .bramble-book:is(:hover,:focus-visible) {transform:translateY(-.45rem) rotateY(0)}
+.bramble-book-title {font:700 1.05rem/1.25 Georgia,serif}
+#bookshelf-list .bramble-book-rating {font-size:.72rem}
+.bramble-empty-books {display:flex;align-items:end;gap:.45rem;padding-left:.55rem;flex-shrink:0}
+.bramble-empty-books span {width:1.2rem;height:7.3rem;background:#98766b;border-left:4px solid #784e45;border-radius:.18rem;transform:skewY(-3deg);box-shadow:.15rem .15rem #f8e4ce88}
+.bramble-empty-books span:nth-child(2n) {background:#bc8494;height:8.3rem}
+.bramble-empty-books span:nth-child(3n) {background:#969e7c;height:6.5rem}
+.bramble-empty-label {background:#fff6eb;color:#553930;border-radius:.5rem;padding:.4rem .65rem;margin:0;flex-shrink:0}
+.bramble-shelf-controls {display:flex;justify-content:center;gap:.5rem;margin-top:.6rem}
+dialog.bramble-review[open] {border-left:.5rem double #bd91a1;animation:journal-open .32s ease-out}
+html[data-fawn-theme=dark] .bramble-dashboard {--paper:#332534;--surface:#462f43;--rose:#56384d;--line:#80596e;--text:#f6dce9;--accent:#e3a3c3}
+html[data-fawn-theme=dark] .bramble-dashboard a {color:var(--text)}
+@media(max-width:850px) {.bramble-dashboard-columns {grid-template-columns:minmax(0,1fr) minmax(10rem,13rem)}.bramble-course-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr))}}
+@media(max-width:650px) {.bramble-dashboard {grid-template-columns:1fr}.bramble-sidebar {flex-direction:row;flex-wrap:wrap}.bramble-dashboard-columns {grid-template-columns:1fr}.bramble-book-row {gap:.85rem}.bramble-empty-label {flex-shrink:1}}
+@media(prefers-reduced-motion:reduce) {#bookshelf-list .bramble-book {transition:none}dialog.bramble-review[open] {animation:none}}

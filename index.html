@@ -13,7 +13,7 @@
 <script src="moonbeam-recipes-added.js?v=1" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
 <script src="blog.js?v=house-rules-1" defer></script>
-<script src="room.js?v=reading-1" defer></script>
+<script src="room.js?v=bramble-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -403,6 +403,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=1" defer></script>
+<link rel="stylesheet" href="bramble-library.css?v=1">
+<script src="bramble-library.js?v=1" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -529,8 +531,22 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
 </section>
 <section hidden id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list"></div></section>
-<section hidden id="study" class="section" aria-labelledby="study-title"><div class="section-head"><h2 id="study-title">Study desk</h2><a href="#bramble-library">‹ Bramble Library</a><button type="button" data-owner-only hidden data-add="study">Add a study task</button></div><div id="study-list" class="collection"></div></section>
-<section hidden id="bookshelf" class="section" aria-labelledby="books-title"><div class="section-head"><h2 id="books-title">Bookshelf</h2><a href="#bramble-library">‹ Bramble Library</a><button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button></div><div id="bookshelf-list" class="collection"></div></section>
+<section hidden id="bookshelf" class="section bramble-shelf-page" aria-labelledby="books-title">
+  <header class="bramble-shelf-heading">
+    <a href="#bramble-library">‹ Study dashboard</a>
+    <h2 id="books-title">The Reading Hour</h2>
+    <p>Fawn’s bookshelf · Choose a book to open her review.</p>
+    <button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button>
+  </header>
+  <div class="bramble-shelf-scene">
+    <div class="bramble-shelf-window" aria-hidden="true"></div>
+    <div id="bookshelf-list" class="bramble-book-row"></div>
+  </div>
+  <div class="bramble-shelf-controls">
+    <button type="button" id="bramble-books-prev" aria-controls="bookshelf-list">‹ Back</button>
+    <button type="button" id="bramble-books-next" aria-controls="bookshelf-list">Next ›</button>
+  </div>
+</section>
 <section hidden id="profile" class="section profile" aria-labelledby="profile-title">
   <header class="profile-heading">
     <img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285">
@@ -720,28 +736,46 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </nav>
   </div>
 </section>
-<section hidden id="bramble-library" class="section woodland-page" aria-labelledby="bramble-library-title">
-  <header class="place-heading">
-    <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="89261437">Open phone · 89261437</button>
-    <h2 id="bramble-library-title">Bramble Library</h2>
-  </header>
-  <p>Choose a shelf to browse or take a seat at the study desk.</p>
-  <div class="bramble-room">
-    <a class="bramble-fixture" href="#bookshelf">
-      <span class="bramble-shelves" aria-hidden="true"><i></i><i></i><i></i></span>
-      <strong>Fawn’s bookshelf</strong>
-    </a>
-    <a class="bramble-fixture" href="#study">
-      <span class="bramble-desk" aria-hidden="true"><span>📖</span></span>
-      <strong>Study desk</strong>
-    </a>
-    <a class="bramble-fixture" href="#bookshelf">
-      <span class="bramble-shelves bramble-shelves-alt" aria-hidden="true"><i></i><i></i><i></i></span>
-      <strong>Book reviews</strong>
-    </a>
+<section hidden id="bramble-library" class="section bramble-dashboard" aria-labelledby="bramble-library-title">
+  <nav class="bramble-sidebar" aria-label="Bramble Library">
+    <a href="#woodland-directory">‹ Directory</a>
+    <a href="#bramble-library" aria-current="page"><span aria-hidden="true">⌂</span> Study desk</a>
+    <a href="#bookshelf"><span aria-hidden="true">▥</span> Bookshelf</a>
+    <a href="#journal"><span aria-hidden="true">✎</span> Journal</a>
+  </nav>
+  <div class="bramble-dashboard-body">
+    <header class="bramble-dashboard-head">
+      <div><p class="eyebrow">Bramble Library</p><h2 id="bramble-library-title">Study dashboard</h2></div>
+      <label class="bramble-search">Search tasks <input type="search" id="bramble-search" placeholder="Search your checklist"></label>
+    </header>
+    <div class="bramble-dashboard-columns">
+      <div class="bramble-study">
+        <h3>Study spaces</h3>
+        <div class="bramble-course-grid">
+          <button type="button" data-bramble-course="Biology" aria-pressed="false"><span class="bramble-course-art biology" aria-hidden="true"></span><strong>Biology</strong><small data-course-count="Biology"></small></button>
+          <button type="button" data-bramble-course="Physics" aria-pressed="false"><span class="bramble-course-art physics" aria-hidden="true"></span><strong>Physics</strong><small data-course-count="Physics"></small></button>
+          <button type="button" data-bramble-course="Reading &amp; notes" aria-pressed="false"><span class="bramble-course-art reading" aria-hidden="true"></span><strong>Reading &amp; notes</strong><small data-course-count="Reading &amp; notes"></small></button>
+        </div>
+        <section class="bramble-published" aria-labelledby="bramble-fawn-tasks">
+          <h3 id="bramble-fawn-tasks">Fawn’s study notes</h3>
+          <button type="button" data-owner-only hidden data-add="study">Add a study task</button>
+          <div id="study-list" class="collection"></div>
+        </section>
+      </div>
+      <aside class="bramble-todo" aria-labelledby="bramble-todo-title">
+        <h3 id="bramble-todo-title">To-do</h3>
+        <div class="bramble-ring" id="bramble-progress"><div><strong id="bramble-percent">0%</strong><small id="bramble-progress-count">0 of 0 complete</small></div></div>
+        <form id="bramble-task-form">
+          <label>New task <input name="title" maxlength="100" required placeholder="Review cell diagrams"></label>
+          <label>Study space <select name="course"><option>Biology</option><option>Physics</option><option>Reading &amp; notes</option></select></label>
+          <button type="submit">Add task</button>
+        </form>
+        <button type="button" id="bramble-clear-filter" hidden>Show all tasks</button>
+        <ul id="bramble-tasks"></ul>
+        <p class="bramble-local" id="bramble-task-status" role="status">Your checklist stays in this browser.</p>
+      </aside>
+    </div>
   </div>
-  <p class="bramble-desk-note">From the return desk · Please check for sleeping mice before closing a borrowed book.</p>
 </section>
 <section hidden id="petal-post" class="section woodland-page" aria-labelledby="petal-post-title">
   <header class="place-heading">
@@ -1100,6 +1134,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 </dialog>
 </body>
 </html>
+
 
 
 

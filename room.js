@@ -4,7 +4,8 @@ const byId = id => document.getElementById(id);
 const pages = [...document.querySelectorAll('main > section')];
 
 function showPage(focus = false) {
-  const requested = location.hash.slice(1);
+  const route = location.hash.slice(1);
+  const requested = route === 'study' ? 'bramble-library' : route;
   const active = pages.find(page => page.id === requested) ?? pages[0];
   pages.forEach(page => { page.hidden = page !== active; });
   for (const link of document.querySelectorAll('.masthead nav a')) {
@@ -274,7 +275,12 @@ function renderCollection(key) {
     return;
   }
   if (!items.length) {
-    container.append(element('p', config.empty));
+    if (key === 'bookshelf') {
+      const display = element('div', '', 'bramble-empty-books');
+      display.setAttribute('aria-hidden','true');
+      for (let i = 0; i < 5; i++) display.append(element('span',''));
+      container.append(display, element('p', 'Fawn hasn’t shelved a review yet.', 'bramble-empty-label'));
+    } else container.append(element('p', config.empty));
     return;
   }
   for (const item of items) {
@@ -284,7 +290,10 @@ function renderCollection(key) {
       study: item.finished ? 'Complete' : item.subject || 'To study',
       bookshelf: [item.author, item.rating ? item.rating + '/5 stars' : 'Unrated'].filter(Boolean).join(' · ')
     }[key];
-    button.append(element('span', item.title), element('small', detail));
+    if (key === 'bookshelf') {
+      button.classList.add('bramble-book');
+      button.append(element('span', item.title, 'bramble-book-title'), element('small', detail, 'bramble-book-rating'));
+    } else button.append(element('span', item.title), element('small', detail));
     button.addEventListener('click', () => openCollection(key, item));
     container.append(button);
   }
@@ -364,6 +373,7 @@ function renderBakeryCard(item) {
 }
 
 function openCollection(key, item, selectedDate) {
+  collectionDialog.classList.toggle('bramble-review', key === 'bookshelf');
   currentCollection = key;
   currentId = item?.id;
   const config = collections[key];
@@ -665,6 +675,7 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+
 
 
 
