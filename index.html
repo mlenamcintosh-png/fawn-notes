@@ -11,9 +11,10 @@
 <script src="mood-log.js?v=1" defer></script>
 <script src="bakery-recipes.js?v=2" defer></script>
 <script src="moonbeam-recipes-added.js?v=2" defer></script>
+<script src="audited-recipe-photos.js?v=1" defer></script>
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
-<script src="room.js?v=bramble-2" defer></script>
+<script src="room.js?v=verified-photos-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -431,6 +432,20 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   .bramble-course-grid strong { font-family: var(--fawn-display); }
   .woodland-id-signature, .resident-signature { font-family: "Pinyon Script", "Segoe Script", cursive; }
 </style>
+<style>
+  .scrapbook-banner { position:relative; padding-block:1.5rem; }
+  .scrapbook-banner::before,.scrapbook-banner::after {
+    content:""; position:absolute; inset-inline:0; height:15px; background:#fff;
+    mask:url("decor/header-lace.webp") repeat-x center top / auto 15px;
+    pointer-events:none;
+  }
+  .scrapbook-banner::before { top:0; }
+  .scrapbook-banner::after { bottom:0; transform:rotate(180deg); }
+  #home .scrapbook-banner #welcome { color:#a64573; font:700 clamp(1.65rem,5vw,3.2rem)/1.05 var(--fawn-display); letter-spacing:.015em; }
+  html[data-fawn-theme="dark"] #home .scrapbook-banner #welcome { color:#a64573; }
+  .scrapbook-room-link .home-bedroom-photo { height:auto; aspect-ratio:1; object-fit:cover; }
+  #recipes .bakery-list .collection-card .recipe-atlas-missing { height:100%; min-height:0; background:#f9dfeb; border-radius:.65rem; display:grid; place-items:center; color:#8c4b68; }
+</style>
 </head>
 <body>
 <header class="masthead">
@@ -455,7 +470,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section id="home" class="scrapbook" aria-labelledby="welcome">
   <div class="scrapbook-banner">
     <img src="decor/bow.webp" width="288" height="285" alt="">
-    <div><h1 id="welcome">Fawn <em>Notes</em></h1><p>Little things worth keeping.</p></div>
+    <div><h1 id="welcome">Fawn Notes</h1><p>Little things worth keeping.</p></div>
     <img src="decor/bow.webp" width="288" height="285" alt="">
   </div>
   <div class="scrapbook-grid">
@@ -482,7 +497,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="scrapbook-column">
       <section class="scrapbook-card scrapbook-room">
         <h2>The bedroom</h2>
-        <a class="scrapbook-room-link" href="#bedroom"><span class="blank-bedroom" style="width:100%" aria-hidden="true"></span><span>Enter the bedroom</span></a>
+        <a class="scrapbook-room-link" href="#bedroom"><img class="home-bedroom-photo" src="decor/home-bedroom-fawn.webp" width="620" height="620" alt="Sleepy fawn with little blue stars and hearts"><span>Enter the bedroom</span></a>
       </section>
       <section class="scrapbook-card scrapbook-links">
         <h2>Other corners</h2>
@@ -1106,12 +1121,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <div class="welcome-ribbon" aria-hidden="true"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"></div>
   <div class="welcome-paper">
     <div class="welcome-seal" aria-hidden="true">♡</div>
-    <p class="welcome-kicker">You’re invited to</p>
+    <p class="welcome-kicker">You’re invited to <span aria-hidden="true">₍ᐢ. .ᐢ₎</span></p>
     <h2 id="welcome-title">Fawn Notes</h2>
-    <div class="welcome-divider" aria-hidden="true">♡</div>
+    <div class="welcome-divider" aria-hidden="true">୨୧  (˶ᵔ ᵕ ᵔ˶)  ୨୧</div>
     <div class="welcome-copy">
       <p>Hi, I’m Fawn! I made this little corner for the books I get a bit too attached to, the recipes I want to make again, and the thoughts I’d usually scribble in the back of a notebook.</p>
-      <p class="welcome-signature">With love, Fawn ♡</p>
+      <p class="welcome-signature">With love, Fawn <span aria-hidden="true">૮꒰ ˶• ༝ •˶꒱ა ♡</span></p>
     </div>
     <form method="dialog">
       <div class="actions welcome-actions"><button class="primary" type="submit" autofocus>Come on in ♡</button><button id="welcome-terms" type="button">Terms</button></div>
@@ -1241,6 +1256,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 </aside>
 </body>
 </html>
+
 
 
 

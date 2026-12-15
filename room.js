@@ -237,14 +237,9 @@ function renderBakery(container, items) {
     card.type = 'button';
     if (recipe.photoSheet) card.append(addRecipePhoto(recipe));
     else {
-      const image = document.createElement('img');
-      image.className = 'bakery-tile-photo';
-      image.src = 'decor/' + (recipe.photo || 'recipe-whisk.webp');
-      image.alt = '';
-      image.width = 480;
-      image.height = 360;
-      image.loading = 'lazy';
-      card.append(image);
+      const cover = element('div', '♡', 'recipe-atlas-missing');
+      cover.setAttribute('aria-hidden', 'true');
+      card.append(cover);
     }
     card.append(element('span', recipe.title));
     card.addEventListener('click', () => openCollection('recipes', recipe));
@@ -693,6 +688,7 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+
 
 
 
