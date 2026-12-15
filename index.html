@@ -395,7 +395,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
-<script src="rescue-clinic.js?v=3" defer></script>
+<script src="rescue-clinic.js?v=4" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=2" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
@@ -407,6 +407,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="bramble-library.css?v=2">
 <script src="bramble-library.js?v=2" defer></script>
 <link rel="stylesheet" href="resident-gazette.css?v=1">
+<link rel="stylesheet" href="juniper-clinic.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
@@ -707,8 +708,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <a href="#woodland-directory">‹ Woodland directory</a>
     <button type="button" data-dial-contact="82431976">Open phone · 82431976</button>
   </div>
-  <h2 id="animal-rescue-title">Woodland Animal Rescue</h2>
-  <p>Check in a patient, read their chart, and choose a care plan. These are fictional animal cases.</p>
+  <h2 id="animal-rescue-title">Juniper’s Clinic</h2>
+  <p>Review the daily roster and work each fictional case from intake through disposition.</p>
   <p id="rescue-shift" class="clinic-shift"></p>
   <div class="rescue-board">
     <div class="rescue-sign"><span aria-hidden="true">✚</span> Juniper’s clinic</div>
@@ -718,14 +719,17 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <article id="rescue-chart" class="rescue-chart rescue-workstation" aria-labelledby="rescue-patient-name" hidden>
     <header><h3 id="rescue-patient-name" tabindex="-1"></h3><p id="rescue-patient-reason"></p></header>
     <div class="rescue-case-layout">
-      <div class="rescue-case-scene" aria-label="Illustrated animal exam room">
-        <span id="rescue-bed-label"></span>
-        <div class="rescue-exam-table"><span id="rescue-ward" aria-hidden="true"></span></div>
+      <div>
+        <figure class="juniper-office" aria-label="Juniper’s exam room">
+          <figcaption id="rescue-bed-label"></figcaption>
+          <img id="rescue-ward" alt="">
+        </figure>
         <dl id="rescue-chart-summary"></dl>
       </div>
       <div class="rescue-case-events">
         <nav id="rescue-workstations" aria-label="Clinic workstation"></nav>
         <h4 id="rescue-tab-title"></h4>
+        <p id="rescue-timer" role="timer" hidden></p>
         <p id="rescue-result" role="status" tabindex="-1"></p>
         <div id="rescue-actions" class="clinic-actions"></div>
         <details><summary>Case activity</summary><ol id="rescue-case-log"></ol></details>
@@ -1256,6 +1260,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 </aside>
 </body>
 </html>
+
 
 
 
