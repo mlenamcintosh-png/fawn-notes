@@ -21,10 +21,6 @@ phoneUnlock.addEventListener('click', () => setPhoneLocked(false));
 document.getElementById('fawn-lock').addEventListener('click', () => setPhoneLocked(true));
 phoneKey.addEventListener('click', () => setPhoneLocked(phoneLock.hidden));
 document.getElementById('fawn-settings-app').addEventListener('click', () => document.getElementById('settings-button').click());
-document.getElementById('fawn-music-app').addEventListener('click', () => {
-  const radioButton = document.getElementById('radio');
-  if (radioButton.getAttribute('aria-pressed') !== 'true') radioButton.click();
-});
 updatePhoneClock();
 setInterval(updatePhoneClock, 1000);
 
@@ -88,8 +84,8 @@ const woodlandJobs = {
     ['The jam jar is open', 'We have raspberry jam left over from the morning bake. Could you check the Little Lantern Jam Cookies card for the next batch?']
   ]],
   vet: ['Vet', 'Woodland Animal Rescue', '#animal-rescue', [
-    ['Pip is waiting for a check-in', 'Hi, Juniper here! A duckling named Pip is waiting in the clinic. Could you open his chart and help him settle?'],
-    ['A quiet cubby for Bramble', 'Bramble has had a fright. Could you help get her cubby ready while I check in with Posy’s family?']
+    ['Today’s patient check-in', 'Hi, Juniper here! The daily roster is up. Could you check in the first patient and look over their chart?'],
+    ['Help with the afternoon charts', 'Could you review any waiting charts and help the patients who are ready to go home?']
   ]],
   designer: ['Designer', 'Thimble & Bow Tailors', '#thimble-and-bow', [
     ['A cape fitting this afternoon', 'Could you take a look at the blush cape in our window? We’re getting it ready for its first fitting.'],
@@ -632,5 +628,6 @@ document.getElementById('fawn-gallery-app').addEventListener('click', () => {
   gallery.showModal();
 });
 galleryBack.addEventListener('click', () => showGalleryAlbums(lastAlbumButton));
+
 
 

@@ -388,7 +388,7 @@ async function fetchWallet(action = 'read', reference = '', cents = 0) {
     const extra = await counter('read');
     if (version !== sessionVersion) return;
     if (!extra.error) {
-      displayText('resident-card-pin','Play PIN · ' + extra.data.pin);
+      displayText('resident-card-pin','PIN · ' + extra.data.pin);
       showCash(extra.data.cash);
     }
     walletStatus.textContent = {read:'',deposit:'Daily deposit collected.',transfer:'Transfer sent.',buy:'Paid. Clover has packed your order.'}[action];
@@ -423,7 +423,7 @@ const atmStatus = byId('clover-atm-status');
 let bankAction = 'atm_balance';
 const shopItems = new Map(window.woodlandCatalog.map(product => [product.id,product]));
 function moneyCents(value) { return Math.round(Number(value) * 100); }
-function showCash(amount) { displayText('resident-cash', money.format(amount/100) + ' in play cash'); }
+function showCash(amount) { displayText('resident-cash', money.format(amount/100) + ' in cash'); }
 function chooseBankAction(action) {
   bankAction = action;
   atm.elements.amount.required = action !== 'atm_balance';
@@ -466,7 +466,7 @@ function needResident(message) {
   }
   if (!resident) {
     openSpace();
-    status.textContent = 'Save a Resident ID first to get your play card.';
+    status.textContent = 'Save a Resident ID first to get your Woodland card.';
     return true;
   }
   return false;
@@ -600,7 +600,7 @@ editId.addEventListener('click', () => {
 byId('resident-show-pin').addEventListener('click', event => {
   const pin = byId('resident-card-pin');
   pin.hidden = !pin.hidden;
-  event.currentTarget.textContent = pin.hidden ? 'Show play PIN' : 'Hide play PIN';
+  event.currentTarget.textContent = pin.hidden ? 'Show PIN' : 'Hide PIN';
 });
 async function loadCloset() {
   const version = sessionVersion;

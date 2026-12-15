@@ -10,9 +10,10 @@
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
 <script src="mood-log.js?v=1" defer></script>
 <script src="bakery-recipes.js?v=2" defer></script>
+<script src="moonbeam-recipes-added.js?v=1" defer></script>
 <script src="published.js?v=moonbeam-1" defer></script>
 <script src="blog.js?v=house-rules-1" defer></script>
-<script src="room.js?v=blank-bedroom-1" defer></script>
+<script src="room.js?v=reading-1" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -393,13 +394,15 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
-<script src="rescue-clinic.js?v=1" defer></script>
+<script src="rescue-clinic.js?v=2" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=2" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
-<script type="module" src="my-space.js?v=4"></script>
+<script type="module" src="my-space.js?v=5"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
+<link rel="stylesheet" href="reading-room.css?v=1">
+<script src="reading-room.js?v=1" defer></script>
 </head>
 <body>
 <header class="masthead">
@@ -463,8 +466,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
 </section>
 <section hidden id="journal" class="journal" aria-labelledby="journal-title">
-<div class="section-head"><h2 id="journal-title">From the journal</h2><div id="filters" class="filters" aria-label="Filter journal"></div></div>
-<div id="entries" class="entries"></div>
+  <h2 id="journal-title">Fawn’s journal</h2>
+  <div class="journal-book" id="journal-book">
+    <button type="button" id="journal-open" class="journal-cover" aria-controls="journal-pages" aria-expanded="false">
+      <img src="decor/journal-cover.webp" alt="" width="620" height="888">
+      <span>Open journal</span>
+    </button>
+    <div id="journal-pages" class="journal-pages" hidden>
+      <div class="section-head"><h3>Journal entries</h3><button type="button" id="journal-close">Close journal</button></div>
+      <div id="filters" class="filters" aria-label="Filter journal"></div>
+      <div id="entries" class="entries"></div>
+    </div>
+  </div>
 </section>
 <section hidden id="bedroom" class="room section" aria-labelledby="room-title">
   <h2 id="room-title">Fawn’s bedroom</h2>
@@ -570,7 +583,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
               <div class="fawn-app-group fawn-widget-leading">
                 <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/cupcake-widget.webp" alt="Cupcake with a pink bow" width="230" height="230"></div>
                 <div class="fawn-app-cluster"><button type="button" id="fawn-settings-app"><img class="phone-app-picture" src="decor/app-swirl.webp" alt="" width="220" height="220">Settings</button>
-                  <a href="#bedroom" id="fawn-music-app"><img class="phone-app-picture" src="decor/app-jelly.webp" alt="" width="220" height="220">Music</a>
+                  <button type="button" id="fawn-music-app"><img class="phone-app-picture" src="decor/app-jelly.webp" alt="" width="220" height="220">Music</button>
                   <a href="#bramble-library"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Study</a>
                   <a href="#recipes"><img class="phone-app-picture" src="decor/app-cake.webp" alt="" width="220" height="220">Recipes</a></div>
               </div>
@@ -625,27 +638,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" data-dial-contact="82431976">Open phone · 82431976</button>
   </div>
   <h2 id="animal-rescue-title">Woodland Animal Rescue</h2>
-  <p>Tap an animal to open their chart and help Juniper care for them.</p>
+  <p>Check in a patient, read their chart, and choose a care plan. These are fictional animal cases.</p>
+  <p id="rescue-shift" class="clinic-shift"></p>
   <div class="rescue-board">
     <div class="rescue-sign"><span aria-hidden="true">✚</span> Juniper’s clinic</div>
-    <div class="rescue-patients">
-      <button type="button" class="rescue-patient" data-patient="duck" aria-controls="rescue-chart" aria-pressed="false">
-        <span class="rescue-bunk" aria-hidden="true">🐥</span><strong>Pip</strong><small>Waiting for care</small>
-      </button>
-      <button type="button" class="rescue-patient" data-patient="hedgehog" aria-controls="rescue-chart" aria-pressed="false">
-        <span class="rescue-bunk" aria-hidden="true">🦔</span><strong>Bramble</strong><small>Waiting for care</small>
-      </button>
-      <button type="button" class="rescue-patient" data-patient="rabbit" aria-controls="rescue-chart" aria-pressed="false">
-        <span class="rescue-bunk" aria-hidden="true">🐇</span><strong>Posy</strong><small>Waiting for care</small>
-      </button>
-    </div>
+    <div class="rescue-patients" id="rescue-roster"></div>
   </div>
   <p id="rescue-count" role="status"></p>
   <article id="rescue-chart" class="rescue-chart" aria-labelledby="rescue-patient-name" hidden>
     <h3 id="rescue-patient-name" tabindex="-1"></h3>
     <p id="rescue-patient-reason"></p>
     <p id="rescue-result" role="status" tabindex="-1"></p>
-    <button type="button" id="rescue-action" class="primary"></button>
+    <div id="rescue-actions" class="clinic-actions"></div>
   </article>
 </section>
 <section hidden id="fairy-magazine" class="section woodland-page fairy-desk" aria-labelledby="fairy-magazine-title">
@@ -656,6 +660,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <h2 id="fairy-magazine-title">The Dewdrop Dispatch</h2>
       <div><span>Pink Clover Woods</span><span>December edition</span><span>One violet petal</span></div>
     </header>
+    <section class="dispatch-page" data-dispatch-page>
     <h3 class="dewdrop-headline">The Picnic Tin Mystery</h3>
     <p class="dewdrop-deck">Who slipped an extra biscuit into Fawn’s coat?</p>
     <article class="dewdrop-columns">
@@ -681,7 +686,18 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <article><h4>From Bramble Library</h4><p>Return borrowed books before the first lantern is lit. Pressed leaves make lovely bookmarks.</p></article>
       <article><h4>Moonbeam Bakery</h4><p>Fresh shortbread at the counter. The baker’s mouse has already checked the first tray.</p></article>
     </div>
-  </div>
+    </section>
+    <section class="dispatch-page dispatch-town" data-dispatch-page hidden>
+      <h3>Town desk · What you can do today</h3>
+      <div class="dispatch-town-grid">
+        <article><h4>Today’s clinic roster</h4><p id="dispatch-clinic-tip">Juniper is checking in today’s patients.</p><a href="#animal-rescue">Go to Juniper’s clinic</a></article>
+        <article><h4>Before you shop</h4><p>Pay directly by Woodland card at Clover Corner, or withdraw cash at the bank first. Bring the card number and PIN from your private My Space card for the ATM.</p><a href="#clover-bank">Visit the bank</a> · <a href="#clover-corner">Browse the aisles</a></article>
+        <article><h4>Moonbeam’s recipe counter</h4><p>Search by recipe or ingredient. Try “coconut” to find tea cake, macaroons, pudding and ice pops in the updated recipe book.</p><a href="#recipes">Open the Recipe Book</a></article>
+        <article><h4>Plan a town shift</h4><p>Choose an occupation in the directory for work mail. Check Firefly Weather before planning a trip into town. Its forecast is for Bridgetown, Barbados.</p><a href="#woodland-directory">Pick an occupation</a> · <a href="#firefly-weather">Read the forecast</a></article>
+        <article><h4>Sending a note?</h4><p>Use a Resident ID for a letter and a shared Woodland number for a text. Both are in your signed-in My Space.</p><a href="#petal-post">Visit Petal Post</a></article>
+      </div>
+    </section>
+    <section class="dispatch-page" data-dispatch-page hidden>
     <section class="fairy-proof" aria-labelledby="fairy-proof-title">
       <h3 id="fairy-proof-title">Editor’s desk</h3>
       <p>A moth nibbled the proof. Pick the right wording for each line before it goes to print.</p>
@@ -696,6 +712,13 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       </form>
       <p id="fairy-print-status" role="status"></p>
     </section>
+    </section>
+    <nav class="dispatch-controls" aria-label="Newspaper pages">
+      <button type="button" id="dispatch-prev">‹ Previous</button>
+      <span id="dispatch-page-number" role="status"></span>
+      <button type="button" id="dispatch-next">Next ›</button>
+    </nav>
+  </div>
 </section>
 <section hidden id="bramble-library" class="section woodland-page" aria-labelledby="bramble-library-title">
   <header class="place-heading">
@@ -806,7 +829,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="clover-bank" class="section woodland-page" aria-labelledby="clover-bank-title">
   <a href="#woodland-directory">‹ Woodland directory</a>
   <h2 id="clover-bank-title">Pink Clover Bank</h2>
-  <div class="petal-counter"><span aria-hidden="true">♧</span><div><h3>Hazel, bank teller</h3><p>Withdraw play money to your cash wallet or deposit your cash back into the bank.</p><button type="button" id="clover-teller">Talk to Hazel</button></div></div>
+  <div class="petal-counter"><span aria-hidden="true">♧</span><div><h3>Hazel, bank teller</h3><p>Withdraw cash to your cash wallet or deposit your cash back into the bank.</p><button type="button" id="clover-teller">Talk to Hazel</button></div></div>
   <form id="clover-atm-form">
     <div class="clover-atm">
       <img src="decor/clover-atm.webp" alt="" width="680" height="892">
@@ -822,7 +845,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <div class="clover-atm-pad" id="clover-atm-pad" aria-label="Woodland PIN keypad"></div>
     </div>
     <fieldset><legend>Woodland card details</legend>
-      <label>Play card number <input name="card" required maxlength="32" autocomplete="off" placeholder="WC-…"></label>
+      <label>Woodland card number <input name="card" required maxlength="32" autocomplete="off" placeholder="WC-…"></label>
       <label>Woodland PIN <input name="pin" type="password" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
       <label>Amount <input name="amount" type="number" min=".01" max="1000" step=".01"></label>
       <button type="submit" id="clover-atm-confirm">Check balance</button>
@@ -877,7 +900,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             <div class="resident-credit-card" id="resident-credit-card" hidden>
               <strong>Pink Clover Credit</strong>
               <p id="resident-card-number"></p>
-              <button type="button" id="resident-show-pin">Show play PIN</button><p id="resident-card-pin" hidden></p>
+              <button type="button" id="resident-show-pin">Show PIN</button><p id="resident-card-pin" hidden></p>
             </div>
       </section>
       <div id="resident-tools" hidden>
@@ -888,14 +911,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           <button type="button" id="resident-messages-app" aria-controls="resident-messages" aria-expanded="false">✉ Messages</button>
           <section class="resident-wallet" id="resident-wallet" hidden aria-labelledby="resident-wallet-title">
             <h4 id="resident-wallet-title">Woodland Wallet</h4>
-            <p>Play money for Pink Clover Woods.</p>
+            
             <p id="resident-balance"></p>
             <p id="resident-wallet-status" role="status"></p>
             <button type="button" id="resident-deposit" disabled>Collect today’s $10 deposit</button>
             <form id="resident-transfer">
               <label>Send to Resident ID <input name="address" pattern="[Pp][Cc][Ww]-[0-9]{8}" placeholder="PCW-00000001" required></label>
               <label>Amount <input name="amount" type="number" min=".01" max="100" step=".01" required></label>
-              <button type="submit" disabled>Transfer play money</button>
+              <button type="submit" disabled>Transfer money</button>
             </form>
             <h5>Recent activity</h5>
             <ul id="resident-wallet-history"></ul>
@@ -959,7 +982,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <p id="welcome-storage-message" class="settings-hint" role="status">This preference is saved in this browser.</p>
     <label class="preference"><input id="large-text" type="checkbox"> Larger text</label>
     <label class="preference"><input id="quiet-patterns" type="checkbox"> Softer patterns</label>
-    <label>Radio volume <input id="radio-volume" type="range" min="0" max="100" value="45"></label>
+    <label>Appearance <select id="fawn-appearance"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Music volume <input id="radio-volume" type="range" min="0" max="100" value="45"></label>
     <div class="actions"><button class="primary">Done</button><button id="settings-terms" type="button">Terms</button></div>
   </form>
 </dialog>
@@ -971,7 +995,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <li><strong>Keep it respectful.</strong> No cursing, harassment, threats, hate speech, bullying, impersonation, spam, or unwanted repeated contact.</li>
     <li><strong>Protect people’s privacy.</strong> No doxxing or sharing someone else’s real name, address, contact information, or private messages without permission. Use fictional character details. Keep your sign-in link private.</li>
     <li><strong>Keep uploads appropriate.</strong> No crude, sexually explicit, or graphic images. Upload only animal portraits and other material you have permission to share in the features that allow uploads.</li>
-    <li><strong>Play money only.</strong> The bank, cards, cash, and purchases are fictional. Enter only your Woodland card and PIN in the ATM and never use real financial details.</li>
+    <li><strong>Fictional currency.</strong> All currency, cards, balances, and transactions on Fawn Notes are fictional. They have no real-world value and cannot be used outside the site. Never enter real financial details.</li>
     <li><strong>Accounts and moderation.</strong> Banned conduct can lead to account restrictions or removal. Use the blog for personal enjoyment and respect the creators of the material shared here.</li>
     <li><strong>What the site stores.</strong> Supabase handles email sign-in and stores resident cards, messages, and game activity. Message recipients can read what you send them. This browser remembers your acceptance and local preferences.</li>
   </ul>
@@ -1030,7 +1054,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=12" defer></script>
+<script src="profile-phone.js?v=13" defer></script>
 <script>
 (() => {
   const form = document.getElementById('fairy-proof-form');
@@ -1063,8 +1087,20 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </form>
   <p id="space-auth-status" role="status"></p>
 </dialog>
+<dialog id="fawn-music-player" class="fawn-player" aria-labelledby="fawn-player-title">
+  <form method="dialog" class="close"><button aria-label="Close music player">×</button></form>
+  <header class="player-cover"><img src="decor/bow.webp" alt="" width="61" height="60"><div><h2 id="fawn-player-title">Fawn’s Music</h2><p>Pink Clover Sessions</p></div></header>
+  <div id="player-track-list" class="player-track-list" aria-label="Tracks"></div>
+  <div class="player-now">
+    <strong id="player-track-name"></strong>
+    <div class="player-seek"><input id="player-position" type="range" min="0" max="60" value="0" step=".1" aria-label="Track position"><output id="player-time"></output></div>
+    <div class="player-transport"><button type="button" id="player-prev" aria-label="Previous track">‹</button><button type="button" id="player-play" class="primary">Play</button><button type="button" id="player-next" aria-label="Next track">›</button></div>
+    <p id="player-feedback" role="status"></p>
+  </div>
+</dialog>
 </body>
 </html>
+
 
 
 

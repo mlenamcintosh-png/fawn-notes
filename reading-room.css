@@ -1,0 +1,51 @@
+html body .masthead nav #settings-button {background:#fae2ef;border:0;border-radius:999px;color:#713952;padding:.26rem .62rem;text-decoration:none;line-height:inherit}
+html body .masthead nav #settings-button:hover {background:#f3c9df}
+#journal {width:min(93%,57rem);margin:2.5rem auto}
+#journal>h2 {text-align:center}
+.journal-book {perspective:1200px}
+.journal-cover {display:block;position:relative;width:min(100%,17rem);margin:auto;padding:0;border:0;border-radius:.65rem;background:#edd1d9;box-shadow:.35rem .5rem #a5798a66;animation:journal-shut .35s ease-out}
+.journal-cover img {display:block;width:100%;height:auto;border-radius:inherit}
+.journal-cover span {position:absolute;left:50%;bottom:.65rem;transform:translateX(-50%);background:#fff6fb;padding:.3rem .7rem;border:1px solid #d298b5;border-radius:999px;white-space:nowrap;color:#633348}
+.journal-pages {min-height:23rem;padding:clamp(.75rem,4vw,2.5rem);border:1px solid #cba3b0;border-left:.45rem solid #b88a98;border-radius:.45rem;background:#fffdfb url("decor/journal-paper.webp") center/100% 100% no-repeat;color:#523443;box-shadow:.3rem .4rem #a5798a55;transform-origin:left center;animation:journal-open .38s ease-out}
+.journal-pages .section-head {flex-wrap:wrap}
+.journal-pages .entry {background:#fff9fcf3}
+#reader article {background:#fffdfb url("decor/journal-paper.webp") center/100% 100% no-repeat;padding:clamp(1rem,4vw,2rem);color:#533749}
+@keyframes journal-open {from {transform:rotateY(-26deg);opacity:.35} to {transform:rotateY(0);opacity:1}}
+@keyframes journal-shut {from {transform:rotateY(24deg);opacity:.4} to {transform:rotateY(0);opacity:1}}
+.clinic-shift {font-size:.88rem;color:#75425b}
+.clinic-actions {display:flex;flex-wrap:wrap;gap:.45rem}
+.clinic-actions button {font-size:.9rem}
+.dispatch-controls {display:flex;justify-content:space-between;align-items:center;gap:.3rem;border-top:2px solid #a97089;margin-top:.75rem;padding-top:.65rem}
+.dispatch-controls button {font-size:.88rem}
+.dispatch-controls button:disabled {opacity:.45}
+.dispatch-town-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.65rem}
+.dispatch-town-grid article {border:1px solid #bc859b;background:#fcecf3;padding:.6rem}
+.fawn-player {width:min(93vw,31rem);border:1px solid #cc8baa;border-radius:1rem;background:#ffe7f3;color:#55223c;padding:1rem}
+.player-cover {display:flex;gap:.7rem;align-items:center;padding:.7rem;border-radius:.65rem;background:linear-gradient(130deg,#ee9ec2,#f8d2e8)}
+.player-cover img {width:3.4rem;height:auto}
+.player-cover h2,.player-cover p {margin:.15rem 0}
+.player-track-list {display:grid;gap:.35rem;margin:.7rem 0}
+.player-track-list button {text-align:left;background:#fff4fa;color:#59243e}
+.player-track-list button[aria-pressed="true"] {background:#eab3cc;border-color:#b76e94}
+.player-now {display:grid;gap:.45rem;padding:.65rem;border:1px solid #d191b0;border-radius:.65rem;background:#ffeff8}
+.player-seek {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:center}
+.player-seek input {min-width:0;width:100%;margin:0;accent-color:#9b486f}
+.player-seek output {font:.78rem system-ui}
+.player-transport {display:flex;align-items:center;justify-content:center;gap:.55rem}
+#player-feedback:empty {display:none}
+html[data-fawn-theme="dark"] {color-scheme:dark;--ink:#f7ddeb;--muted:#dfbecf;--rose:#e9a4c7;--line:#784a64}
+html[data-fawn-theme="dark"] body {background:#241722;color:#f4dce9}
+html[data-fawn-theme="dark"] :is(.masthead,main>.section,.scrapbook-card,.scrapbook-header,.profile-notes,.resident-panel,.resident-phone,.resident-wallet,.room,dialog,.woodland-page-note,.woodland-job-picker,.fawn-inbox,.fawn-dialer,.entry) {background:#352434;color:#f4dce9;border-color:#835672}
+html[data-fawn-theme="dark"] :is(.masthead a,.masthead button,.section a,.scrapbook-card a,dialog a) {color:#f9b8db}
+html[data-fawn-theme="dark"] .masthead nav a,
+html[data-fawn-theme="dark"] body .masthead nav #settings-button {background:#553550;color:#f9d2e8}
+html[data-fawn-theme="dark"] .masthead nav a[aria-current="page"] {background:#7b496a}
+html[data-fawn-theme="dark"] :is(input,textarea,select) {background:#281e29;color:#f7ddeb;border-color:#a17491}
+html[data-fawn-theme="dark"] :is(.woodland-page-list a,.shop-product,.rescue-chart,.rescue-patient,.petal-counter,.firefly-card,.tailor-window,.bakery-index,.resident-message) {background:#462d43;color:#f9e3f0;border-color:#8e5d78}
+html[data-fawn-theme="dark"] #recipes .bakery-list .collection-card {background:#462d43;color:#f9e3f0;border-color:#8e5d78}
+html[data-fawn-theme="dark"] :is(.clinic-shift,#rescue-count,.rescue-patient small,.bramble-desk-note) {color:#f2bad9}
+html[data-fawn-theme="dark"] :is(.dewdrop-paper,.journal-pages,.fawn-player,.resident-id-card,.resident-credit-card,.bakery-dialog) {color:#55223c}
+html[data-fawn-theme="dark"] .dewdrop-paper a {color:#703656}
+html[data-fawn-theme="dark"] .fawn-player {background:#ffe7f3}
+html[data-fawn-theme="dark"] .journal-pages .entry {background:#fff9fcf3;color:#523443}
+@media(prefers-reduced-motion:reduce) {.journal-cover,.journal-pages {animation:none}}

@@ -2,13 +2,11 @@
 
 const byId = id => document.getElementById(id);
 const pages = [...document.querySelectorAll('main > section')];
-const bedroomPages = new Set(['wardrobe', 'study', 'bookshelf', 'journal']);
 
 function showPage(focus = false) {
   const requested = location.hash.slice(1);
   const active = pages.find(page => page.id === requested) ?? pages[0];
   pages.forEach(page => { page.hidden = page !== active; });
-  byId('room-back').hidden = !bedroomPages.has(active.id);
   for (const link of document.querySelectorAll('.masthead nav a')) {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
@@ -228,10 +226,10 @@ function renderBakery(container, items) {
   for (const recipe of visible) {
     const card = element('button', '', 'collection-card');
     card.type = 'button';
-    if (recipe.photo) {
+    {
       const image = document.createElement('img');
       image.className = 'bakery-tile-photo';
-      image.src = 'decor/' + recipe.photo;
+      image.src = 'decor/' + (recipe.photo || 'recipe-whisk.webp');
       image.alt = '';
       image.width = 480;
       image.height = 360;
@@ -667,5 +665,6 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+
 
 
