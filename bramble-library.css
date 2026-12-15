@@ -67,3 +67,34 @@ html[data-fawn-theme=dark] .bramble-dashboard a {color:var(--text)}
 @media(max-width:850px) {.bramble-dashboard-columns {grid-template-columns:minmax(0,1fr) minmax(10rem,13rem)}.bramble-course-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr))}}
 @media(max-width:650px) {.bramble-dashboard {grid-template-columns:1fr}.bramble-sidebar {flex-direction:row;flex-wrap:wrap}.bramble-dashboard-columns {grid-template-columns:1fr}.bramble-book-row {gap:.85rem}.bramble-empty-label {flex-shrink:1}}
 @media(prefers-reduced-motion:reduce) {#bookshelf-list .bramble-book {transition:none}dialog.bramble-review[open] {animation:none}}
+
+.bramble-course-art.biology {background:#d4debf}
+.bramble-course-art.physics {background:#e7c2d4}
+.bramble-course-art.reading {background:#dac9e6}
+.bramble-sidebar button {padding:.44rem .35rem;color:var(--text);background:transparent;border:0;border-radius:.45rem;text-align:left;font-size:.79rem}
+.bramble-sidebar button[aria-pressed=true],.bramble-sidebar button:hover {background:var(--surface)}
+.bramble-tool-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-bottom:.7rem}
+.bramble-tool-grid .bramble-published {margin:0}
+.bramble-sound {grid-column:1/-1}
+.bramble-gpa,.bramble-timer-inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr));gap:.4rem}
+.bramble-gpa label,.bramble-study label {display:grid;gap:.15rem;font-size:.82rem}
+.bramble-study :is(input,select,textarea) {background:var(--surface);color:var(--text);border-color:var(--line);min-width:0;max-width:100%}
+.bramble-gpa input {background:var(--rose);font-size:1.1rem}
+#bramble-time {display:block;margin:.35rem 0;font:700 1.8rem/1.1 Georgia,serif}
+.bramble-tool-actions,.bramble-calendar-head {display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap;margin-top:.5rem}
+#bramble-sound-status:empty,#bramble-timer-status:empty {display:none}
+#bramble-task-form {display:grid;gap:.45rem;margin:.45rem 0}
+.bramble-todo details {margin:.5rem 0}
+.bramble-todo summary {font-weight:650;cursor:pointer;border-radius:.35rem;padding:.25rem .35rem;background:var(--rose)}
+.bramble-todo details:first-of-type summary {background:#e9d6bf;color:#553a31}
+.bramble-todo details:last-of-type summary {background:#dfe3cb;color:#424532}
+.bramble-todo ul {display:grid;gap:.3rem;list-style:none;margin:.4rem 0;padding:0}
+.bramble-todo li {display:flex;align-items:center;justify-content:space-between;gap:.2rem;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:.35rem;padding:.3rem;font-size:.78rem}
+.bramble-todo li label {display:flex;align-items:flex-start;min-width:0}
+.bramble-todo li small,.bramble-calendar small {display:block;font-size:.67rem}
+.bramble-todo li button {padding:.1rem .3rem}
+.bramble-calendar {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;list-style:none;padding:0}
+.bramble-calendar li {background:var(--rose);padding:.18rem;min-height:2rem;font-size:.75rem;overflow-wrap:anywhere}
+.bramble-calendar li[data-today] {outline:2px solid var(--accent);outline-offset:-2px}
+.bramble-calendar small[data-done] {text-decoration:line-through}
+@media(max-width:440px){.bramble-tool-grid{grid-template-columns:1fr}}

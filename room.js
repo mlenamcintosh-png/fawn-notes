@@ -408,6 +408,13 @@ function openCollection(key, item, selectedDate) {
       details.append(element('dt', caption), element('dd', value));
     }
     collectionFields.append(details);
+    if (key === 'bookshelf' && item.ratingSource) {
+      const source = element('a', 'Goodreads community rating');
+      source.href = item.ratingSource;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+      collectionFields.append(source);
+    }
     collectionDialog.showModal();
     return;
   }
@@ -686,6 +693,7 @@ radio.addEventListener('click', async () => {
     radio.disabled = false;
   }
 });
+
 
 
 
