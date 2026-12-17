@@ -15,13 +15,14 @@
   const pages = [...document.querySelectorAll('[data-dispatch-page]')];
   const prev = byId('dispatch-prev');
   const next = byId('dispatch-next');
+  const contents = [...document.querySelectorAll('[data-dispatch-jump]')];
   let page = 0;
   function showPaper(direction = 0) {
     page = Math.max(0,Math.min(page+direction,pages.length-1));
     pages.forEach((leaf,index) => {
       leaf.hidden = index !== page;
       if (index === page && direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        leaf.animate([{transform:'perspective(900px) rotateY('+(-20*direction)+'deg)',opacity:.45},
+        leaf.animate([{transform:'perspective(900px) rotateY('+(-20*Math.sign(direction))+'deg)',opacity:.45},
           {transform:'perspective(900px) rotateY(0)',opacity:1}],{duration:360,easing:'ease-out'});
       }
     });
@@ -29,7 +30,17 @@
     next.disabled = page === pages.length-1;
     if (direction === 1 && next.disabled) prev.focus({preventScroll:true});
     if (direction === -1 && prev.disabled) next.focus({preventScroll:true});
+    for (const button of contents) {
+      if (Number(button.dataset.dispatchJump) === page) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    }
     byId('dispatch-page-number').textContent = 'Page '+(page+1)+' of '+pages.length;
+  }
+  for (const button of contents) {
+    button.addEventListener('click', () => {
+      showPaper(Number(button.dataset.dispatchJump) - page);
+      button.focus({preventScroll:true});
+    });
   }
   prev.addEventListener('click',() => showPaper(-1));
   next.addEventListener('click',() => showPaper(1));

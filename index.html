@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script type="module" src="my-space.js?v=7"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
-<script src="reading-room.js?v=2" defer></script>
+<script src="reading-room.js?v=3" defer></script>
 <link rel="stylesheet" href="bramble-library.css?v=2">
 <script src="bramble-library.js?v=3" defer></script>
 <link rel="stylesheet" href="resident-gazette.css?v=1">
@@ -411,6 +411,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="resident-study.css">
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
+<link rel="stylesheet" href="fairy-dispatch.css">
+<script defer src="fairy-dispatch.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
@@ -752,6 +754,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <h2 id="fairy-magazine-title">The Dewdrop Dispatch</h2>
       <div><span>Pink Clover Woods</span><span>December edition</span><span>One violet petal</span></div>
     </header>
+    <nav class="dispatch-contents" aria-label="In this issue">
+      <button type="button" data-dispatch-jump="0">Front page</button>
+      <button type="button" data-dispatch-jump="1">Town desk</button>
+      <button type="button" data-dispatch-jump="2">Weekend insert</button>
+      <button type="button" data-dispatch-jump="3">Editor’s desk</button>
+    </nav>
     <section class="dispatch-page" data-dispatch-page>
     <h3 class="dewdrop-headline">The Picnic Tin Mystery</h3>
     <p class="dewdrop-deck">Who slipped an extra biscuit into Fawn’s coat?</p>
@@ -788,6 +796,30 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <article><h4>Plan a town shift</h4><p>Choose an occupation in the directory for work mail. Check Firefly Weather before planning a trip into town. Its forecast is for Bridgetown, Barbados.</p><a href="#woodland-directory">Pick an occupation</a> · <a href="#firefly-weather">Read the forecast</a></article>
         <article><h4>Sending a note?</h4><p>Use a Resident ID for a letter and a shared Woodland number for a text. Both are in your signed-in My Space.</p><a href="#petal-post">Visit Petal Post</a></article>
       </div>
+    </section>
+    <section class="dispatch-page dispatch-weekend" data-dispatch-page hidden>
+      <h3 class="dewdrop-headline">A Quiet Afternoon in Pink Clover Woods</h3>
+      <p class="dewdrop-deck">Three little stops for a day with room to spare.</p>
+      <figure class="dispatch-weekend-photo">
+        <img src="study-decor/study-wallpaper.webp" loading="lazy" alt="Pink buildings and blossoming trees on a quiet street" width="736" height="414">
+        <figcaption>Follow the blossom-lined street toward the library.</figcaption>
+      </figure>
+      <div class="dispatch-town-grid">
+        <article><h4>A seat by the window</h4><p>At Bramble Library, try the Rainy Window sound preset and set a 25-minute timer. Keep a flashcard for anything you want to remember later.</p><a href="#bramble-library">Find a study seat</a></article>
+        <article><h4>Something sweet for the walk</h4><p>Search “lemon” at Moonbeam Bakery for a bright bake or a drink to have alongside it.</p><a href="#recipes">Browse the bakery recipes</a></article>
+        <article><h4>One chapter before supper</h4><p>See what Fawn has shelved and open a cover to read the review.</p><a href="#bookshelf">Visit the Reading Hour</a></article>
+      </div>
+      <form id="dispatch-mystery">
+        <h4>The missing violet stamp</h4>
+        <p>A stamp went missing between the library, bakery, and post office. The envelope was still sealed when it left the library. It never went inside the post office. A smear of violet icing was found where the stamp had been.</p>
+        <label>Where did the stamp go missing?
+          <select name="location" required>
+            <option value="">Choose a place</option><option value="library">Bramble Library</option><option value="bakery">Moonbeam Bakery</option><option value="post">Petal Post Office</option>
+          </select>
+        </label>
+        <button type="submit">Check your guess</button>
+        <p id="dispatch-mystery-result" role="status"></p>
+      </form>
     </section>
     <section class="dispatch-page" data-dispatch-page hidden>
     <section class="fairy-proof" aria-labelledby="fairy-proof-title">
