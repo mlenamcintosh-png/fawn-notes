@@ -1,0 +1,21 @@
+.clinic-room-nav { display:flex; flex-wrap:wrap; gap:.45rem; margin:.75rem 0; }
+.clinic-room-nav button[aria-pressed="true"] { color:#fff; background:#803d63; }
+.clinic-other-room { margin-top:1rem; }
+.clinic-other-room[hidden] { display:none; }
+.clinic-room-art {
+  position:relative;
+  margin:.5rem 0;
+  width:min(100%,43rem);
+  border-radius:.8rem;
+  overflow:hidden;
+}
+.clinic-room-art > img:first-child { display:block; width:100%; height:auto; }
+.clinic-room-art .clinic-room-vet,.clinic-room-art .clinic-room-patient {
+  position:absolute;
+  height:auto;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 2px 2px #32212455);
+}
+.clinic-room-vet { width:13%; left:70%; bottom:35.5%; }
+.clinic-on-call .clinic-room-patient { width:11%; left:56%; bottom:29.5%; }
+.clinic-recovery .clinic-room-patient { width:20%; left:71%; bottom:33%; }

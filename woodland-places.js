@@ -14,28 +14,8 @@
     if (code >= 51 && code <= 82) return 'Rain or showers';
     return 'Conditions unavailable';
   };
-  const outdoor = document.getElementById('news-outdoors');
-  const scenePicker = document.getElementById('news-weather-scene');
-  const sceneCaption = document.getElementById('news-scene-caption');
   const weatherLine = document.getElementById('news-weather-line');
-  let currentWeather = null;
   let checkedAt = 0;
-
-  function showOutdoorScene() {
-    const mode = scenePicker.value;
-    const known = currentWeather && Number.isFinite(currentWeather.weather_code)
-      && Number.isFinite(currentWeather.temperature_2m);
-    const wet = known && (currentWeather.weather_code >= 51 && currentWeather.weather_code <= 67
-      || currentWeather.weather_code >= 80 && currentWeather.weather_code <= 82
-      || currentWeather.weather_code >= 95);
-    outdoor.dataset.scene = mode === 'auto' ? (wet ? 'rain' : 'sun') : mode;
-    sceneCaption.textContent = mode === 'auto' ? 'Outdoor weather reporter'
-      : mode === 'rain' ? 'Rainy scene preview' : 'Sunny scene preview';
-    weatherLine.textContent = known
-      ? '“Pip here! It’s ' + Math.round(currentWeather.temperature_2m) + ' °C in Bridgetown, Barbados. Current conditions: ' + conditions(currentWeather.weather_code).toLowerCase() + '.”'
-      : '“Pip here! I’ll have the current conditions when the Bridgetown forecast comes in.”';
-  }
-  scenePicker.addEventListener('change', showOutdoorScene);
   async function loadForecast() {
     if (refresh.disabled) return;
     refresh.disabled = true;
@@ -63,12 +43,10 @@
       });
       forecast.replaceChildren(...days);
       status.textContent = 'Now in Bridgetown · ' + Math.round(current.temperature_2m) + ' °C · ' + conditions(current.weather_code);
-      currentWeather = current;
-      showOutdoorScene();
+      weatherLine.textContent = '“Pip here! It’s ' + Math.round(current.temperature_2m) + ' °C in Bridgetown, Barbados, with ' + conditions(current.weather_code).toLowerCase() + '.”';
       checkedAt = Date.now();
     } catch {
-      currentWeather = null;
-      showOutdoorScene();
+      weatherLine.textContent = '“Pip here. The latest conditions are unavailable for now.”';
       status.textContent = forecast.children.length ? 'Couldn’t refresh. Showing the previous forecast.' : 'The forecast is unavailable right now. Try refreshing in a moment.';
     } finally {
       refresh.disabled = false;

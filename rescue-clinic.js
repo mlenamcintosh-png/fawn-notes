@@ -71,7 +71,38 @@
     renderCase();
     result.focus();
   }
+  const roomButtons = [...document.querySelectorAll('[data-clinic-room-link]')];
+  let room = 'exam';
+  function showRoom(next) {
+    room = next;
+    for (const button of roomButtons) button.setAttribute('aria-pressed', String(button.dataset.clinicRoomLink === room));
+    get('on-call-room').hidden = room !== 'on-call';
+    get('recovery-room').hidden = room !== 'recovery';
+    paintRoomPatients();
+    renderCase();
+  }
+  for (const button of roomButtons) button.addEventListener('click', () => showRoom(button.dataset.clinicRoomLink));
+
+  function paintRoomPatients() {
+    for (const [name, occupants, empty] of [
+      ['on-call', patients.filter(patient => records[patient.id]?.passed), 'The on-call vet is ready for a handoff.'],
+      ['recovery', patients.filter(patient => records[patient.id]?.finished === 'Admit' || records[patient.id]?.recovering), 'The recovery beds are empty.']
+    ]) {
+      const patient = occupants.includes(selected) ? selected : occupants.at(-1);
+      const picture = get(name + '-patient');
+      picture.hidden = !patient;
+      if (patient) {
+        picture.src = 'clinic-assets/' + patient.id + '.webp';
+        picture.alt = patient.name;
+      }
+      get(name + '-list').textContent = occupants.length
+        ? new Intl.ListFormat('en').format(occupants.map(item => item.name)) + (name === 'on-call' ? ' with the on-call vet.' : ' in recovery.')
+        : empty;
+    }
+  }
+
   function renderRoster() {
+    paintRoomPatients();
     const complete = patients.filter(patient => records[patient.id]?.finished).length;
     const transferred = patients.filter(patient => records[patient.id]?.passed).length;
     get('count').textContent = complete + ' closed · ' + transferred + ' transferred · ' + patients.length + ' on today’s roster';
@@ -85,8 +116,10 @@
           records[patient.id] = {exams:[], tests:[], events:[], expires:patient.stabilization ? Date.now() + 45000 : 0};
           save();
         }
-        renderCase();
-        get('patient-name').focus();
+        showRoom(records[patient.id].passed ? 'on-call' : 'exam');
+        if (room === 'exam') get('patient-name').focus();
+        else get('on-call-list').setAttribute('tabindex','-1');
+        if (room === 'on-call') get('on-call-list').focus();
       });
       const thumb = node('img','');
       thumb.src = 'clinic-assets/' + patient.id + '.webp';
@@ -120,10 +153,12 @@
   }
   function pass(entry, expired) {
     update(entry,{passed:true},expired ? 'The intake timer expired. The on-call veterinarian took the case.' : 'You transferred the case to the on-call veterinarian.');
+    showRoom('on-call');
+    roomButtons.find(button => button.dataset.clinicRoomLink === 'on-call').focus();
   }
   function renderCase() {
-    get('chart').hidden = !selected;
-    if (!selected) return;
+    get('chart').hidden = !selected || room !== 'exam';
+    if (get('chart').hidden) return;
     const patient = selected;
     const entry = records[patient.id];
     get('patient-name').textContent = patient.name + ' · ' + patient.species;
@@ -224,14 +259,29 @@
       }
       return;
     }
-    if (entry.finished) result.textContent = entry.events.at(-1);
-    else if (!entry.diagnosis) result.textContent = 'Record a working diagnosis before choosing the next step.';
+    if (entry.finished) {
+      result.textContent = entry.events.at(-1);
+      if (entry.finished === 'Prep for operation' && !entry.recovering) {
+        add('Receive patient from surgery', () => {
+          update(entry,{recovering:true},'The surgical team has returned the patient for recovery.');
+          showRoom('recovery');
+          roomButtons.find(button => button.dataset.clinicRoomLink === 'recovery').focus();
+        });
+      }
+    } else if (!entry.diagnosis) result.textContent = 'Record a working diagnosis before choosing the next step.';
     else {
       result.textContent = 'Where should ' + patient.name + ' go next?';
       const outcomes = ['Discharge arranged with the caregiver and follow-up recorded.','Admitted to the ward for ongoing monitoring.','Transferred to the surgical team for preoperative assessment.'];
       dispositions.forEach((choice,index) => add(choice, () => index !== patient.disposition
         ? feedback('Juniper asks you to reconsider using the diagnosis and case findings.')
-        : update(entry,{finished:choice},outcomes[index])));
+        : finishCase(choice,outcomes[index])));
+      function finishCase(choice, outcome) {
+        update(entry,{finished:choice},outcome);
+        if (choice === 'Admit') {
+          showRoom('recovery');
+          roomButtons.find(button => button.dataset.clinicRoomLink === 'recovery').focus();
+        }
+      }
     }
   }
 
@@ -269,7 +319,7 @@
       entry.events.push('The intake timer expired. The on-call veterinarian took the case.');
       save();
       renderRoster();
-      if (patient === selected) renderCase();
+      if (patient === selected) showRoom('on-call');
     }
     renderTimer();
   }, 1000);

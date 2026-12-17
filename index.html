@@ -395,9 +395,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
-<script src="rescue-clinic.js?v=5" defer></script>
+<script src="rescue-clinic.js?v=6" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
-<script src="woodland-places.js?v=3" defer></script>
+<script src="woodland-places.js?v=4" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
 <script type="module" src="my-space.js?v=7"></script>
@@ -412,7 +412,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
 <link rel="stylesheet" href="fairy-dispatch.css">
-<link rel="stylesheet" href="news-station.css?v=2">
+<link rel="stylesheet" href="news-station.css?v=3">
+<link rel="stylesheet" href="clinic-rooms.css">
+<script defer src="news-tv.js"></script>
 <link rel="stylesheet" href="library-greeting.css">
 <script defer src="library-greeting.js"></script>
 <script defer src="fairy-dispatch.js"></script>
@@ -727,6 +729,28 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <p class="juniper-legend"><span aria-hidden="true">✚</span> Red cross marks a timed emergency.</p>
   </div>
   <p id="rescue-count" role="status"></p>
+  <nav class="clinic-room-nav" aria-label="Clinic rooms">
+    <button type="button" data-clinic-room-link="exam" aria-pressed="true">Exam room</button>
+    <button type="button" data-clinic-room-link="on-call" aria-pressed="false">On-call vet</button>
+    <button type="button" data-clinic-room-link="recovery" aria-pressed="false">Recovery room</button>
+  </nav>
+  <section class="clinic-other-room" id="rescue-on-call-room" hidden aria-labelledby="rescue-on-call-title">
+    <h3 id="rescue-on-call-title">On-call vet</h3>
+    <figure class="clinic-room-art clinic-on-call">
+      <img src="clinic-assets/on-call.webp" alt="" width="1200" height="675">
+      <img class="clinic-room-vet" src="clinic-assets/on-call-vet.webp" alt="The on-call vet, a capybara in a blue sweater, sitting in a blue chair">
+      <img class="clinic-room-patient" id="rescue-on-call-patient" alt="" hidden>
+    </figure>
+    <p id="rescue-on-call-list" role="status"></p>
+  </section>
+  <section class="clinic-other-room" id="rescue-recovery-room" hidden aria-labelledby="rescue-recovery-title">
+    <h3 id="rescue-recovery-title">Recovery room</h3>
+    <figure class="clinic-room-art clinic-recovery">
+      <img src="clinic-assets/recovery.webp" alt="Recovery room with a padded exam bed" width="736" height="552">
+      <img class="clinic-room-patient" id="rescue-recovery-patient" alt="" hidden>
+    </figure>
+    <p id="rescue-recovery-list" role="status"></p>
+  </section>
   <article id="rescue-chart" class="rescue-chart rescue-workstation" aria-labelledby="rescue-patient-name" hidden>
     <header><h3 id="rescue-patient-name" tabindex="-1"></h3><p id="rescue-patient-reason"></p></header>
     <div class="rescue-case-layout">
@@ -755,6 +779,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <h2 id="news-station-title">Dewdrop News Station</h2>
     <p>Reporting from Pink Clover Woods</p>
   </header>
+  <div class="news-tv">
+    <div class="news-tv-screen" id="news-tv-off"><p>Press Power to tune in</p></div>
+    <div class="news-tv-screen" id="news-tv-broadcast" hidden>
   <nav class="news-nav dispatch-contents" aria-label="News station segments">
     <a href="#news-station" data-news-link="studio">Studio news</a>
     <a href="#news-weather" data-news-link="weather">Outdoor weather</a>
@@ -762,12 +789,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </nav>
   <section class="news-segment" data-news-segment="studio" aria-labelledby="studio-news-title">
     <h3 id="studio-news-title">Woodland headlines</h3>
-    <figure class="news-screen news-studio">
-      <img class="news-set" src="news-assets/studio.webp" alt="" width="1200" height="675">
-      <img class="news-anchor" src="news-assets/anchor-clean.webp" alt="Percy, a ginger cat with a blue tie, at the microphone">
-      <span class="news-desk-front" aria-hidden="true"></span>
-      <figcaption><strong>Percy Paws</strong><span>Studio anchor</span></figcaption>
-    </figure>
+    <p class="news-byline">Percy Paws · Studio anchor</p>
     <blockquote>“Good evening, Pink Clover Woods. The violet-stamp mystery is in print, Juniper has a new patient roster, and there’s a seat by the window at Bramble Library. Now over to Pip outside for the weather.”</blockquote>
     <ul class="news-headlines">
       <li><a href="#news-print">Read the violet-stamp mystery in the Dispatch</a></li>
@@ -778,18 +800,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </section>
   <section class="news-segment" id="firefly-weather" data-news-segment="weather" hidden aria-labelledby="outdoor-weather-title">
     <h3 id="outdoor-weather-title">The Outdoor Weather Report</h3>
-    <figure class="news-screen news-outdoors" id="news-outdoors" data-scene="sun">
-      <img class="news-set news-sun" src="news-assets/sun.webp" alt="" width="1200" height="675">
-      <img class="news-set news-rain" src="news-assets/rain.webp" alt="" width="1080" height="607">
-      <img class="news-reporter" src="news-assets/reporter-clean.webp" alt="Pip, a puppy in a red tie, reporting outside">
-      <figcaption><strong>Pip Clover</strong><span id="news-scene-caption">Outdoor weather reporter</span></figcaption>
-    </figure>
+    <p class="news-byline">Pip Clover · Weather reporter</p>
     <blockquote id="news-weather-line">“Pip here, checking the conditions in Bridgetown for you.”</blockquote>
-    <label>Outdoor scene <select id="news-weather-scene">
-      <option value="auto">Follow current weather</option>
-      <option value="sun">Sunny scene preview</option>
-      <option value="rain">Rainy scene preview</option>
-    </select></label>
   <div class="firefly-card">
     <h3>Bridgetown, Barbados · 5-day forecast</h3>
     <p id="firefly-weather-status" role="status"></p>
@@ -895,6 +907,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </nav>
   </div>
   </section>
+    </div>
+    <div class="news-tv-controls" aria-label="Television controls">
+      <button type="button" id="news-tv-power" aria-pressed="false" aria-controls="news-tv-broadcast">⏻ Power</button>
+      <label for="news-tv-volume">Volume</label>
+      <input id="news-tv-volume" type="range" min="0" max="100" value="40">
+      <button type="button" id="news-tv-mute" aria-pressed="false">Mute</button>
+    </div>
+  </div>
 </section>
 <section hidden id="bramble-greeting" class="section" aria-labelledby="bramble-greeting-title">
   <h2 id="bramble-greeting-title">Bramble Library</h2>
