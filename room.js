@@ -318,13 +318,17 @@ function renderCollection(key) {
     button.type = 'button';
     const detail = {
       study: item.finished ? 'Complete' : item.subject || 'To study',
-      bookshelf: [item.author, item.rating ? item.rating + '/5 stars' : 'Unrated'].filter(Boolean).join(' · ')
+      bookshelf: item.author
     }[key];
     if (key === 'bookshelf') {
       button.classList.add('bramble-book');
-      button.append(element('span', item.title, 'bramble-book-title'), element('small', detail, 'bramble-book-rating'));
+      button.append(element('span', item.title, 'bramble-book-title'));
+      button.setAttribute('aria-label', [item.title,item.author].filter(Boolean).join(' by '));
     } else button.append(element('span', item.title), element('small', detail));
-    button.addEventListener('click', () => openCollection(key, item));
+    button.addEventListener('click', () => {
+      if (key === 'bookshelf') void pullFromShelf(button,item);
+      else openCollection(key,item);
+    });
     container.append(button);
   }
 }
@@ -404,6 +408,46 @@ function renderBakeryCard(item) {
   return card;
 }
 
+let shelfPullInProgress = false;
+async function pullFromShelf(spine,item) {
+  if (shelfPullInProgress || collectionDialog.open) return;
+  if (ownerPreview || matchMedia('(prefers-reduced-motion: reduce)').matches || !spine.animate) {
+    openCollection('bookshelf',item);
+    return;
+  }
+  shelfPullInProgress = true;
+  const rect = spine.getBoundingClientRect();
+  const prop = getComputedStyle(spine);
+  const movingSpine = spine.cloneNode(true);
+  movingSpine.classList.add('bramble-pulled-spine');
+  movingSpine.setAttribute('aria-hidden','true');
+  movingSpine.tabIndex = -1;
+  Object.assign(movingSpine.style,{
+    left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px',
+    background:prop.backgroundColor,color:prop.color
+  });
+  document.body.append(movingSpine);
+  spine.style.opacity = '0';
+  try {
+    await movingSpine.animate([
+      {transform:'perspective(560px) translateY(0) translateZ(0) rotateY(0)'},
+      {transform:'perspective(560px) translateY(-21px) translateZ(62px) rotateY(-14deg)',offset:.65},
+      {transform:'perspective(560px) translateY(-26px) translateZ(87px) rotateY(-75deg)',opacity:.35}
+    ],{duration:340,easing:'ease-in-out',fill:'forwards'}).finished;
+  } finally {
+    movingSpine.remove();
+    spine.style.opacity = '';
+    shelfPullInProgress = false;
+  }
+  if (spine.isConnected && !byId('bookshelf').hidden) {
+    openCollection('bookshelf',item);
+    collectionFields.querySelector('.bramble-review-cover')?.animate([
+      {transform:'perspective(700px) rotateY(-78deg) translateX(-.6rem)',opacity:.25},
+      {transform:'perspective(700px) rotateY(0deg)',opacity:1}
+    ],{duration:370,easing:'ease-out'});
+  }
+}
+
 function openCollection(key, item, selectedDate) {
   collectionDialog.classList.toggle('bramble-review', key === 'bookshelf');
   currentCollection = key;
@@ -426,7 +470,9 @@ function openCollection(key, item, selectedDate) {
       if (name === 'title' || !item[name]) continue;
       const value = name === 'rating' ? item[name] + '/5 stars'
         : name === 'finished' ? 'Complete' : item[name];
-      details.append(element('dt', caption), element('dd', value));
+      const label = key === 'bookshelf' && name === 'rating' ? 'Reader rating'
+        : key === 'bookshelf' && name === 'summary' ? 'Spoiler-free review' : caption;
+      details.append(element('dt', label), element('dd', value));
     }
     if (key === 'bookshelf' && (item.cover || item.id === 'the-day-of-the-door')) {
       const layout = element('div','','bramble-cover-layout');
@@ -437,11 +483,13 @@ function openCollection(key, item, selectedDate) {
       collectionFields.append(layout);
     } else collectionFields.append(details);
     if (key === 'bookshelf' && item.ratingSource) {
-      const source = element('a', 'Goodreads community rating');
+      const source = element('a', item.ratingLabel || 'Goodreads community rating');
       source.href = item.ratingSource;
       source.target = '_blank';
       source.rel = 'noopener noreferrer';
-      collectionFields.append(source);
+      const reviewLayout = collectionFields.querySelector('.bramble-cover-layout');
+      if (reviewLayout) reviewLayout.append(source);
+      else collectionFields.append(source);
     }
     collectionDialog.showModal();
     return;

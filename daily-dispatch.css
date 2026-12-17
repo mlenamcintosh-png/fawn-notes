@@ -91,3 +91,53 @@
 .dispatch-cross { min-width:calc(var(--tiles)*1.48rem);width:min(100%,35rem);max-width:none; }
 #dispatch-crossword-clues > div { columns:2 14rem; }
 #dispatch-crossword-clues h4 { break-after:avoid; }
+#bookshelf-list.bramble-book-row {
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  padding:2rem clamp(.65rem,3vw,1.45rem) 0;
+  margin:0;
+  min-height:15rem;
+  border-bottom:clamp(.6rem,2vw,1rem) solid #6e4329;
+  box-shadow:0 .4rem .55rem #291a13aa;
+  perspective:none;
+  width:100%;
+  box-sizing:border-box;
+}
+#bookshelf-list .bramble-book,
+.bramble-pulled-spine {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  flex:0 0 clamp(2.15rem,5.2vw,3.35rem);
+  min-height:0;
+  height:12.5rem;
+  transform:none;
+  max-width:none;
+  padding:.5rem .16rem;
+  border:1px solid #503127;
+  border-radius:.2rem .2rem .06rem .06rem;
+  box-shadow:inset 3px 0 #ffffff29,inset -3px 0 #21101930;
+  box-sizing:border-box;
+}
+#bookshelf-list .bramble-book:nth-of-type(3n+1) { height:13.15rem; }
+#bookshelf-list .bramble-book:nth-of-type(3n+2) { height:11.3rem; }
+#bookshelf-list .bramble-book-title,.bramble-pulled-spine .bramble-book-title {
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  transform:rotate(180deg);
+  font:700 clamp(.72rem,1.7vw,.92rem)/1.15 Georgia,serif;
+  text-align:center;
+}
+#bookshelf-list .bramble-book:is(:hover,:focus-visible) { transform:translateY(-.28rem); }
+.bramble-pulled-spine { position:fixed;z-index:1000;pointer-events:none;margin:0; }
+#collection-dialog.bramble-review { width:min(93vw,43rem);max-width:43rem; }
+.bramble-cover-layout { grid-template-columns:minmax(5rem,12rem) minmax(0,1fr); }
+.bramble-review-cover { grid-row:1 / span 2;transform-origin:left center; }
+.bramble-cover-layout dl { margin:0; }
+.bramble-cover-layout > a { grid-column:2;overflow-wrap:anywhere; }
+@media (max-width:440px) {
+  .bramble-cover-layout { grid-template-columns:minmax(4.75rem,35%) minmax(0,1fr);gap:.55rem; }
+  .bramble-cover-layout dd { margin-left:0; }
+}

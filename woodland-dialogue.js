@@ -17,22 +17,39 @@
     } catch {}
   }
   document.addEventListener('click',unlock,{capture:true});
-  function chirp(letter,pitch,level) {
+  const vowels = {
+    a:[920,1800], e:[600,2220], i:[435,2700], o:[655,1200], u:[430,1010], y:[520,2350]
+  };
+  function chirp(letter,pitch,level,accent) {
     if (!toggle.checked || audio?.state !== 'running' || level <= 0) return;
     const now = audio.currentTime;
-    const voice = audio.createOscillator(), envelope = audio.createGain(), vowel = audio.createBiquadFilter();
-    voice.type = 'sawtooth';
-    voice.frequency.setValueAtTime(pitch + (letter.codePointAt(0)%11)*12,now);
-    voice.frequency.exponentialRampToValueAtTime(pitch*.91,now+.058);
-    vowel.type = 'bandpass';
-    vowel.frequency.value = 850 + (letter.codePointAt(0)%7)*190;
-    vowel.Q.value = .65;
-    envelope.gain.setValueAtTime(.001,now);
-    envelope.gain.exponentialRampToValueAtTime(.49*level+.001,now+.016);
-    envelope.gain.exponentialRampToValueAtTime(.0001,now+.067);
-    voice.connect(vowel).connect(envelope).connect(audio.destination);
-    voice.start(now); voice.stop(now+.075);
-    voice.onended = () => { voice.disconnect(); vowel.disconnect(); envelope.disconnect(); };
+    const voice = audio.createOscillator(), envelope = audio.createGain();
+    const lowFormant = audio.createBiquadFilter(), highFormant = audio.createBiquadFilter();
+    const upper = audio.createGain();
+    const vowel = vowels[letter.toLowerCase()];
+    const [low,high] = vowel || [590,1830 + (letter.codePointAt(0)%5)*160];
+    const duration = vowel ? .062 : .035;
+    const start = pitch*(vowel ? 1.36 : 1.19) + (letter.codePointAt(0)%6)*13 + (accent ? 32 : 0);
+    voice.type = vowel ? 'sawtooth' : 'square';
+    voice.frequency.setValueAtTime(start,now);
+    voice.frequency.exponentialRampToValueAtTime(start*(accent ? 1.14 : .84),now+duration*.72);
+    lowFormant.type = highFormant.type = 'bandpass';
+    lowFormant.frequency.value = low;
+    highFormant.frequency.value = high;
+    lowFormant.Q.value = 1.25;
+    highFormant.Q.value = 2.7;
+    upper.gain.value = .42;
+    envelope.gain.setValueAtTime(.0001,now);
+    envelope.gain.exponentialRampToValueAtTime((vowel ? .43 : .27)*level+.001,now+.008);
+    envelope.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    voice.connect(lowFormant).connect(envelope);
+    voice.connect(highFormant).connect(upper).connect(envelope);
+    envelope.connect(audio.destination);
+    voice.start(now);
+    voice.stop(now+duration+.005);
+    voice.onended = () => {
+      for (const node of [voice,lowFormant,highFormant,upper,envelope]) node.disconnect();
+    };
   }
   function stop(target) {
     clearTimeout(active.get(target));
@@ -54,8 +71,11 @@
       const letter = letters[index++];
       if (!letter) { stop(target); done(); return; }
       if (!reduced) visible.textContent += letter;
-      if (/\p{L}/u.test(letter)) chirp(letter,pitch,level() * window.woodlandVolume.master() * window.woodlandVolume.chatter());
-      active.set(target,setTimeout(step,/[.!?]/.test(letter) ? 105 : 29));
+      if (/\p{L}/u.test(letter)) {
+        const accent = index === 1 || /\s/.test(letters[index-2]);
+        chirp(letter,pitch,level() * window.woodlandVolume.master() * window.woodlandVolume.chatter(),accent);
+      }
+      active.set(target,setTimeout(step,/[.!?]/.test(letter) ? 120 : /[,–]/.test(letter) ? 72 : 32));
     }
     step();
   }
