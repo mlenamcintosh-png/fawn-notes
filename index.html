@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=cart" defer></script>
-<script type="module" src="my-space.js?v=15"></script>
+<script type="module" src="my-space.js?v=16"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -467,6 +467,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="woodland-depth.css?v=3">
 <link rel="stylesheet" href="market-counter.css?v=4">
 <script defer src="market-counter.js?v=2"></script>
+<link rel="stylesheet" href="woodland-fitting.css">
 </head>
 <body>
 <header class="masthead">
@@ -1227,6 +1228,29 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <p id="resident-mood-status" role="status"></p>
     </details>
 
+    <details id="woodland-fitting" class="resident-panel">
+      <summary>Woodland fitting room</summary>
+      <div class="fitting-layout">
+        <div>
+          <div class="fitting-stage"><canvas id="fitting-preview" width="600" height="650" role="img" aria-label="Woodland character preview"></canvas></div>
+          <div class="fitting-turn">
+            <button type="button" id="fitting-left" aria-label="Turn character left">↶</button>
+            <span>Drag to turn</span>
+            <button type="button" id="fitting-right" aria-label="Turn character right">↷</button>
+          </div>
+        </div>
+        <form id="fitting-form">
+          <label>Animal <select name="animal"><option value="deer">Deer</option><option value="rabbit">Rabbit</option><option value="fox">Fox</option><option value="bear">Bear</option></select></label>
+          <label>Fur <select name="fur"><option value="hazel">Hazel</option><option value="oat">Oat</option><option value="russet">Russet</option><option value="ash">Ash</option></select></label>
+          <label>Outfit <select name="shirt"><option value="sage">Sage cardigan</option><option value="berry">Berry jumper</option><option value="denim">Blue overalls</option></select></label>
+          <label>Shoes <select name="shoes"><option value="boots">Chestnut boots</option><option value="slippers">Petal slippers</option><option value="none">Bare paws</option></select></label>
+          <label>Hat <select name="hat"><option value="none">No hat</option><option value="beret">Berry beret</option><option value="straw">Straw hat</option></select></label>
+          <label>Accessory <select name="accessory"><option value="none">None</option><option value="bow">Petal bow</option><option value="scarf">Oat scarf</option></select></label>
+          <button type="submit">Save look</button>
+          <p id="fitting-status" role="status">Looks save to your account in this browser.</p>
+        </form>
+      </div>
+    </details>
     <div class="resident-grid">
       <section class="resident-panel" aria-labelledby="resident-heading">
         <h3 id="resident-heading">Your Resident ID</h3>

@@ -1,3 +1,4 @@
+import './woodland-fitting.js';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 
 const byId = id => document.getElementById(id);
@@ -106,6 +107,7 @@ async function syncSession(session) {
   const identity = session?.user ?? null;
   if (identity?.id === user?.id && user) return;
   user = identity;
+  window.dispatchEvent(new CustomEvent('woodland-fitting-account',{detail:user?.id ?? null}));
   clearParcelViewer();
   const version = ++sessionVersion;
   resident = null;
