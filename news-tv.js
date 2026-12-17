@@ -10,6 +10,45 @@
   let context;
   let bus;
   let theme = [];
+  const speech = document.getElementById('news-spoken-line');
+  const speaker = document.getElementById('news-current-speaker');
+  const speechRow = document.getElementById('news-speech-row');
+  let dialogueTimer;
+  let speaking = 'percy';
+  let linesPlayed = 0;
+
+  function stopDialogue() {
+    clearTimeout(dialogueTimer);
+    window.woodlandDialogue.stop(speech);
+  }
+
+  function deliver(who) {
+    stopDialogue();
+    if (!on || station.hidden || location.hash === '#news-weather' || location.hash === '#news-print'
+        || location.hash === '#firefly-weather' || location.hash === '#fairy-magazine') return;
+    speaking = who;
+    linesPlayed++;
+    speaker.textContent = who === 'percy' ? 'Percy Paws' : 'Pip Clover';
+    speechRow.dataset.speaker = who;
+    const text = who === 'percy'
+      ? (window.dewdropHeadline || 'Welcome to Dewdrop News Station. The latest job listings and plans are in today’s Dispatch.') + ' Over to you, Pip!'
+      : document.getElementById('news-weather-line').textContent;
+    window.woodlandDialogue.speak(speech,text,{
+      pitch:who === 'percy' ? 245 : 335,
+      level:() => muted ? 0 : Number(volume.value)/100,
+      done:() => {
+        if (linesPlayed === 1) dialogueTimer = setTimeout(() => deliver('pip'),1800);
+      }
+    });
+  }
+  document.getElementById('news-skip-dialogue').addEventListener('click', () => {
+    linesPlayed = 1;
+    deliver(speaking === 'percy' ? 'pip' : 'percy');
+  });
+  function beginBroadcast() {
+    linesPlayed = 0;
+    dialogueTimer = setTimeout(() => deliver('percy'),1500);
+  }
 
   function setVolume() {
     if (bus) bus.gain.setTargetAtTime(muted ? 0 : Number(volume.value) / 100, context.currentTime, .02);
@@ -64,8 +103,15 @@
     power.setAttribute('aria-pressed',String(on));
     standby.hidden = on;
     broadcast.hidden = !on;
-    if (on) void playTheme();
-    else cutTheme();
+    if (on) {
+      void playTheme();
+      station.dispatchEvent(new Event('dewdrop-tv-on'));
+      beginBroadcast();
+    } else {
+      stopDialogue();
+      speech.replaceChildren();
+      cutTheme();
+    }
   });
   volume.addEventListener('input',setVolume);
   mute.addEventListener('click', () => {
@@ -74,5 +120,9 @@
     mute.textContent = muted ? 'Unmute' : 'Mute';
     setVolume();
   });
-  window.addEventListener('hashchange', () => { if (station.hidden) cutTheme(); });
+  window.addEventListener('hashchange', () => {
+    stopDialogue();
+    if (station.hidden) cutTheme();
+    else if (on && location.hash === '#news-station') beginBroadcast();
+  });
 })();

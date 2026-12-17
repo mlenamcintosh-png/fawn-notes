@@ -53,6 +53,9 @@
     }
   }
   refresh.addEventListener('click', loadForecast);
+  document.getElementById('news-station').addEventListener('dewdrop-tv-on', () => {
+    if (Date.now() - checkedAt > 600000) loadForecast();
+  });
   function updateWeather() {
     if (!weather.hidden && Date.now() - checkedAt > 600000) loadForecast();
   }

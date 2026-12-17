@@ -11,6 +11,7 @@
   ];
   let line = 0;
   function closeChat() {
+    window.woodlandDialogue.stop(dialogue);
     chat.hidden = true;
     toggle.setAttribute('aria-expanded','false');
   }
@@ -18,12 +19,12 @@
     chat.hidden = false;
     toggle.setAttribute('aria-expanded','true');
     line = 0;
-    dialogue.textContent = lines[line];
+    window.woodlandDialogue.speak(dialogue,lines[line],{pitch:220});
     more.focus();
   });
   more.addEventListener('click', () => {
     line = (line + 1) % lines.length;
-    dialogue.textContent = lines[line];
+    window.woodlandDialogue.speak(dialogue,lines[line],{pitch:220});
   });
   document.getElementById('bramble-chat-end').addEventListener('click', () => {
     closeChat();

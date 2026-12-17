@@ -395,9 +395,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 @media(max-width:600px) {.fairy-columns {grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
-<script src="rescue-clinic.js?v=6" defer></script>
+<script src="rescue-clinic.js?v=7" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
-<script src="woodland-places.js?v=4" defer></script>
+<script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
 <script type="module" src="my-space.js?v=7"></script>
@@ -412,12 +412,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
 <link rel="stylesheet" href="fairy-dispatch.css">
-<link rel="stylesheet" href="news-station.css?v=3">
+<link rel="stylesheet" href="daily-dispatch.css">
+<link rel="stylesheet" href="news-station.css?v=5">
 <link rel="stylesheet" href="clinic-rooms.css">
-<script defer src="news-tv.js"></script>
+<script defer src="news-tv.js?v=2"></script>
 <link rel="stylesheet" href="library-greeting.css">
-<script defer src="library-greeting.js"></script>
-<script defer src="fairy-dispatch.js"></script>
+<script defer src="library-greeting.js?v=2"></script>
+<script defer src="woodland-dialogue.js"></script>
+<script defer src="daily-dispatch.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
@@ -742,6 +744,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <img class="clinic-room-patient" id="rescue-on-call-patient" alt="" hidden>
     </figure>
     <p id="rescue-on-call-list" role="status"></p>
+    <p id="rescue-vet-line" class="woodland-speech" hidden></p>
   </section>
   <section class="clinic-other-room" id="rescue-recovery-room" hidden aria-labelledby="rescue-recovery-title">
     <h3 id="rescue-recovery-title">Recovery room</h3>
@@ -789,10 +792,17 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </nav>
   <section class="news-segment" data-news-segment="studio" aria-labelledby="studio-news-title">
     <h3 id="studio-news-title">Woodland headlines</h3>
-    <p class="news-byline">Percy Paws · Studio anchor</p>
-    <blockquote>“Good evening, Pink Clover Woods. The violet-stamp mystery is in print, Juniper has a new patient roster, and there’s a seat by the window at Bramble Library. Now over to Pip outside for the weather.”</blockquote>
+    <figure class="news-benches" id="news-benches">
+      <img class="news-bench-set" src="news-assets/benches.webp" alt="" width="736" height="414">
+      <img class="news-bench-anchor news-percy" src="news-assets/anchor-clean.webp" alt="Percy Paws on the left bench">
+      <img class="news-bench-anchor news-pip" src="news-assets/reporter-clean.webp" alt="Pip Clover on the right bench">
+    </figure>
+    <div class="news-speech-row" data-speaker="percy" id="news-speech-row">
+      <div class="woodland-speech"><strong id="news-current-speaker">Percy Paws</strong><p id="news-spoken-line"></p></div>
+      <button type="button" id="news-skip-dialogue">Next speaker</button>
+    </div>
     <ul class="news-headlines">
-      <li><a href="#news-print">Read the violet-stamp mystery in the Dispatch</a></li>
+      <li><a href="#news-print">Read today’s print edition</a></li>
       <li><a href="#animal-rescue">See who’s at Juniper’s Clinic</a></li>
       <li><a href="#bramble-library">Visit Bramble Library</a></li>
     </ul>
@@ -801,7 +811,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <section class="news-segment" id="firefly-weather" data-news-segment="weather" hidden aria-labelledby="outdoor-weather-title">
     <h3 id="outdoor-weather-title">The Outdoor Weather Report</h3>
     <p class="news-byline">Pip Clover · Weather reporter</p>
-    <blockquote id="news-weather-line">“Pip here, checking the conditions in Bridgetown for you.”</blockquote>
+    <p id="news-weather-line" hidden>“Pip here, checking the conditions in Bridgetown for you.”</p>
   <div class="firefly-card">
     <h3>Bridgetown, Barbados · 5-day forecast</h3>
     <p id="firefly-weather-status" role="status"></p>
@@ -815,90 +825,38 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <header class="dewdrop-masthead">
       <p>Dewdrop News Station · Print edition</p>
       <h2 id="fairy-magazine-title">The Dewdrop Dispatch</h2>
-      <div><span>Pink Clover Woods</span><span>December edition</span><span>One violet petal</span></div>
+      <div><span>Pink Clover Woods</span><time id="dispatch-date"></time><span>One violet petal</span></div>
     </header>
     <nav class="dispatch-contents" aria-label="In this issue">
-      <button type="button" data-dispatch-jump="0">Front page</button>
-      <button type="button" data-dispatch-jump="1">Town desk</button>
-      <button type="button" data-dispatch-jump="2">Weekend insert</button>
-      <button type="button" data-dispatch-jump="3">Editor’s desk</button>
+      <button type="button" data-dispatch-jump="0">News &amp; jobs</button>
+      <button type="button" data-dispatch-jump="1">Sudoku</button>
+      <button type="button" data-dispatch-jump="2">Crossword</button>
+      <button type="button" data-dispatch-jump="3">Coupons &amp; nature</button>
+      <button type="button" data-dispatch-jump="4">Answers</button>
     </nav>
     <section class="dispatch-page" data-dispatch-page>
-    <h3 class="dewdrop-headline">The Picnic Tin Mystery</h3>
-    <p class="dewdrop-deck">Who slipped an extra biscuit into Fawn’s coat?</p>
-    <article class="dewdrop-columns">
-      <div>
-        <h4>Sugared violet biscuits</h4>
-        <p>The bakery fairies brought a tin of shortbread dusted with violet-colored sugar to the December picnic. By teatime, the line stretched from the picnic blanket to the foot of the great fern.</p>
-        <figure><img src="decor/dispatch-violet.webp" alt="Sweet violet flowers" width="480" height="360" loading="lazy"><figcaption>Sweet violets. <a href="https://www.rpseeds.co.uk/cdn/shop/products/viola_odoratabigger.jpg?v=1667066515">Photo source</a></figcaption></figure>
-        <p>Fawn took two for the walk home and found a third tucked in her coat pocket with a note signed “the baker’s mouse.” The bakery has declined to name its smallest employee.</p>
-      </div>
-      <div>
-        <figure><img src="decor/fawn-portrait.webp" alt="Fawn in the grass among tiny pink flowers" loading="lazy"><figcaption>Fawn, on her way home from the picnic.</figcaption></figure>
-        <h4>A note from the picnic blanket</h4>
-        <p>The walk home took longer than expected. Fawn stopped to count the flowers along the path and arrived just in time to put the kettle on.</p>
-      </div>
-      <div>
-        <h4>Five minutes with the moth editor</h4>
-        <figure><img src="decor/dispatch-moth.webp" alt="Pink and yellow rosy maple moth" width="480" height="360" loading="lazy"><figcaption>The editor on a leaf. <a href="https://www.anna-reikher.com/cdn/shop/files/real-rosy-maple-moth-reference.jpg?v=1759331336">Photo source</a></figcaption></figure>
-        <p><strong>Dispatch:</strong> Why is the guest list missing a corner?<br><strong>Moth:</strong> I was checking the paper quality.<br><strong>Dispatch:</strong> And the other three corners?<br><strong>Moth:</strong> I’m very thorough.</p>
-      </div>
-    </article>
-    <div class="dewdrop-notices">
-      <article><h4>Fairy Almanac</h4><p>After rain, find a dry windowsill, give your wings a little shake, and let the glitter settle before folding them.</p></article>
-      <article><h4>From Bramble Library</h4><p>Return borrowed books before the first lantern is lit. Pressed leaves make lovely bookmarks.</p></article>
-      <article><h4>Moonbeam Bakery</h4><p>Fresh shortbread at the counter. The baker’s mouse has already checked the first tray.</p></article>
-    </div>
-    </section>
-    <section class="dispatch-page dispatch-town" data-dispatch-page hidden>
-      <h3>Town desk · What you can do today</h3>
-      <div class="dispatch-town-grid">
-        <article><h4>Today’s clinic roster</h4><p id="dispatch-clinic-tip">Juniper is checking in today’s patients.</p><a href="#animal-rescue">Go to Juniper’s clinic</a></article>
-        <article><h4>Before you shop</h4><p>Pay directly by Woodland card at Clover Corner, or withdraw cash at the bank first. Bring the card number and PIN from your private My Space card for the ATM.</p><a href="#clover-bank">Visit the bank</a> · <a href="#clover-corner">Browse the aisles</a></article>
-        <article><h4>Moonbeam’s recipe counter</h4><p>Search by recipe or ingredient. Try “coconut” to find tea cake, macaroons, pudding and ice pops in the updated recipe book.</p><a href="#recipes">Open the Recipe Book</a></article>
-        <article><h4>Plan a town shift</h4><p>Choose an occupation in the directory for work mail. Check the station’s weather report before planning a trip into town. Its forecast is for Bridgetown, Barbados.</p><a href="#woodland-directory">Pick an occupation</a> · <a href="#news-weather">Read the forecast</a></article>
-        <article><h4>Sending a note?</h4><p>Use a Resident ID for a letter and a shared Woodland number for a text. Both are in your signed-in My Space.</p><a href="#petal-post">Visit Petal Post</a></article>
-      </div>
-    </section>
-    <section class="dispatch-page dispatch-weekend" data-dispatch-page hidden>
-      <h3 class="dewdrop-headline">A Quiet Afternoon in Pink Clover Woods</h3>
-      <p class="dewdrop-deck">Three little stops for a day with room to spare.</p>
-      <figure class="dispatch-weekend-photo">
-        <img src="study-decor/study-wallpaper.webp" loading="lazy" alt="Pink buildings and blossoming trees on a quiet street" width="736" height="414">
-        <figcaption>Follow the blossom-lined street toward the library.</figcaption>
-      </figure>
-      <div class="dispatch-town-grid">
-        <article><h4>A seat by the window</h4><p>At Bramble Library, try the Rainy Window sound preset and set a 25-minute timer. Keep a flashcard for anything you want to remember later.</p><a href="#bramble-library">Find a study seat</a></article>
-        <article><h4>Something sweet for the walk</h4><p>Search “lemon” at Moonbeam Bakery for a bright bake or a drink to have alongside it.</p><a href="#recipes">Browse the bakery recipes</a></article>
-        <article><h4>One chapter before supper</h4><p>See what Fawn has shelved and open a cover to read the review.</p><a href="#bookshelf">Visit the Reading Hour</a></article>
-      </div>
-      <form id="dispatch-mystery">
-        <h4>The missing violet stamp</h4>
-        <p>A stamp went missing between the library, bakery, and post office. The envelope was still sealed when it left the library. It never went inside the post office. A smear of violet icing was found where the stamp had been.</p>
-        <label>Where did the stamp go missing?
-          <select name="location" required>
-            <option value="">Choose a place</option><option value="library">Bramble Library</option><option value="bakery">Moonbeam Bakery</option><option value="post">Petal Post Office</option>
-          </select>
-        </label>
-        <button type="submit">Check your guess</button>
-        <p id="dispatch-mystery-result" role="status"></p>
-      </form>
+      <h3>Woodland News &amp; Jobs</h3>
+      <article><h4>Today’s job board</h4><ul id="dispatch-jobs"></ul><a href="#woodland-directory">Visit the directory for occupations</a></article>
+      <article><h4>Future plans for the Woods</h4><p id="dispatch-plans"></p></article>
+      <article class="dispatch-photo-story"><h4>Fawn in Focus · The Fairy Photo Desk</h4><div id="dispatch-fawn-photo"></div></article>
     </section>
     <section class="dispatch-page" data-dispatch-page hidden>
-    <section class="fairy-proof" aria-labelledby="fairy-proof-title">
-      <h3 id="fairy-proof-title">Editor’s desk</h3>
-      <p>A moth nibbled the proof. Pick the right wording for each line before it goes to print.</p>
-      <form id="fairy-proof-form">
-        <label>The picnic basket was full of
-          <select name="biscuits" required><option value="">Choose a word</option><option value="boots">boots</option><option value="biscuits">biscuits</option></select>
-        </label>
-        <label>After the rain, the fairies dried their
-          <select name="wings" required><option value="">Choose a word</option><option value="wings">wings</option><option value="teacups">teacups</option></select>
-        </label>
-        <button class="primary" type="submit">Send to print</button>
-      </form>
-      <p id="fairy-print-status" role="status"></p>
+      <h3>Daily Sudoku</h3><p>Fill each row, column, and outlined box with the numbers 1–9.</p>
+      <div id="dispatch-sudoku"></div><button type="button" data-check-puzzle="sudoku">Check my grid</button><p id="dispatch-sudoku-status" role="status"></p>
     </section>
+    <section class="dispatch-page" data-dispatch-page hidden>
+      <h3>Daily Crossword</h3><p>Enter one letter per square. The shaded spine is the down answer.</p>
+      <div id="dispatch-crossword"></div><div id="dispatch-crossword-clues"></div><button type="button" data-check-puzzle="crossword">Check my grid</button><p id="dispatch-crossword-status" role="status"></p>
+    </section>
+    <section class="dispatch-page" data-dispatch-page hidden>
+      <h3>Coupons &amp; Field Notes</h3>
+      <article class="dispatch-coupon"><h4>Woodland coupon</h4><p id="dispatch-coupon"></p><p>For roleplay in Pink Clover Woods.</p></article>
+      <article class="dispatch-photo-story"><h4>Today’s nature fact</h4><div id="dispatch-nature"></div></article>
+    </section>
+    <section class="dispatch-page" data-dispatch-page hidden>
+      <h3>Puzzle Answers</h3>
+      <details><summary>Show today’s Sudoku solution</summary><div id="dispatch-sudoku-answer"></div></details>
+      <details><summary>Show today’s Crossword solution</summary><div id="dispatch-crossword-answer"></div></details>
     </section>
     <nav class="dispatch-controls" aria-label="Newspaper pages">
       <button type="button" id="dispatch-prev">‹ Previous</button>
@@ -932,7 +890,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <button type="button" id="bramble-librarian-chat" aria-expanded="false" aria-controls="bramble-chat">Just came to chat</button>
     </div>
     <div id="bramble-chat" hidden>
-      <p id="bramble-chat-line" role="status"></p>
+      <p class="woodland-speech" id="bramble-chat-line"></p>
       <button type="button" id="bramble-chat-more">Keep chatting</button>
       <button type="button" id="bramble-chat-end">Back to the greeting</button>
     </div>
@@ -1315,6 +1273,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <li><a data-card-nfc-link="bank" href="https://mlenamcintosh-png.github.io/fawn-notes/#clover-bank">Pink Clover Bank link</a></li>
       </ul>
     </details>
+    <label class="preference"><input id="woodland-voice-toggle" type="checkbox" checked> Character chatter sounds</label>
     <input id="radio-volume" type="range" min="0" max="100" value="45" hidden>
     <div class="actions"><button class="primary">Done</button><button id="settings-terms" type="button">Terms</button></div>
   </form>
@@ -1371,7 +1330,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <div id="fawn-active-call" hidden>
     <img src="decor/fawn-portrait.webp" alt="">
     <h3 id="fawn-call-contact">Fawn</h3><p id="fawn-call-status" role="status"></p>
-    <p id="fawn-call-transcript"></p>
+    <p id="fawn-call-transcript" class="woodland-speech"></p>
     <button id="fawn-end-call" type="button">End call</button>
   </div>
 </dialog>
@@ -1386,29 +1345,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=15" defer></script>
-<script>
-(() => {
-  const form = document.getElementById('fairy-proof-form');
-  const status = document.getElementById('fairy-print-status');
-  const savedKey = 'fawn-fairy-magazine-printed';
-  const finish = () => {
-    form.hidden = true;
-    status.textContent = 'Sent to print! The moth has promised to leave this copy alone. — The Dewdrop Dispatch';
-  };
-  try { if (localStorage.getItem(savedKey) === 'true') finish(); } catch {}
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const proof = new FormData(form);
-    if (proof.get('biscuits') !== 'biscuits' || proof.get('wings') !== 'wings') {
-      status.textContent = 'One or more words need another look. The December stories have the clues.';
-      return;
-    }
-    finish();
-    try { localStorage.setItem(savedKey, 'true'); } catch {}
-  });
-})();
-</script>
+<script src="profile-phone.js?v=16" defer></script>
+
 <dialog id="space-auth" aria-labelledby="space-auth-title">
   <form method="dialog" class="close"><button aria-label="Close sign-in">×</button></form>
   <h2 id="space-auth-title">Sign in to My Space</h2>

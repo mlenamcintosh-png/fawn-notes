@@ -430,13 +430,15 @@ function resetDialer() {
   showDigits();
   activeCall.hidden = true;
   dialScreen.hidden = false;
+  window.woodlandDialogue?.stop(callTranscript);
   callTranscript.textContent = '';
   endButton.textContent = 'End call';
 }
 function answerFawnCall(reply) {
   stopRinging();
   callStatus.textContent = 'Connected';
-  callTranscript.textContent = reply;
+  if (window.woodlandDialogue) window.woodlandDialogue.speak(callTranscript,reply,{pitch:285});
+  else callTranscript.textContent = reply;
   hangupTimer = setTimeout(endFawnCall, 14000);
   if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
   callVoice = new SpeechSynthesisUtterance(reply);

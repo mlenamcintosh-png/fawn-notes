@@ -75,6 +75,17 @@
   let room = 'exam';
   function showRoom(next) {
     room = next;
+    get('on-call-room').hidden = room !== 'on-call';
+    const line = get('vet-line');
+    window.woodlandDialogue?.stop(line);
+    line.hidden = room !== 'on-call';
+    if (room === 'on-call') {
+      const text = selected && records[selected.id]?.passed
+        ? 'I’ll take it from here. '+selected.name+' is with me now.'
+        : 'I’m the on-call vet. Bring me any patient you need to hand over.';
+      if (window.woodlandDialogue) window.woodlandDialogue.speak(line,text,{pitch:205});
+      else line.textContent = text;
+    }
     for (const button of roomButtons) button.setAttribute('aria-pressed', String(button.dataset.clinicRoomLink === room));
     get('on-call-room').hidden = room !== 'on-call';
     get('recovery-room').hidden = room !== 'recovery';

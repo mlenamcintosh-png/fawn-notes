@@ -1,24 +1,24 @@
 #news-station [hidden] { display:none; }
 .news-tv {
-  background:#302630;
-  border:clamp(4px,1.2vw,11px) solid #53364a;
+  background:#e8a3c9;
+  border:clamp(4px,1.2vw,11px) solid #ab648d;
   border-radius:clamp(.75rem,2vw,1.25rem);
   padding:clamp(.5rem,2vw,1rem);
-  box-shadow:0 .35rem 0 #221722;
+  box-shadow:0 .35rem 0 #985478;
 }
 .news-tv-screen {
   background:#fff7fb;
   color:#472438;
   min-height:17rem;
-  border:2px solid #1f1520;
+  border:2px solid #b6779a;
   border-radius:.65rem;
   padding:clamp(.65rem,2vw,1.1rem);
 }
 #news-tv-off {
   display:grid;
   place-items:center;
-  background:#17151c;
-  color:#eddce7;
+  background:#f6c7e2;
+  color:#612b49;
   text-align:center;
   min-height:clamp(14rem,46vw,26rem);
 }
@@ -29,7 +29,7 @@
   flex-wrap:wrap;
   gap:.5rem;
   margin-top:.7rem;
-  color:#fff2fb;
+  color:#54233e;
 }
 .news-tv-controls input { width:clamp(6rem,25vw,11rem); accent-color:#ed91be; }
 .news-tv-controls #news-tv-power[aria-pressed="true"] { background:#f3c4db; color:#502940; }
