@@ -59,3 +59,11 @@
 .petal-timeline li { border-left:2px solid #c19b84;padding:.35rem .65rem; }
 .petal-timeline [aria-current="step"] { background:#f4e0dc;border-color:#96677a;font-weight:700; }
 #petal-post [hidden] { display:none; }
+.petal-scene { position:relative;isolation:isolate;aspect-ratio:1536 / 774;margin:0;overflow:hidden;background:#74564b; }
+.petal-scene-background,.petal-scene-counter { position:absolute;inset:0;width:100%;height:100%; }
+.petal-scene-postmaster { position:absolute;height:auto;width:13%;left:49%;bottom:13.5%;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #38231b70); }
+.petal-scene-counter {
+  background:url("petal-assets/office.webp") center / 100% 100%;
+  clip-path:polygon(0 68%,8% 73%,17% 70%,23% 72%,25% 76%,32% 78%,42% 84%,51% 88.5%,56% 87%,65% 91%,76% 83%,100% 87%,100% 100%,0 100%);
+}
+.petal-intro strong { display:block;margin-bottom:.25rem; }

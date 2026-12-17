@@ -16,7 +16,7 @@
 <script src="blog.js?v=private-journal-1" defer></script>
 <script src="board-books.js?v=2" defer></script>
 <script src="petal-post.js" defer></script>
-<link rel="stylesheet" href="petal-post.css">
+<link rel="stylesheet" href="petal-post.css?v=2">
 <script src="room.js?v=pull-out-shelf" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
@@ -1020,8 +1020,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <h2 id="petal-post-title">Petal Post Office</h2>
   </header>
   <div class="petal-office">
-    <div class="petal-awning" aria-hidden="true"></div>
-    <p class="petal-intro">“Welcome to Petal Post. The sorting trays are filling up. Care to lend a hand?”</p>
+    <figure class="petal-scene">
+      <img class="petal-scene-background" src="petal-assets/office.webp" alt="A woodland post office with parcel trolleys and a wooden service counter" width="1536" height="774">
+      <img class="petal-scene-postmaster" src="petal-assets/postmaster.webp" alt="The duck postmaster in a straw hat behind the counter">
+      <span class="petal-scene-counter" aria-hidden="true"></span>
+    </figure>
+    <p class="petal-intro"><strong>Duck postmaster</strong> “Welcome to Petal Post. The sorting trays are filling up. Care to lend a hand?”</p>
     <nav class="petal-tabs" aria-label="Post office counters">
       <button type="button" data-petal-open="sort" aria-controls="petal-sort" aria-pressed="true">Sort the mail</button>
       <button type="button" data-petal-open="track" aria-controls="petal-track" aria-pressed="false">Track a parcel</button>
