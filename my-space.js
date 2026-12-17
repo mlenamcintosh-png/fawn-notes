@@ -1057,6 +1057,7 @@ groceryTill.addEventListener('submit',async event => {
       if (setup || rejected) { checkoutAttempt = null; storeCart(); }
       paymentStatus.textContent = setup ? 'The supermarket payment function isn’t available yet.' :
         rejected ? error.message :
+        code === '42P01' ? 'The till is missing a database table. The checkout repair must be run before retrying this cart. Reference 42P01.' :
         denied ? 'The till couldn’t verify your sign-in. Sign out and sign back in, then resume the same cart.' :
         'The till couldn’t confirm this payment. Use the same payment control to check it again. Reference ' +
           (code || (response.status ? 'HTTP ' + response.status : 'CONNECTION')) + '.';
