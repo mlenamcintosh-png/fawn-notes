@@ -1,13 +1,50 @@
 (() => {
   const get = id => document.getElementById('petal-' + id);
   const tabs = [...document.querySelectorAll('[data-petal-open]')];
-  for (const tab of tabs) tab.addEventListener('click', () => {
+  const job = document.getElementById('woodland-job');
+  const privateSpace = document.getElementById('space-private');
+  let activeCounter = 'letters';
+  const employee = () => !privateSpace.hidden && job.value === 'courier';
+  function speak(text) {
+    const speech = get('quill-line');
+    if (window.woodlandDialogue) window.woodlandDialogue.speak(speech,text,{pitch:290});
+    else speech.textContent = text;
+  }
+  const greetings = {
+    letters:'“Have a letter to send? Write the recipient’s Resident ID on the envelope and I’ll do the rest.”',
+    parcels:'“I’ll check the parcels addressed to you. If one is on the way, you can follow it from here.”',
+    sort:'“Glad you’re on the shift. Check each address, then send it to the right tray.”',
+    track:'“Here’s the staff route ledger. Which delivery are we looking up?”'
+  };
+  function openCounter(name,talk = false) {
+    const tab = tabs.find(item => item.dataset.petalOpen === name);
+    if (!tab || (tab.hasAttribute('data-petal-employee') && !employee())) return;
+    activeCounter = name;
     for (const other of tabs) {
-      const active = tab === other;
-      other.setAttribute('aria-pressed',String(active));
-      get(other.dataset.petalOpen).hidden = !active;
+      const current = tab === other;
+      other.setAttribute('aria-pressed',String(current));
+      get(other.dataset.petalOpen).hidden = !current;
     }
-  });
+    if (talk) speak(greetings[name]);
+    if (name === 'parcels') window.dispatchEvent(new Event('petal-request-parcels'));
+  }
+  for (const tab of tabs) tab.addEventListener('click', () => openCounter(tab.dataset.petalOpen,true));
+  function syncAccess() {
+    for (const tab of tabs.filter(item => item.hasAttribute('data-petal-employee'))) tab.hidden = !employee();
+    if (!employee() && ['sort','track'].includes(activeCounter)) openCounter('letters');
+  }
+  job.addEventListener('change',syncAccess);
+  new MutationObserver(syncAccess).observe(privateSpace,{attributes:true,attributeFilter:['hidden']});
+  window.addEventListener('hashchange',syncAccess);
+  window.addEventListener('DOMContentLoaded',syncAccess);
+  syncAccess();
+  let chatIndex = 0;
+  const chats = [
+    '“I’m Quill. The postal hat makes me look taller, which matters when your counter has a chair behind it.”',
+    '“Fawn’s parcel chirped three times before lunch. I gave it a label that says please keep upright.”',
+    '“I keep the deer stamp right beside the ledger. Same seal as the Resident IDs. Watch the ink when you pick up a letter!”'
+  ];
+  get('chat').addEventListener('click', () => speak(chats[chatIndex++ % chats.length]));
 
   const destinations = ['Bramble Library','Moonbeam Bakery','Juniper’s Clinic','Thimble & Bow'];
   const letters = [
@@ -36,10 +73,9 @@
     }
     get('item-kind').textContent = item[1];
     get('item-address').textContent = item[2];
-    get('stamp').textContent = item[3];
   }
   async function sort(destination) {
-    if (!sortable || !order[index]) return;
+    if (!employee() || !sortable || !order[index]) return;
     if (destination !== order[index][0]) {
       status.textContent = 'Try again. The last line of the address names the delivery tray.';
       return;
@@ -65,6 +101,7 @@
     trays.append(tray);
   });
   replay.addEventListener('click', () => {
+    if (!employee()) return;
     order = order.map((letter,i) => [letter,Math.random(),i]).sort((a,b) => a[1]-b[1] || a[2]-b[2]).map(([letter]) => letter);
     index = 0;
     status.textContent = '';
@@ -74,12 +111,12 @@
   paint();
 
   const parcels = new Map([
-    ['PETAL-311',['Fawn’s chirping parcel',2,['Accepted at the woodland counter','Sorted into the Clover Lane bag','Waiting for Fawn at Petal Post']]],
     ['PETAL-126',['Bramble’s book delivery',1,['Accepted at Petal Post','On the library route','Delivered to Mr. Alder']]],
     ['PETAL-418',['Moonbeam’s ribbon order',0,['Accepted at the parcel counter','Departed for Moonbeam Bakery','Delivered to the pastry counter']]]
   ]);
   const form = get('tracking-form');
   function track(code) {
+    if (!employee()) return;
     const parcel = parcels.get(code.trim().toUpperCase());
     const timeline = get('timeline');
     timeline.replaceChildren();
@@ -105,6 +142,7 @@
     track(button.dataset.petalCode);
   });
 
+  get('parcels-signin').addEventListener('click', () => document.getElementById('space-signin').click());
   get('open-mail').addEventListener('click', () => {
     const nav = document.getElementById('space-nav');
     if (!nav.hidden) {

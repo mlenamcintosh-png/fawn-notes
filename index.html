@@ -15,8 +15,8 @@
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
 <script src="board-books.js?v=2" defer></script>
-<script src="petal-post.js" defer></script>
-<link rel="stylesheet" href="petal-post.css?v=2">
+<script src="petal-post.js?v=2" defer></script>
+<link rel="stylesheet" href="petal-post.css?v=3">
 <script src="room.js?v=pull-out-shelf" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=cart" defer></script>
-<script type="module" src="my-space.js?v=13"></script>
+<script type="module" src="my-space.js?v=14"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -1025,16 +1025,21 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <img class="petal-scene-postmaster" src="petal-assets/postmaster.webp" alt="The duck postmaster in a straw hat behind the counter">
       <span class="petal-scene-counter" aria-hidden="true"></span>
     </figure>
-    <p class="petal-intro"><strong>Duck postmaster</strong> “Welcome to Petal Post. The sorting trays are filling up. Care to lend a hand?”</p>
+    <div class="petal-intro">
+      <p><strong>Quill, the postmaster</strong></p>
+      <p id="petal-quill-line" class="woodland-speech">“Hello! I’m Quill. Are you collecting a parcel or sending a letter?”</p>
+      <button type="button" id="petal-chat">Talk to Quill</button>
+    </div>
     <nav class="petal-tabs" aria-label="Post office counters">
-      <button type="button" data-petal-open="sort" aria-controls="petal-sort" aria-pressed="true">Sort the mail</button>
-      <button type="button" data-petal-open="track" aria-controls="petal-track" aria-pressed="false">Track a parcel</button>
-      <button type="button" data-petal-open="letters" aria-controls="petal-letters" aria-pressed="false">My letters</button>
+      <button type="button" data-petal-open="letters" aria-controls="petal-letters" aria-pressed="true">My letters</button>
+      <button type="button" data-petal-open="parcels" aria-controls="petal-parcels" aria-pressed="false">My parcels</button>
+      <button type="button" data-petal-open="sort" data-petal-employee aria-controls="petal-sort" aria-pressed="false" hidden>Sort the mail</button>
+      <button type="button" data-petal-open="track" data-petal-employee aria-controls="petal-track" aria-pressed="false" hidden>Staff tracking</button>
     </nav>
-    <section id="petal-sort" class="petal-panel" aria-labelledby="petal-sort-title">
+    <section id="petal-sort" class="petal-panel" hidden aria-labelledby="petal-sort-title">
       <div class="petal-panel-heading"><h3 id="petal-sort-title">Sorting room</h3><p id="petal-progress"></p></div>
       <div class="petal-envelope" id="petal-envelope">
-        <span class="petal-stamp" id="petal-stamp" aria-hidden="true">✿</span>
+        <span class="petal-id-stamp"><img src="decor/woodland-deer-stamp.webp" alt="Pink Clover Woods Resident ID stamp"></span>
         <p id="petal-item-kind"></p><p id="petal-item-address"></p>
       </div>
       <p id="petal-instruction">Read the address and choose a delivery tray.</p>
@@ -1043,10 +1048,10 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <button type="button" id="petal-replay" hidden>Start another shift</button>
     </section>
     <section id="petal-track" class="petal-panel" hidden aria-labelledby="petal-track-title">
-      <h3 id="petal-track-title">Parcel tracking</h3>
+      <h3 id="petal-track-title">Staff parcel tracking</h3>
       <p>Follow a story parcel along its delivery route.</p>
       <form id="petal-tracking-form">
-        <label>Tracking number <input name="code" maxlength="16" placeholder="PETAL-311" required></label>
+        <label>Tracking number <input name="code" maxlength="16" placeholder="PETAL-126" required></label>
         <button type="submit">Track parcel</button>
       </form>
       <div class="petal-samples" aria-label="Available story parcels">
@@ -1057,7 +1062,13 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <p id="petal-tracking-status" role="status"></p>
       <ol id="petal-timeline" class="petal-timeline"></ol>
     </section>
-    <section id="petal-letters" class="petal-panel" hidden aria-labelledby="petal-letters-title">
+    <section id="petal-parcels" class="petal-panel" hidden aria-labelledby="petal-parcels-title">
+      <h3 id="petal-parcels-title">My parcels</h3>
+      <p id="petal-parcels-status" role="status">Sign in to see parcels addressed to your Resident ID.</p>
+      <button type="button" id="petal-parcels-signin">Sign in</button>
+      <div id="petal-parcels-list"></div>
+    </section>
+    <section id="petal-letters" class="petal-panel" aria-labelledby="petal-letters-title">
       <h3 id="petal-letters-title">Resident letters</h3>
       <p>Have a letter to send? Bring the recipient’s Resident ID to the counter. Your sent and received letters are in My Space.</p>
       <button type="button" id="petal-open-mail">Open my letters</button>
@@ -1300,6 +1311,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <section class="resident-panel"><h3>My wardrobe</h3><p id="resident-closet-empty">Your purchased clothes will appear here.</p><ul id="resident-closet"></ul><a href="#thimble-and-bow">Visit the tailors</a></section>
         <section class="resident-panel" aria-labelledby="resident-post-title">
           <h3 id="resident-post-title">Petal Post Office</h3>
+          <p>Write a letter and address it to another resident. Quill will deliver it to their inbox.</p>
           <form id="resident-letter">
             <label>To Resident ID <input name="address" placeholder="PCW-00000001" maxlength="12" required></label>
             <label>Subject <input name="subject" maxlength="100"></label>

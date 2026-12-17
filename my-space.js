@@ -91,6 +91,7 @@ async function loadResident(version) {
   profileForm.hidden = false;
   status.textContent = '';
   renderResident();
+  if (!byId('petal-parcels').hidden) void loadPrivateParcels();
   if (resident) {
     fetchWallet();
     loadCloset();
@@ -105,6 +106,7 @@ async function syncSession(session) {
   const identity = session?.user ?? null;
   if (identity?.id === user?.id && user) return;
   user = identity;
+  clearParcelViewer();
   const version = ++sessionVersion;
   resident = null;
   byId('market-receipt').hidden = true;
@@ -239,8 +241,36 @@ function renderMessage(message) {
   const title = document.createElement('strong');
   title.textContent = sent ? 'To ' + message.recipient_address : message.sender_name + ' · ' + message.sender_address;
   const body = document.createElement('p');
-  body.textContent = message.subject ? message.subject + '\n' + message.body : message.body;
-  row.append(title, body);
+  body.textContent = message.body;
+  if (message.kind === 'letter') {
+    row.classList.add('petal-letter');
+    const envelope = document.createElement('details');
+    const cover = document.createElement('summary');
+    const stamp = document.createElement('img');
+    stamp.className = 'petal-letter-stamp';
+    stamp.src = 'decor/woodland-deer-stamp.webp';
+    stamp.alt = '';
+    const heading = document.createElement('strong');
+    heading.textContent = message.subject || 'Untitled letter';
+    const line = document.createElement('small');
+    line.textContent = sent ? 'Sent to ' + message.recipient_address : 'From ' + message.sender_name;
+    cover.append(stamp,heading,line);
+    const paper = document.createElement('div');
+    paper.className = 'petal-letter-paper';
+    const date = document.createElement('time');
+    date.dateTime = message.sent_at || '';
+    const posted = new Date(message.sent_at);
+    date.textContent = message.sent_at && Number.isFinite(posted.getTime())
+      ? new Intl.DateTimeFormat('en-BB',{dateStyle:'long',timeStyle:'short',timeZone:'America/Barbados'}).format(posted) : '';
+    const route = document.createElement('p');
+    route.textContent = 'From ' + message.sender_name + ' (' + message.sender_address + ') · To ' + message.recipient_address;
+    paper.append(date,route,body);
+    envelope.append(cover,paper);
+    row.append(envelope);
+  } else {
+    if (message.subject) body.textContent = message.subject + '\n' + message.body;
+    row.append(title,body);
+  }
   if (!sent && message.kind === 'letter') {
     const reply = document.createElement('button');
     reply.type = 'button';
@@ -251,7 +281,7 @@ function renderMessage(message) {
       fields.subject.value = ('Re: ' + message.subject).slice(0,100);
       fields.body.focus();
     });
-    row.append(reply);
+    row.querySelector('.petal-letter-paper').append(reply);
   }
   return row;
 }
@@ -1107,3 +1137,53 @@ groceryTill.addEventListener('submit',async event => {
 });
 displayText('clover-card-tail','VIRTUAL CARD');
 renderCart();
+
+function clearParcelViewer() {
+  byId('petal-parcels-list').replaceChildren();
+  byId('petal-parcels-signin').hidden = Boolean(user);
+  byId('petal-parcels-status').textContent = user ? 'Open My parcels to check for deliveries.' : 'Sign in to see parcels addressed to you.';
+}
+async function loadPrivateParcels() {
+  clearParcelViewer();
+  if (!user) return;
+  const version = sessionVersion;
+  const state = byId('petal-parcels-status');
+  state.textContent = 'Quill is checking for your parcels…';
+  try {
+    const {data,error} = await client.from('petal_resident_parcels')
+      .select('tracking_code,title,stages,current_stage').order('created_at',{ascending:false});
+    if (version !== sessionVersion) return;
+    if (error) {
+      state.textContent = error.code === 'PGRST205' || error.code === '42P01'
+        ? 'Private parcel tracking is awaiting its database setup.'
+        : 'Quill couldn’t check your parcels right now. Open My parcels again to retry.';
+      return;
+    }
+    state.textContent = data.length ? 'Parcels addressed to you' : 'Quill has no parcels for you right now.';
+    const list = byId('petal-parcels-list');
+    list.replaceChildren(...data.map(parcel => {
+      const card = document.createElement('details');
+      card.className = 'petal-personal-parcel';
+      const heading = document.createElement('summary');
+      heading.textContent = parcel.title + ' · ' + parcel.tracking_code;
+      const route = document.createElement('ol');
+      route.className = 'petal-timeline';
+      for (const [index,step] of parcel.stages.entries()) {
+        const row = document.createElement('li');
+        row.textContent = (index < parcel.current_stage ? '✓ ' : index === parcel.current_stage ? '● ' : '○ ') + step;
+        if (index === parcel.current_stage) row.setAttribute('aria-current','step');
+        route.append(row);
+      }
+      card.append(heading,route);
+      return card;
+    }));
+  } catch {
+    if (version === sessionVersion) state.textContent = 'Quill couldn’t reach the parcel desk.';
+  }
+}
+window.addEventListener('petal-request-parcels',loadPrivateParcels);
+byId('petal-open-mail').addEventListener('click', () => {
+  if (needResident('Sign in to send and read your Petal Post letters.')) return;
+  window.addEventListener('hashchange', () => byId('resident-letter').elements.address.focus(),{once:true});
+  openSpace();
+});
