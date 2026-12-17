@@ -10,7 +10,7 @@ function showPage(focus = false) {
     'firefly-weather':'weather', 'fairy-magazine':'print'
   };
   const segment = Object.hasOwn(newsSegments,route) ? newsSegments[route] : '';
-  const requested = segment ? 'news-station' : route === 'study' ? 'bramble-library' : route;
+  const requested = segment ? 'news-station' : route === 'study' ? 'bramble-library' : route === 'bramble-library' ? 'bramble-greeting' : route;
   if (segment) {
     for (const panel of document.querySelectorAll('[data-news-segment]')) panel.hidden = panel.dataset.newsSegment !== segment;
     for (const tab of document.querySelectorAll('[data-news-link]')) {
@@ -21,7 +21,7 @@ function showPage(focus = false) {
   const active = pages.find(page => page.id === requested) ?? pages[0];
   pages.forEach(page => { page.hidden = page !== active; });
   for (const link of document.querySelectorAll('.masthead nav a')) {
-    if (link.hash === '#' + active.id) link.setAttribute('aria-current','page');
+    if (link.hash === '#' + (active.id === 'bramble-greeting' ? 'bramble-library' : active.id)) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
   if (focus) {

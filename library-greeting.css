@@ -1,0 +1,51 @@
+#bramble-greeting { width:min(96%,53rem); max-width:53rem; }
+.bramble-librarian-room {
+  position:relative;
+  margin:.7rem 0;
+  isolation:isolate;
+  overflow:hidden;
+  aspect-ratio:750 / 422;
+  background:#704b3d;
+  border:1px solid #9d6880;
+  border-radius:.85rem;
+}
+.bramble-librarian-set,.bramble-librarian-desk {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.bramble-librarian-owl {
+  position:absolute;
+  width:20%;
+  height:auto;
+  left:51.9%;
+  bottom:35%;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 2px 2px #22161170);
+}
+.bramble-librarian-desk {
+  background:url("study-decor/library-desk.webp") center / 100% 100%;
+  clip-path:polygon(0 100%,27.6% 53.5%,31% 50%,40.5% 55.5%,40.5% 51%,44% 48%,48.5% 52.5%,48.5% 58.5%,53% 61%,73% 74%,70% 100%);
+}
+.bramble-librarian-dialogue {
+  margin-inline:auto;
+  max-width:40rem;
+  padding:1rem clamp(.75rem,3vw,1.35rem);
+  background:#fff2f8;
+  color:#592a44;
+  border:1px solid #cb9ab4;
+  border-radius:.75rem;
+}
+.bramble-librarian-dialogue p { margin:.15rem 0 .55rem; }
+.bramble-librarian-dialogue .actions { flex-wrap:wrap; gap:.5rem; align-items:center; }
+.bramble-librarian-dialogue .actions a {
+  display:inline-block;
+  padding:.37rem .65rem;
+  border:1px solid #b47899;
+  border-radius:.5rem;
+  color:#592a44;
+  background:#fffaff;
+}
+#bramble-chat { margin-top:.7rem; border-top:1px solid #cb9ab4; padding-top:.6rem; }
+html[data-fawn-theme="dark"] .bramble-librarian-dialogue { color:#fff1f9; background:#472d3a; }

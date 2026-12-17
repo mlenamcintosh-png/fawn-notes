@@ -14,7 +14,7 @@
 <script src="audited-recipe-photos.js?v=1" defer></script>
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
-<script src="room.js?v=news-station" defer></script>
+<script src="room.js?v=library-greeting" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -412,7 +412,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
 <link rel="stylesheet" href="fairy-dispatch.css">
-<link rel="stylesheet" href="news-station.css">
+<link rel="stylesheet" href="news-station.css?v=2">
+<link rel="stylesheet" href="library-greeting.css">
+<script defer src="library-greeting.js"></script>
 <script defer src="fairy-dispatch.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
@@ -596,7 +598,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="moods" class="section" aria-labelledby="mood-title"><div class="section-head"><h2 id="mood-title">Mood tracker</h2><button type="button" data-owner-only hidden data-add="moods">Log a mood</button></div><div id="moods-list"></div></section>
 <section hidden id="bookshelf" class="section bramble-shelf-page" aria-labelledby="books-title">
   <header class="bramble-shelf-heading">
-    <a href="#bramble-library">‹ Study dashboard</a>
+    <a href="#bramble-library">‹ Back to the librarian</a>
     <h2 id="books-title">The Reading Hour</h2>
     <p>Fawn’s bookshelf · Choose a book to open her review.</p>
     <button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button>
@@ -762,7 +764,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <h3 id="studio-news-title">Woodland headlines</h3>
     <figure class="news-screen news-studio">
       <img class="news-set" src="news-assets/studio.webp" alt="" width="1200" height="675">
-      <img class="news-anchor" src="news-assets/anchor.webp" alt="Percy, a ginger cat with a blue tie, at the microphone">
+      <img class="news-anchor" src="news-assets/anchor-clean.webp" alt="Percy, a ginger cat with a blue tie, at the microphone">
       <span class="news-desk-front" aria-hidden="true"></span>
       <figcaption><strong>Percy Paws</strong><span>Studio anchor</span></figcaption>
     </figure>
@@ -779,7 +781,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <figure class="news-screen news-outdoors" id="news-outdoors" data-scene="sun">
       <img class="news-set news-sun" src="news-assets/sun.webp" alt="" width="1200" height="675">
       <img class="news-set news-rain" src="news-assets/rain.webp" alt="" width="1080" height="607">
-      <img class="news-reporter" src="news-assets/reporter.webp" alt="Pip, a puppy in a red tie, reporting outside">
+      <img class="news-reporter" src="news-assets/reporter-clean.webp" alt="Pip, a puppy in a red tie, reporting outside">
       <figcaption><strong>Pip Clover</strong><span id="news-scene-caption">Outdoor weather reporter</span></figcaption>
     </figure>
     <blockquote id="news-weather-line">“Pip here, checking the conditions in Bridgetown for you.”</blockquote>
@@ -894,9 +896,31 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
   </section>
 </section>
+<section hidden id="bramble-greeting" class="section" aria-labelledby="bramble-greeting-title">
+  <h2 id="bramble-greeting-title">Bramble Library</h2>
+  <figure class="bramble-librarian-room">
+    <img class="bramble-librarian-set" src="study-decor/library-desk.webp" alt="" width="750" height="422">
+    <img class="bramble-librarian-owl" src="study-decor/owl.webp" alt="Bramble Library’s owl librarian sitting behind the desk">
+    <span class="bramble-librarian-desk" aria-hidden="true"></span>
+  </figure>
+  <div class="bramble-librarian-dialogue">
+    <p><strong>Mr. Alder, the librarian</strong></p>
+    <p>“Good to see you! What brings you to the library today?”</p>
+    <div class="actions">
+      <a href="#bookshelf">Looking for books</a>
+      <a href="#study">I came to study</a>
+      <button type="button" id="bramble-librarian-chat" aria-expanded="false" aria-controls="bramble-chat">Just came to chat</button>
+    </div>
+    <div id="bramble-chat" hidden>
+      <p id="bramble-chat-line" role="status"></p>
+      <button type="button" id="bramble-chat-more">Keep chatting</button>
+      <button type="button" id="bramble-chat-end">Back to the greeting</button>
+    </div>
+  </div>
+</section>
 <section hidden id="bramble-library" class="section bramble-dashboard" aria-labelledby="bramble-library-title">
   <nav class="bramble-sidebar" aria-label="Bramble Library">
-    <a href="#woodland-directory">‹ Directory</a>
+    <a href="#bramble-library">‹ Back to the librarian</a>
     <button type="button" data-bramble-panel="tasks">Tasks</button>
     <button type="button" data-bramble-panel="notes">Notes</button>
     <button type="button" data-bramble-panel="study" aria-pressed="true">Study</button>

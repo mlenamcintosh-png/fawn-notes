@@ -22,10 +22,10 @@
 .news-screen img,.news-desk-front { position:absolute; display:block; }
 .news-screen .news-set { inset:0; width:100%; height:100%; object-fit:fill; }
 .news-screen .news-anchor {
-  width:20%;
+  width:26%;
   height:auto;
-  left:50%;
-  bottom:18%;
+  left:46.6%;
+  top:40.5%;
   transform:translateX(-50%);
   filter:drop-shadow(0 3px 4px #37232485);
 }
