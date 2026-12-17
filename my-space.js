@@ -1037,27 +1037,49 @@ groceryTill.addEventListener('submit',async event => {
   const attempt = checkoutAttempt;
   paymentStatus.textContent = 'Clover is ringing up your cart…';
   try {
-    const {data,error} = await client.rpc('woodland_grocery_checkout',{
-      p_request:attempt.id,p_codes:cart.slice(),p_payment:attempt.payment,p_tender:attempt.tender
-    });
+    const args = {p_request:attempt.id,p_codes:cart.slice(),p_payment:attempt.payment,p_tender:attempt.tender};
+    let response = await client.rpc('woodland_grocery_checkout',args);
     if (version !== sessionVersion) return;
+    if (response.status === 401 || ['PGRST301','PGRST303','42501'].includes(response.error?.code)) {
+      const {data:refreshed} = await client.auth.refreshSession();
+      if (version !== sessionVersion) return;
+      if (refreshed.session?.user.id === attempt.account) {
+        response = await client.rpc('woodland_grocery_checkout',args);
+      }
+    }
+    if (version !== sessionVersion) return;
+    const {data,error} = response;
     if (error) {
-      const setup = error.code === 'PGRST202';
-      const rejected = error.code === 'P0001';
+      const code = error.code || '';
+      const rejected = code === 'P0001';
+      const setup = code === 'PGRST202';
+      const denied = response.status === 401 || response.status === 403 || ['PGRST301','PGRST303','42501'].includes(code);
       if (setup || rejected) { checkoutAttempt = null; storeCart(); }
-      paymentStatus.textContent = setup ? 'Cart payments need the supermarket database update.' :
-        rejected ? error.message : 'Payment could not be confirmed. Use the same payment control again to check it.';
+      paymentStatus.textContent = setup ? 'The supermarket payment function isn’t available yet.' :
+        rejected ? error.message :
+        denied ? 'The till couldn’t verify your sign-in. Sign out and sign back in, then resume the same cart.' :
+        'The till couldn’t confirm this payment. Use the same payment control to check it again. Reference ' +
+          (code || (response.status ? 'HTTP ' + response.status : 'CONNECTION')) + '.';
       return;
     }
-    showCash(data.cash);
-    paintReceipt(data);
+    if (!data || !Array.isArray(data.items) || typeof data.id !== 'string' || !Number.isFinite(data.total)) {
+      paymentStatus.textContent = 'The till returned an incomplete receipt. Try the same payment control again. Reference RECEIPT.';
+      return;
+    }
     cart = [];
     checkoutAttempt = null;
     storeCart();
     invalidateScan();
+    showCash(data.cash);
+    paintReceipt(data);
     fetchWallet();
   } catch {
-    if (version === sessionVersion) paymentStatus.textContent = 'Payment could not be confirmed. Use the same payment control again to check it.';
+    if (version === sessionVersion) {
+      const message = checkoutAttempt
+        ? 'The till lost its connection. Use the same payment control to check again. Reference CONNECTION.'
+        : 'Payment was confirmed, but the receipt couldn’t be shown. Check your Woodland wallet activity.';
+      (checkoutAttempt ? paymentStatus : cartStatus).textContent = message;
+    }
   } finally {
     paying = false;
     payable.disabled = false;
