@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=cart" defer></script>
-<script type="module" src="my-space.js?v=16"></script>
+<script type="module" src="my-space.js?v=17"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -467,7 +467,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="woodland-depth.css?v=3">
 <link rel="stylesheet" href="market-counter.css?v=4">
 <script defer src="market-counter.js?v=2"></script>
-<link rel="stylesheet" href="woodland-fitting.css">
+<link rel="stylesheet" href="woodland-fitting.css?v=2">
 </head>
 <body>
 <header class="masthead">
@@ -1232,17 +1232,24 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <summary>Woodland fitting room</summary>
       <div class="fitting-layout">
         <div>
-          <div class="fitting-stage"><canvas id="fitting-preview" width="600" height="650" role="img" aria-label="Woodland character preview"></canvas></div>
-          <div class="fitting-turn">
-            <button type="button" id="fitting-left" aria-label="Turn character left">↶</button>
-            <span>Drag to turn</span>
-            <button type="button" id="fitting-right" aria-label="Turn character right">↷</button>
-          </div>
+          <div class="fitting-stage"><canvas id="fitting-preview" width="48" height="48" role="img" aria-label="Woodland character preview"></canvas></div>
         </div>
         <form id="fitting-form">
-          <label>Animal <select name="animal"><option value="deer">Deer</option><option value="rabbit">Rabbit</option><option value="fox">Fox</option><option value="bear">Bear</option></select></label>
-          <label>Fur <select name="fur"><option value="hazel">Hazel</option><option value="oat">Oat</option><option value="russet">Russet</option><option value="ash">Ash</option></select></label>
-          <label>Outfit <select name="shirt"><option value="sage">Sage cardigan</option><option value="berry">Berry jumper</option><option value="denim">Blue overalls</option></select></label>
+          <div class="fitting-colours">
+            <fieldset data-colour="skin">
+              <legend>Skin colour</legend>
+              <div class="fitting-wheel" aria-hidden="true"><span></span></div>
+              <label>Lightness <input type="range" min="0" max="100" value="92" aria-label="Skin colour lightness"></label>
+              <label>Exact colour <input type="color" name="skin" value="#fce2db"></label>
+            </fieldset>
+            <fieldset data-colour="eyes">
+              <legend>Eyes colour</legend>
+              <div class="fitting-wheel" aria-hidden="true"><span></span></div>
+              <label>Lightness <input type="range" min="0" max="100" value="68" aria-label="Eyes colour lightness"></label>
+              <label>Exact colour <input type="color" name="eyes" value="#e87ab1"></label>
+            </fieldset>
+          </div>
+          <label>Outfit <select name="shirt"><option value="none">Base template</option><option value="sage">Sage cardigan</option><option value="berry">Berry jumper</option><option value="denim">Blue overalls</option></select></label>
           <label>Shoes <select name="shoes"><option value="boots">Chestnut boots</option><option value="slippers">Petal slippers</option><option value="none">Bare paws</option></select></label>
           <label>Hat <select name="hat"><option value="none">No hat</option><option value="beret">Berry beret</option><option value="straw">Straw hat</option></select></label>
           <label>Accessory <select name="accessory"><option value="none">None</option><option value="bow">Petal bow</option><option value="scarf">Oat scarf</option></select></label>
