@@ -37,7 +37,7 @@
       pitch:who === 'percy' ? 245 : 335,
       level:() => muted ? 0 : Number(volume.value)/100,
       done:() => {
-        if (linesPlayed === 1) dialogueTimer = setTimeout(() => deliver('pip'),1800);
+        if (linesPlayed === 1) dialogueTimer = setTimeout(() => deliver('pip'),Math.max(6500,text.length * 45));
       }
     });
   }

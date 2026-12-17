@@ -1018,7 +1018,7 @@ window.woodlandCatalog = [
         const buy = document.createElement('button');
         buy.type = 'button';
         buy.dataset.shopProduct = product.id;
-        buy.textContent = kind === 'grocery' ? 'Take to Clover' : 'Take to till';
+        buy.textContent = kind === 'grocery' ? 'Add to cart' : 'Take to till';
         card.append(image,name,price,source);
         if (kind === 'fashion') {
           const fit = document.createElement('button');

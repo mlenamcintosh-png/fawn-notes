@@ -402,8 +402,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
-<script src="shop-catalog.js?v=1" defer></script>
-<script type="module" src="my-space.js?v=8"></script>
+<script src="shop-catalog.js?v=cart" defer></script>
+<script type="module" src="my-space.js?v=9"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -418,13 +418,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="daily-dispatch.css?v=4">
 <link rel="stylesheet" href="news-station.css?v=5">
 <link rel="stylesheet" href="clinic-rooms.css">
-<script defer src="news-tv.js?v=3"></script>
+<script defer src="news-tv.js?v=4"></script>
 <link rel="stylesheet" href="library-greeting.css">
 <script defer src="library-greeting.js?v=2"></script>
 <script defer src="woodland-volume.js"></script>
 <script defer src="woodland-dialogue.js?v=3"></script>
 <script defer src="woodland-crosswords.js"></script>
-<script defer src="bramble-ambience.js"></script>
 <script defer src="daily-dispatch.js?v=2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
@@ -465,9 +464,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   .scrapbook-room-link .home-bedroom-photo { height:auto; aspect-ratio:1; object-fit:cover; }
   #recipes .bakery-list .collection-card .recipe-atlas-missing { height:100%; min-height:0; background:#f9dfeb; border-radius:.65rem; display:grid; place-items:center; color:#8c4b68; }
 </style>
-<link rel="stylesheet" href="woodland-depth.css?v=2">
-<link rel="stylesheet" href="market-counter.css">
-<script defer src="market-counter.js"></script>
+<link rel="stylesheet" href="woodland-depth.css?v=3">
+<link rel="stylesheet" href="market-counter.css?v=2">
+<script defer src="market-counter.js?v=2"></script>
 </head>
 <body>
 <header class="masthead">
@@ -945,14 +944,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
               <div class="bramble-tool-actions"><button type="button" id="bramble-timer-start">Start</button><button type="button" id="bramble-timer-reset">Reset</button></div>
               <p id="bramble-timer-status" role="status"></p>
             </section>
-            <section class="bramble-published bramble-sound" aria-labelledby="bramble-ambient-title">
-              <h3 id="bramble-ambient-title">Ambient sound</h3>
-              <label>Sound preset <select id="bramble-sound-preset"></select></label>
-              <label>Ambient volume <input id="bramble-volume" type="range" min="0" max="100" value="78"></label>
-              <button type="button" id="bramble-sound-toggle" aria-pressed="false">Start sound</button>
-              <p id="bramble-sound-status" role="status"></p>
-              <p><a href="https://pixabay.com/sound-effects/search/ambience/" target="_blank" rel="noopener noreferrer">Browse ambient recordings on Pixabay</a>. Review the license for any recording you plan to reuse.</p>
-            </section>
+
           </div>
         </div>
         <section id="bramble-panel-flashcards" class="bramble-published" data-bramble-view hidden>
@@ -1006,7 +998,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <section id="bramble-panel-help" class="bramble-published" data-bramble-view hidden>
           <h3>Using the study desk</h3>
           <p>Use Tasks to add an assignment and its due date. The right-hand panel sorts your work into overdue, to do, and done. Courses and Search filter that panel, and Calendar shows dated assignments.</p>
-          <p>Set a focus or break timer under Study, and mix the ambient sounds at whatever volume feels right. The Inbox opens Fawn Mail.</p>
+          <p>Set a focus or break timer under Study.</p>
         </section>
       </div>
       <aside class="bramble-todo" aria-labelledby="bramble-todo-title">
@@ -1126,6 +1118,19 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
           <button type="button" data-market-topic="chat">Just came to chat</button>
         </div>
       </div>
+  <section class="market-cart resident-panel" aria-labelledby="market-cart-title">
+    <h3 id="market-cart-title">Your grocery cart</h3>
+    <ul id="market-cart-items"></ul>
+    <p id="market-cart-total" role="status"></p>
+    <button type="button" id="market-cart-scan">Bring cart to Clover</button>
+    <p id="market-cart-status" role="status"></p>
+  </section>
+  <section class="market-receipt" id="market-receipt" aria-labelledby="market-receipt-title" hidden>
+    <h3 id="market-receipt-title">Clover Corner · Receipt</h3>
+    <p id="market-receipt-number"></p>
+    <ul id="market-receipt-lines"></ul>
+    <p id="market-receipt-total"></p>
+  </section>
   <form id="clover-cashier-form" class="resident-panel shop-till" hidden>
     <h3>Clover’s till</h3>
     <p id="clover-cashier-item"></p>
@@ -1193,33 +1198,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       </form>
       <p id="resident-mood-status" role="status"></p>
     </details>
-    <section class="resident-panel woodland-dressing" aria-labelledby="woodland-dressing-title">
-      <header><h3 id="woodland-dressing-title">Woodland dressing room</h3><p>Build an outfit for your woodland character.</p></header>
-      <div class="woodland-dressing-layout">
-        <div class="woodland-avatar-stage">
-          <div id="woodland-avatar-preview" role="img" aria-label="Your woodland character"></div>
-        </div>
-        <form id="woodland-avatar-form">
-          <label>Animal <select name="animal">
-            <option value="rabbit">Rabbit</option><option value="deer">Deer</option><option value="fox">Fox</option><option value="bear">Bear</option>
-          </select></label>
-          <label>Fur <select name="fur">
-            <option value="honey">Honey brown</option><option value="cream">Oat cream</option><option value="cocoa">Cocoa</option><option value="ash">Ash grey</option>
-          </select></label>
-          <label>Clothes <select name="clothes">
-            <option value="coat">Moss walking coat</option><option value="knit">Oat cable knit</option><option value="dress">Rose pinafore</option><option value="none">None</option>
-          </select></label>
-          <label>Shoes <select name="shoes">
-            <option value="boots">Chestnut walking boots</option><option value="mary">Berry strap shoes</option><option value="none">None</option>
-          </select></label>
-          <label>Accessory <select name="accessory">
-            <option value="scarf">Sage scarf</option><option value="bag">Leather satchel</option><option value="bow">Petal bow tie</option><option value="none">None</option>
-          </select></label>
-          <div class="actions"><button type="submit">Save outfit</button><button type="button" id="woodland-avatar-reset">Restore saved outfit</button></div>
-          <p id="woodland-avatar-status" role="status">Outfits are saved for your account in this browser.</p>
-        </form>
-      </div>
-    </section>
+
     <div class="resident-grid">
       <section class="resident-panel" aria-labelledby="resident-heading">
         <h3 id="resident-heading">Your Resident ID</h3>

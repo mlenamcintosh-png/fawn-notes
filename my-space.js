@@ -1,4 +1,3 @@
-import './woodland-avatar.js';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 
 const byId = id => document.getElementById(id);
@@ -58,7 +57,6 @@ function renderResident() {
   byId('resident-edit').textContent = 'Edit ID';
   byId('resident-edit').setAttribute('aria-expanded','false');
   if (!resident) return;
-  window.dispatchEvent(new CustomEvent('woodland-avatar-resident',{detail:resident.animal}));
   for (const field of ['display_name','animal','birth_day','birth_month','birth_year','sex']) {
     profileForm.elements[field].value = resident[field] ?? '';
   }
@@ -107,9 +105,9 @@ async function syncSession(session) {
   const identity = session?.user ?? null;
   if (identity?.id === user?.id && user) return;
   user = identity;
-  window.dispatchEvent(new CustomEvent('woodland-avatar-account',{detail:user?.id ?? null}));
   const version = ++sessionVersion;
   resident = null;
+  byId('market-receipt').hidden = true;
   syncJournal();
   void syncResidentMood();
   messages = [];
@@ -133,12 +131,15 @@ async function syncSession(session) {
   }
   if (authDialog.open) authDialog.close();
   if (returnedFromEmail) {
-    let journalReturn=false;
+    let journalReturn=false, groceryReturn=false;
     try {
       journalReturn=sessionStorage.getItem('fawn-return-to-journal')==='true';
       sessionStorage.removeItem('fawn-return-to-journal');
+      groceryReturn=sessionStorage.getItem('fawn-return-to-groceries')==='true';
+      sessionStorage.removeItem('fawn-return-to-groceries');
     } catch {}
     if (journalReturn) location.hash='journal';
+    else if (groceryReturn) location.hash='clover-corner';
     else if (shopItems.has(pendingProduct)) location.hash = shopItems.get(pendingProduct).kind === 'grocery' ? 'clover-corner' : 'thimble-and-bow';
     else openSpace();
   }
@@ -516,7 +517,7 @@ const fashionTill = byId('tailor-till');
 const tillFor = product => product.kind === 'grocery' ? groceryTill : fashionTill;
 function displaySelectedProduct(focus = false) {
   const product = shopItems.get(pendingProduct);
-  if (!product) return;
+  if (!product || product.kind === 'grocery') return;
   const till = tillFor(product);
   const grocery = till === groceryTill;
   if (!grocery && location.hash === '#thimble-and-bow' && byId('tailor-shop').hidden) {
@@ -539,14 +540,18 @@ function showResumedCheckout() {
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-shop-product]');
   if (!button) return;
-  groceryTill.hidden = true;
+  const product = shopItems.get(button.dataset.shopProduct);
+  if (!product) return;
+  if (product.kind === 'grocery') {
+    addGrocery(product.id);
+    return;
+  }
   fashionTill.hidden = true;
-  pendingProduct = button.dataset.shopProduct;
+  pendingProduct = product.id;
   try { sessionStorage.setItem('fawn-pending-shop-item',pendingProduct); } catch {}
   displaySelectedProduct(true);
 });
 for (const [till, tenderId, cancelId, statusId] of [
-  [groceryTill,'clover-cash-tender','clover-cashier-cancel','clover-cashier-status'],
   [fashionTill,'tailor-cash-tender','tailor-till-cancel','tailor-till-status']
 ]) {
   till.elements.payment.addEventListener('change', () => {
@@ -836,3 +841,195 @@ moodForm.addEventListener('submit',async event => {
   }
 });
 void refreshPublicMoods();
+
+const cartItems = byId('market-cart-items');
+const cartTotal = byId('market-cart-total');
+const cartStatus = byId('market-cart-status');
+const scanControl = byId('market-cart-scan');
+const payable = groceryTill.querySelector('button[type="submit"]');
+const paymentStatus = byId('clover-cashier-status');
+const cartStore = 'fawn-grocery-cart-v1';
+const attemptStore = 'fawn-grocery-attempt-v1';
+let cart = [];
+let checkoutAttempt = null;
+let scanId = 0;
+let scanned = false;
+let paying = false;
+function storeCart() {
+  try {
+    sessionStorage.setItem(cartStore,JSON.stringify(cart));
+    if (checkoutAttempt) sessionStorage.setItem(attemptStore,JSON.stringify(checkoutAttempt));
+    else sessionStorage.removeItem(attemptStore);
+  } catch {}
+}
+try {
+  const stored = JSON.parse(sessionStorage.getItem(cartStore));
+  if (Array.isArray(stored)) cart = stored.filter(id => shopItems.get(id)?.kind === 'grocery').slice(0,40);
+  const attempt = JSON.parse(sessionStorage.getItem(attemptStore));
+  if (attempt?.id && attempt.account && cart.length) checkoutAttempt = attempt;
+} catch {}
+function cartInCents() { return cart.reduce((total,id) => total + shopItems.get(id).cents,0); }
+function cartMoney(cents) { return money.format(cents/100); }
+function setGroceryPayment() {
+  const cash = groceryTill.elements.payment.value === 'buy_cash';
+  byId('clover-cash-tender').hidden = !cash;
+  groceryTill.elements.cash.required = cash;
+}
+function renderCart() {
+  const quantities = new Map();
+  for (const id of cart) quantities.set(id,(quantities.get(id)||0)+1);
+  cartItems.replaceChildren(...Array.from(quantities,([id,count]) => {
+    const product = shopItems.get(id), line = document.createElement('li');
+    const text = document.createElement('span');
+    text.textContent = count + ' × ' + product.name + ' · ' + cartMoney(count*product.cents);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '−';
+    remove.setAttribute('aria-label','Remove one ' + product.name);
+    remove.disabled = Boolean(checkoutAttempt) || paying;
+    remove.addEventListener('click', () => {
+      cart.splice(cart.indexOf(id),1);
+      invalidateScan();
+      storeCart();
+      renderCart();
+    });
+    line.append(text,remove);
+    return line;
+  }));
+  cartTotal.textContent = cart.length ? cart.length + ' item' + (cart.length === 1 ? '' : 's') + ' · ' + cartMoney(cartInCents()) : 'Your cart is empty.';
+  scanControl.disabled = !cart.length || paying;
+  const locked = Boolean(checkoutAttempt) || paying;
+  groceryTill.elements.payment.disabled = locked;
+  groceryTill.elements.cash.disabled = locked;
+  byId('clover-cashier-cancel').disabled = locked;
+}
+function invalidateScan() {
+  scanId++;
+  scanned = false;
+  scanControl.textContent = 'Bring cart to Clover';
+  groceryTill.hidden = true;
+  cartStatus.textContent = '';
+}
+function addGrocery(id) {
+  if (checkoutAttempt || paying) {
+    cartStatus.textContent = 'Finish checking the open payment before editing your cart.';
+    return;
+  }
+  if (cart.length >= 40) { cartStatus.textContent = 'This cart holds up to 40 items.'; return; }
+  cart.push(id);
+  invalidateScan();
+  storeCart();
+  renderCart();
+  cartStatus.textContent = shopItems.get(id).name + ' added.';
+}
+function scanTone() {
+  if (!scanAudio || scanAudio.state !== 'running') return;
+  const level = window.woodlandVolume?.master() ?? 1;
+  if (!level) return;
+  const now = scanAudio.currentTime, wave = scanAudio.createOscillator(), gain = scanAudio.createGain();
+  wave.frequency.value = 1120;
+  gain.gain.setValueAtTime(.12 * level,now);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.08);
+  wave.connect(gain).connect(scanAudio.destination);
+  wave.start(now); wave.stop(now+.09);
+  wave.onended = () => { wave.disconnect(); gain.disconnect(); };
+}
+let scanAudio;
+scanControl.addEventListener('click',async () => {
+  if (!cart.length || paying) return;
+  const serial = ++scanId;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  try {
+    if (Audio) { scanAudio ||= new Audio(); void scanAudio.resume().catch(() => {}); }
+  } catch {}
+  scanControl.disabled = true;
+  groceryTill.hidden = true;
+  byId('market-receipt').hidden = true;
+  const codes = cart.slice();
+  let running = 0;
+  for (const [index,id] of codes.entries()) {
+    const product = shopItems.get(id);
+    running += product.cents;
+    cartStatus.textContent = 'Scanning ' + (index+1) + ' of ' + codes.length + ' · ' + product.name + ' · ' + cartMoney(running);
+    scanTone();
+    await new Promise(resolve => setTimeout(resolve,codes.length > 16 ? 145 : 300));
+    if (serial !== scanId) return;
+  }
+  if (checkoutAttempt) {
+    groceryTill.elements.payment.value = checkoutAttempt.payment;
+    groceryTill.elements.cash.value = checkoutAttempt.tender/100;
+  }
+  setGroceryPayment();
+  scanned = true;
+  groceryTill.hidden = false;
+  cartStatus.textContent = 'Clover scanned all ' + codes.length + ' · ' + cartMoney(running);
+  displayText('clover-cashier-item','Cart total · ' + cartMoney(running));
+  paymentStatus.textContent = checkoutAttempt ? 'A payment may be pending. Press Pay Clover to check it safely.' : '';
+  renderCart();
+  payable.focus({preventScroll:true});
+});
+groceryTill.elements.payment.addEventListener('change',setGroceryPayment);
+byId('clover-cashier-cancel').addEventListener('click',() => { invalidateScan(); renderCart(); scanControl.focus(); });
+function paintReceipt(receipt) {
+  const lines = receipt.items.map(item => {
+    const li = document.createElement('li');
+    li.textContent = item.quantity + ' × ' + item.name + ' · ' + cartMoney(item.quantity*item.cents);
+    return li;
+  });
+  byId('market-receipt-lines').replaceChildren(...lines);
+  const date = new Intl.DateTimeFormat('en-BB',{dateStyle:'medium',timeZone:'America/Barbados'}).format(new Date(receipt.created));
+  displayText('market-receipt-number',date + ' · ' + receipt.id.slice(0,8).toUpperCase());
+  displayText('market-receipt-total','Total ' + cartMoney(receipt.total) + (receipt.payment === 'buy_cash' ? ' · Cash · Change ' + cartMoney(receipt.change) : ' · Woodland card'));
+  byId('market-receipt').hidden = false;
+}
+groceryTill.addEventListener('submit',async event => {
+  event.preventDefault();
+  if (!scanned || paying || !cart.length) return;
+  if (!user) {
+    try { sessionStorage.setItem('fawn-return-to-groceries','true'); } catch {}
+  }
+  if (needResident('Sign in to pay for your cart with your Woodland card or cash.')) return;
+  if (checkoutAttempt && checkoutAttempt.account !== user.id) {
+    paymentStatus.textContent = 'This payment belongs to another account. Sign in with that account to check it.';
+    return;
+  }
+  checkoutAttempt ||= {
+    id:crypto.randomUUID(),account:user.id,
+    payment:groceryTill.elements.payment.value,tender:moneyCents(groceryTill.elements.cash.value)
+  };
+  storeCart();
+  paying = true;
+  payable.disabled = true;
+  renderCart();
+  const version = sessionVersion;
+  const attempt = checkoutAttempt;
+  paymentStatus.textContent = 'Clover is ringing up your cart…';
+  try {
+    const {data,error} = await client.rpc('woodland_grocery_checkout',{
+      p_request:attempt.id,p_codes:cart.slice(),p_payment:attempt.payment,p_tender:attempt.tender
+    });
+    if (version !== sessionVersion) return;
+    if (error) {
+      const setup = error.code === 'PGRST202';
+      const rejected = error.code === 'P0001';
+      if (setup || rejected) { checkoutAttempt = null; storeCart(); }
+      paymentStatus.textContent = setup ? 'Cart payments need the supermarket database update.' :
+        rejected ? error.message : 'Payment could not be confirmed. Press Pay Clover again to check the same payment.';
+      return;
+    }
+    showCash(data.cash);
+    paintReceipt(data);
+    cart = [];
+    checkoutAttempt = null;
+    storeCart();
+    invalidateScan();
+    fetchWallet();
+  } catch {
+    if (version === sessionVersion) paymentStatus.textContent = 'Payment could not be confirmed. Press Pay Clover again to check the same payment.';
+  } finally {
+    paying = false;
+    payable.disabled = false;
+    renderCart();
+  }
+});
+renderCart();

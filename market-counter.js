@@ -2,7 +2,7 @@
   const line = document.getElementById('market-cashier-line');
   const replies = {
     browse:['“The aisle menu is just beside my till. Try Produce if you’re after something fresh, or search for an ingredient by name.”'],
-    checkout:['“Pick an item from an aisle and use its buy button. When it comes to my till, you can pay with your Woodland card or cash.”'],
+    checkout:['“Add the groceries you want to your cart, then bring it to me. I’ll scan each item and ring it all up together.”'],
     chat:[
       '“Someone asked if we had any seedless strawberries. I told them I’d ask the strawberries.”',
       '“The bakery mouse just bought a bag of flour twice his size. He insisted he could carry it home himself.”',
