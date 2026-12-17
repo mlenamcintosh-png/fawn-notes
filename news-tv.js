@@ -51,7 +51,7 @@
   }
 
   function setVolume() {
-    if (bus) bus.gain.setTargetAtTime(muted ? 0 : Number(volume.value) / 100, context.currentTime, .02);
+    if (bus) bus.gain.setTargetAtTime(muted ? 0 : Number(volume.value) / 100 * window.woodlandVolume.master(), context.currentTime, .02);
   }
 
   function cutTheme() {
@@ -87,7 +87,7 @@
         voice.type = note < 65 ? 'triangle' : 'sawtooth';
         voice.frequency.value = 440 * 2 ** ((note - 69) / 12);
         gain.gain.setValueAtTime(.0001,time);
-        gain.gain.exponentialRampToValueAtTime(note < 65 ? .14 : .055,time + .025);
+        gain.gain.exponentialRampToValueAtTime(note < 65 ? .23 : .093,time + .025);
         gain.gain.exponentialRampToValueAtTime(.0001,time + length);
         voice.connect(gain).connect(bus);
         voice.start(time);
@@ -114,6 +114,7 @@
     }
   });
   volume.addEventListener('input',setVolume);
+  window.addEventListener('woodland-volume-change',setVolume);
   mute.addEventListener('click', () => {
     muted = !muted;
     mute.setAttribute('aria-pressed',String(muted));

@@ -3,10 +3,10 @@
   const dateKey = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Barbados',year:'numeric',month:'2-digit',day:'2-digit'});
   const dateLabel = new Intl.DateTimeFormat('en-BB',{dateStyle:'full',timeZone:'UTC'});
   const images = [
-    ['At the edge of the hedge','The fairy photo desk spotted Fawn pausing in the shade on the way home.'],
-    ['Caught mid-step','Fawn stopped in the long grass and looked back just as a fairy pressed the shutter.'],
-    ['A face in the leaves','Our smallest photographer nearly walked past Fawn. Those spots disappear surprisingly well under a leafy canopy.'],
-    ['Down by the water','Sunlight bounced off the creek as Fawn stepped over a fallen branch.']
+    ['Fawn’s “one biscuit” rule under review','Fawn told Moonbeam Bakery she only wanted one biscuit. The Fairy Photo Desk spotted her taking the scenic route home with a second paper bag. Fawn says it was for a friend. No friend has come forward.'],
+    ['The picnic’s fastest guest','Fawn said she was “just popping by” the picnic. A fairy snapped this at the exact moment she heard someone announce second helpings. Witnesses say she made it back before the cake knife hit the plate.'],
+    ['Fawn’s secret reading nook exposed','Fawn told Mr. Alder she’d find somewhere quiet to read. Our photographer spotted her in the hedge, where the real attraction appears to be an excellent view of the bakery’s back door.'],
+    ['A creekside alibi','Fawn said she went down to the creek to clear her head. A fairy counted three trips past the stepping stone and one very suspicious scent of cinnamon. The bakery declined to comment on its missing corner bun.']
   ];
   const jobs = [
     ['Tray assistant','Moonbeam Bakery','Help sort the morning bakes.','recipes'],
@@ -29,12 +29,6 @@
     {title:'Rosy maple moth', scientific:'Dryocampa rubicunda', image:'decor/dispatch-moth.webp', alt:'Pink and yellow rosy maple moth',
       detail:'The pink-and-yellow adult does not eat. Feeding happens earlier, when the caterpillars chew maple or oak leaves. Young caterpillars often feed together on a leaf, then become more solitary as they grow. The green caterpillar can blend with foliage, whereas the adult is conspicuously pink and yellow. Adults use their antennae to detect airborne chemical signals when looking for a mate.',
       source:'https://biokids.umich.edu/critters/Dryocampa_rubicunda/', photo:'https://www.anna-reikher.com/cdn/shop/files/real-rosy-maple-moth-reference.jpg?v=1759331336'}
-  ];
-  const crosswords = [
-    ['CLOVER','A low plant whose leaves often have three leaflets.',[['ACORN','An oak’s seed'],['MOTH','A winged insect often seen near lamps'],['PETAL','One colourful part of a flower']]],
-    ['VIOLET','A flower also known for its purple colour.',[['VASE','A container for cut flowers'],['OWL','Mr. Alder is one'],['DEER','Fawn is one']]],
-    ['FERN','A plant with fronds that reproduces by spores.',[['FAWN','A young deer'],['RAIN','Drops that fall from clouds']]],
-    ['BLOOM','What a flower does when it opens.',[['BEE','A buzzing pollinator'],['POND','A small body of still water'],['MOSS','A soft green carpet on damp stones']]]
   ];
   const sudokuClues = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
   const sudokuSolution = '534678912672195348198342567859761423426853791713924856961537284287419635345286179';
@@ -67,7 +61,6 @@
     rows.forEach((row,y) => [...row].forEach((letter,x) => {
       const cell = node('div');
       cell.className = 'dispatch-cell';
-      if (!sudoku && x === 4) cell.classList.add('spine');
       if (letter === '.') {
         cell.classList.add('blank');
         cell.setAttribute('aria-hidden','true');
@@ -150,20 +143,22 @@
     grid('sudoku',solved,givens);
     grid('sudoku',solved,null,true);
 
-    const [spine,down,across] = crosswords[day%crosswords.length];
-    const rows = [...spine].map(letter => ['.','.','.','.',letter,'.','.','.','.']);
-    const starts = new Map([['0:4','↓']]);
-    const clueList = node('ol');
-    across.forEach(([word,clue],i) => {
-      const y = i*2, x = 4-word.indexOf(spine[y]);
-      [...word].forEach((letter,offset) => {rows[y][x+offset]=letter;});
-      starts.set(y+':'+x, x===4 && y===0 ? '1↓' : String(i+1));
-      clueList.append(node('li',clue));
-    });
-    get('crossword-clues').replaceChildren(node('strong','Across'),clueList,node('p','Down (shaded spine) · '+down));
-    const crosswordRows = rows.map(row => row.join(''));
-    grid('crossword',crosswordRows,null,false,starts);
-    grid('crossword',crosswordRows,null,true,starts);
+    const crossword = window.woodlandCrosswords[day%window.woodlandCrosswords.length];
+    const starts = new Map(), clues = node('div');
+    for (const [direction,title] of [['A','Across'],['D','Down']]) {
+      const list = node('ol');
+      for (const [number,d,y,x,clue] of crossword.clues) {
+        starts.set(y+':'+x,String(number));
+        if (direction !== d) continue;
+        const row = node('li',clue);
+        row.value = number;
+        list.append(row);
+      }
+      clues.append(node('h4',title),list);
+    }
+    get('crossword-clues').replaceChildren(clues);
+    grid('crossword',crossword.rows,null,false,starts);
+    grid('crossword',crossword.rows,null,true,starts);
   }
   document.addEventListener('DOMContentLoaded', () => { paint(); setInterval(paint,60000); });
 })();

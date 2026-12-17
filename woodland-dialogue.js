@@ -21,13 +21,14 @@
     if (!toggle.checked || audio?.state !== 'running' || level <= 0) return;
     const now = audio.currentTime;
     const voice = audio.createOscillator(), envelope = audio.createGain(), vowel = audio.createBiquadFilter();
-    voice.type = 'triangle';
+    voice.type = 'sawtooth';
     voice.frequency.setValueAtTime(pitch + (letter.codePointAt(0)%11)*12,now);
     voice.frequency.exponentialRampToValueAtTime(pitch*.91,now+.058);
     vowel.type = 'bandpass';
-    vowel.frequency.value = 520 + (letter.codePointAt(0)%7)*145;
+    vowel.frequency.value = 850 + (letter.codePointAt(0)%7)*190;
+    vowel.Q.value = .65;
     envelope.gain.setValueAtTime(.001,now);
-    envelope.gain.exponentialRampToValueAtTime(.09*level+.001,now+.016);
+    envelope.gain.exponentialRampToValueAtTime(.49*level+.001,now+.016);
     envelope.gain.exponentialRampToValueAtTime(.0001,now+.067);
     voice.connect(vowel).connect(envelope).connect(audio.destination);
     voice.start(now); voice.stop(now+.075);
@@ -37,26 +38,23 @@
     clearTimeout(active.get(target));
     active.delete(target);
   }
-  function speak(target,text,{pitch=260,level=()=>.55,done=()=>{}}={}) {
+  function speak(target,text,{pitch=260,level=()=>1,done=()=>{}}={}) {
     stop(target);
     const visible = document.createElement('span'), accessible = document.createElement('span');
     visible.setAttribute('aria-hidden','true');
     accessible.className = 'woodland-dialogue-accessible';
     accessible.textContent = text;
     target.replaceChildren(visible,accessible);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      visible.textContent = text;
-      done();
-      return;
-    }
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) visible.textContent = text;
     const letters = Array.from(text);
     let index = 0;
     function step() {
       if (target.getClientRects().length === 0) { stop(target); return; }
       const letter = letters[index++];
       if (!letter) { stop(target); done(); return; }
-      visible.textContent += letter;
-      if (/\p{L}/u.test(letter) && index%2) chirp(letter,pitch,level());
+      if (!reduced) visible.textContent += letter;
+      if (/\p{L}/u.test(letter)) chirp(letter,pitch,level() * window.woodlandVolume.master() * window.woodlandVolume.chatter());
       active.set(target,setTimeout(step,/[.!?]/.test(letter) ? 105 : 29));
     }
     step();

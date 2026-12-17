@@ -14,7 +14,8 @@
 <script src="audited-recipe-photos.js?v=1" defer></script>
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
-<script src="room.js?v=library-greeting" defer></script>
+<script src="board-books.js" defer></script>
+<script src="room.js?v=volume-shelf" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -403,23 +404,26 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script type="module" src="my-space.js?v=7"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
-<script src="reading-room.js?v=3" defer></script>
+<script src="reading-room.js?v=4" defer></script>
 <link rel="stylesheet" href="bramble-library.css?v=2">
-<script src="bramble-library.js?v=3" defer></script>
+<script src="bramble-library.js?v=4" defer></script>
 <link rel="stylesheet" href="resident-gazette.css?v=1">
 <link rel="stylesheet" href="juniper-clinic.css">
 <link rel="stylesheet" href="resident-study.css">
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
 <link rel="stylesheet" href="fairy-dispatch.css">
-<link rel="stylesheet" href="daily-dispatch.css">
+<link rel="stylesheet" href="daily-dispatch.css?v=2">
 <link rel="stylesheet" href="news-station.css?v=5">
 <link rel="stylesheet" href="clinic-rooms.css">
-<script defer src="news-tv.js?v=2"></script>
+<script defer src="news-tv.js?v=3"></script>
 <link rel="stylesheet" href="library-greeting.css">
 <script defer src="library-greeting.js?v=2"></script>
-<script defer src="woodland-dialogue.js"></script>
-<script defer src="daily-dispatch.js"></script>
+<script defer src="woodland-volume.js"></script>
+<script defer src="woodland-dialogue.js?v=2"></script>
+<script defer src="woodland-crosswords.js"></script>
+<script defer src="bramble-ambience.js"></script>
+<script defer src="daily-dispatch.js?v=2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
@@ -604,7 +608,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <header class="bramble-shelf-heading">
     <a href="#bramble-library">‹ Back to the librarian</a>
     <h2 id="books-title">The Reading Hour</h2>
-    <p>Fawn’s bookshelf · Choose a book to open her review.</p>
+    <p>Fawn’s bookshelf · Choose a book to see its cover and any reading notes. <a href="https://www.pinterest.com/mlenamcintosh/horror-books/" target="_blank" rel="noopener noreferrer">Fawn’s Pinterest book board</a></p>
     <button type="button" data-owner-only hidden data-add="bookshelf">Add a book</button>
   </header>
   <div class="bramble-shelf-scene">
@@ -793,7 +797,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <section class="news-segment" data-news-segment="studio" aria-labelledby="studio-news-title">
     <h3 id="studio-news-title">Woodland headlines</h3>
     <figure class="news-benches" id="news-benches">
-      <img class="news-bench-set" src="news-assets/benches.webp" alt="" width="736" height="414">
+      <img class="news-bench-set" src="news-assets/benches-cropped.webp" alt="" width="736" height="378">
       <img class="news-bench-anchor news-percy" src="news-assets/anchor-clean.webp" alt="Percy Paws on the left bench">
       <img class="news-bench-anchor news-pip" src="news-assets/reporter-clean.webp" alt="Pip Clover on the right bench">
     </figure>
@@ -845,7 +849,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <div id="dispatch-sudoku"></div><button type="button" data-check-puzzle="sudoku">Check my grid</button><p id="dispatch-sudoku-status" role="status"></p>
     </section>
     <section class="dispatch-page" data-dispatch-page hidden>
-      <h3>Daily Crossword</h3><p>Enter one letter per square. The shaded spine is the down answer.</p>
+      <h3>Daily Crossword</h3><p>Enter one letter per square. Work across and down using all 30 clues.</p>
       <div id="dispatch-crossword"></div><div id="dispatch-crossword-clues"></div><button type="button" data-check-puzzle="crossword">Check my grid</button><p id="dispatch-crossword-status" role="status"></p>
     </section>
     <section class="dispatch-page" data-dispatch-page hidden>
@@ -869,7 +873,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="news-tv-controls" aria-label="Television controls">
       <button type="button" id="news-tv-power" aria-pressed="false" aria-controls="news-tv-broadcast">⏻ Power</button>
       <label for="news-tv-volume">Volume</label>
-      <input id="news-tv-volume" type="range" min="0" max="100" value="40">
+      <input id="news-tv-volume" type="range" min="0" max="100" value="85">
       <button type="button" id="news-tv-mute" aria-pressed="false">Mute</button>
     </div>
   </div>
@@ -938,15 +942,11 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
             </section>
             <section class="bramble-published bramble-sound" aria-labelledby="bramble-ambient-title">
               <h3 id="bramble-ambient-title">Ambient sound</h3>
-              <label>Sound preset <select id="bramble-sound-preset"><option value="">Custom mix</option><option value="rain">Rainy window</option><option value="ocean">Seaside</option><option value="quiet">Quiet focus</option></select></label>
-              <div class="bramble-timer-inputs">
-                <label>Rain <input id="bramble-rain" type="range" min="0" max="100" value="45"></label>
-                <label>Brown noise <input id="bramble-brown" type="range" min="0" max="100" value="25"></label>
-                <label>Ocean <input id="bramble-ocean" type="range" min="0" max="100" value="0"></label>
-                <label>Volume <input id="bramble-volume" type="range" min="0" max="100" value="35"></label>
-              </div>
+              <label>Sound preset <select id="bramble-sound-preset"></select></label>
+              <label>Ambient volume <input id="bramble-volume" type="range" min="0" max="100" value="78"></label>
               <button type="button" id="bramble-sound-toggle" aria-pressed="false">Start sound</button>
               <p id="bramble-sound-status" role="status"></p>
+              <p><a href="https://pixabay.com/sound-effects/search/ambience/" target="_blank" rel="noopener noreferrer">Browse ambient recordings on Pixabay</a>. Review the license for any recording you plan to reuse.</p>
             </section>
           </div>
         </div>
@@ -1273,6 +1273,8 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <li><a data-card-nfc-link="bank" href="https://mlenamcintosh-png.github.io/fawn-notes/#clover-bank">Pink Clover Bank link</a></li>
       </ul>
     </details>
+    <label>Site volume <input id="woodland-master-volume" type="range" min="0" max="100" value="100"></label>
+    <label>Character volume <input id="woodland-chatter-volume" type="range" min="0" max="100" value="100"></label>
     <label class="preference"><input id="woodland-voice-toggle" type="checkbox" checked> Character chatter sounds</label>
     <input id="radio-volume" type="range" min="0" max="100" value="45" hidden>
     <div class="actions"><button class="primary">Done</button><button id="settings-terms" type="button">Terms</button></div>
@@ -1345,7 +1347,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=16" defer></script>
+<script src="profile-phone.js?v=17" defer></script>
 
 <dialog id="space-auth" aria-labelledby="space-auth-title">
   <form method="dialog" class="close"><button aria-label="Close sign-in">×</button></form>

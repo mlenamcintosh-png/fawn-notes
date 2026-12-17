@@ -322,13 +322,6 @@ function renderCollection(key) {
     }[key];
     if (key === 'bookshelf') {
       button.classList.add('bramble-book');
-      if (item.id === 'the-day-of-the-door') {
-        const cover = element('img', '', 'bramble-book-cover');
-        cover.src = 'study-decor/day-of-door.webp';
-        cover.alt = '';
-        cover.loading = 'lazy';
-        button.append(cover);
-      }
       button.append(element('span', item.title, 'bramble-book-title'), element('small', detail, 'bramble-book-rating'));
     } else button.append(element('span', item.title), element('small', detail));
     button.addEventListener('click', () => openCollection(key, item));
@@ -435,7 +428,14 @@ function openCollection(key, item, selectedDate) {
         : name === 'finished' ? 'Complete' : item[name];
       details.append(element('dt', caption), element('dd', value));
     }
-    collectionFields.append(details);
+    if (key === 'bookshelf' && (item.cover || item.id === 'the-day-of-the-door')) {
+      const layout = element('div','','bramble-cover-layout');
+      const cover = element('img','','bramble-review-cover');
+      cover.src = item.cover || 'study-decor/day-of-door.webp';
+      cover.alt = 'Cover of '+item.title;
+      layout.append(cover,details);
+      collectionFields.append(layout);
+    } else collectionFields.append(details);
     if (key === 'bookshelf' && item.ratingSource) {
       const source = element('a', 'Goodreads community rating');
       source.href = item.ratingSource;

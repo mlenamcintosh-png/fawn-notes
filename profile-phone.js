@@ -163,7 +163,7 @@ function playJobPing() {
   if (!jobsState.sound || jobAudio?.state !== 'running') return;
   const now = jobAudio.currentTime;
   const volume = jobAudio.createGain();
-  volume.gain.setValueAtTime(.12, now);
+  volume.gain.setValueAtTime(.001 + .27 * window.woodlandVolume.master(), now);
   volume.gain.exponentialRampToValueAtTime(.001, now + .32);
   volume.connect(jobAudio.destination);
   const tone = jobAudio.createOscillator();
@@ -343,6 +343,7 @@ const keypadRows = [697, 770, 852, 941];
 const keypadColumns = [1209, 1336, 1477];
 
 function playKeypadTone(digit) {
+  if (!window.woodlandVolume.master()) return;
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
   try {
@@ -353,8 +354,8 @@ function playKeypadTone(digit) {
     for (const oscillator of keypadTone || []) oscillator.stop(start);
     const envelope = keypadContext.createGain();
     envelope.gain.setValueAtTime(0, start);
-    envelope.gain.linearRampToValueAtTime(.075, start + .006);
-    envelope.gain.setValueAtTime(.075, start + .085);
+    envelope.gain.linearRampToValueAtTime(.17 * window.woodlandVolume.master(), start + .006);
+    envelope.gain.setValueAtTime(.17 * window.woodlandVolume.master(), start + .085);
     envelope.gain.linearRampToValueAtTime(0, start + .11);
     envelope.connect(keypadContext.destination);
     keypadTone = [keypadRows[Math.floor(index / 3)], keypadColumns[index % 3]].map(frequency => {
@@ -377,7 +378,6 @@ function enterDialDigit(digit) {
 }
 let answerTimer;
 let hangupTimer;
-let callVoice;
 function showDigits() {
   numberDisplay.textContent = dialed || 'Enter an extension';
   callButton.disabled = !dialed;
@@ -390,6 +390,7 @@ function stopRinging() {
   }
 }
 function ring() {
+  if (!window.woodlandVolume.master()) return;
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) return;
   try {
@@ -401,7 +402,7 @@ function ring() {
         const oscillator = ringContext.createOscillator();
         const gain = ringContext.createGain();
         oscillator.frequency.value = hz;
-        gain.gain.value = .045;
+        gain.gain.value = .115 * window.woodlandVolume.master();
         oscillator.connect(gain).connect(ringContext.destination);
         oscillator.start(start + offset);
         oscillator.stop(start + offset + .32);
@@ -415,12 +416,7 @@ function endFawnCall() {
   clearTimeout(answerTimer);
   clearTimeout(hangupTimer);
   stopRinging();
-  if (callVoice) {
-    callVoice.onend = null;
-    callVoice.onerror = null;
-    window.speechSynthesis.cancel();
-    callVoice = undefined;
-  }
+  window.woodlandDialogue?.stop(callTranscript);
   callStatus.textContent = 'Call ended';
   endButton.textContent = 'Back to keypad';
 }
@@ -437,16 +433,14 @@ function resetDialer() {
 function answerFawnCall(reply) {
   stopRinging();
   callStatus.textContent = 'Connected';
-  if (window.woodlandDialogue) window.woodlandDialogue.speak(callTranscript,reply,{pitch:285});
-  else callTranscript.textContent = reply;
-  hangupTimer = setTimeout(endFawnCall, 14000);
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-  callVoice = new SpeechSynthesisUtterance(reply);
-  callVoice.lang = 'en-GB';
-  callVoice.pitch = 1.2;
-  callVoice.rate = .95;
-  callVoice.onend = endFawnCall;
-  window.speechSynthesis.speak(callVoice);
+  if (window.woodlandDialogue) {
+    window.woodlandDialogue.speak(callTranscript,reply,{
+      pitch:285, done:() => { hangupTimer = setTimeout(endFawnCall,2500); }
+    });
+  } else {
+    callTranscript.textContent = reply;
+    hangupTimer = setTimeout(endFawnCall,14000);
+  }
 }
 function openWoodlandPhone(number = '') {
   resetDialer();

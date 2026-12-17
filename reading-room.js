@@ -48,20 +48,46 @@
 
   const dock = byId('fawn-music-player');
   const frameHolder = byId('fawn-youtube-frame');
+  let playerAPI, musicPlayer;
+  function attachMusicVolume(frame) {
+    playerAPI ||= new Promise(resolve => {
+      if (window.YT?.Player) { resolve(window.YT); return; }
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      const script = document.createElement('script');
+      script.src = 'https://www.youtube.com/iframe_api';
+      script.onerror = () => { playerAPI = undefined; resolve(null); };
+      document.head.append(script);
+    });
+    void playerAPI.then(api => {
+      if (!api || !frame.isConnected) return;
+      new api.Player(frame,{events:{onReady:({target}) => {
+        if (!frame.isConnected) return;
+        musicPlayer = target;
+        updateMusicVolume();
+      }}});
+    });
+  }
+  function updateMusicVolume() {
+    musicPlayer?.setVolume(Math.round(window.woodlandVolume.master()*100));
+  }
+  window.addEventListener('woodland-volume-change',updateMusicVolume);
   byId('fawn-music-app').addEventListener('click',() => {
     if (!frameHolder.firstChild) {
       const video = document.createElement('iframe');
-      video.src = 'https://www.youtube.com/embed/videoseries?list=PLf15guKA2jus&autoplay=1&loop=1';
+      video.src = 'https://www.youtube.com/embed/videoseries?list=PLf15guKA2jus&autoplay=1&loop=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
       video.title = 'Fawn’s YouTube playlist';
       video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       video.referrerPolicy = 'strict-origin-when-cross-origin';
       video.allowFullscreen = true;
       frameHolder.append(video);
+      attachMusicVolume(video);
     }
     dock.hidden = false;
     byId('fawn-stop-music').focus({preventScroll:true});
   });
   byId('fawn-stop-music').addEventListener('click',() => {
+    musicPlayer?.destroy();
+    musicPlayer = undefined;
     frameHolder.replaceChildren();
     dock.hidden = true;
     const app = byId('fawn-music-app');
