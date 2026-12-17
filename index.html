@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=cart" defer></script>
-<script type="module" src="my-space.js?v=9"></script>
+<script type="module" src="my-space.js?v=10"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -465,7 +465,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   #recipes .bakery-list .collection-card .recipe-atlas-missing { height:100%; min-height:0; background:#f9dfeb; border-radius:.65rem; display:grid; place-items:center; color:#8c4b68; }
 </style>
 <link rel="stylesheet" href="woodland-depth.css?v=3">
-<link rel="stylesheet" href="market-counter.css?v=2">
+<link rel="stylesheet" href="market-counter.css?v=3">
 <script defer src="market-counter.js?v=2"></script>
 </head>
 <body>
@@ -1136,7 +1136,13 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <p id="clover-cashier-item"></p>
     <label>Payment <select name="payment"><option value="buy_card">Woodland card</option><option value="buy_cash">Cash</option></select></label>
     <label id="clover-cash-tender" hidden>Cash handed to Clover <input name="cash" type="number" min=".01" step=".01"></label>
-    <button type="submit" class="primary">Pay Clover</button>
+    <div id="clover-card-terminal" class="clover-terminal">
+      <div class="clover-terminal-slot"><strong>Woodland Pay</strong><span>Slide toward the slot →</span></div>
+      <button type="button" id="clover-slide-card" class="clover-reader-card" aria-label="Tap Woodland card. You can also slide it to the reader.">
+        <span aria-hidden="true">▦</span><strong>Woodland card</strong><small>Tap or slide to pay</small>
+      </button>
+    </div>
+    <button type="submit" class="primary" id="clover-pay-cash" hidden>Pay cash</button>
     <button type="button" id="clover-cashier-cancel">Cancel</button>
     <p id="clover-cashier-status" role="status"></p>
   </form>

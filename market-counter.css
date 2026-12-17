@@ -50,3 +50,8 @@
 }
 .market-receipt li { padding:.24rem 0;border-bottom:1px dashed #c8aa87; }
 #market-receipt-total { font-weight:700; }
+.clover-terminal { margin:.65rem 0;position:relative;min-height:7.4rem;display:grid;align-items:center;padding:.45rem;border:1px solid #bc92a5;border-radius:.75rem;background:#f7e9ee;overflow:hidden; }
+.clover-terminal-slot { position:absolute;right:.5rem;top:.5rem;bottom:.5rem;width:55%;border:1px solid #47594b;border-left:5px solid #2b352d;border-radius:.5rem;background:#405348;color:#fff8ea;display:grid;align-content:center;gap:.35rem;padding:.5rem;text-align:right;font-size:.75rem; }
+.clover-reader-card { z-index:1;justify-self:start;width:min(63%,10rem);min-height:5.2rem;text-align:left;display:grid;align-content:center;gap:.22rem;padding:.46rem;background:linear-gradient(145deg,#fff5db,#dfb790);color:#4f3326;border:1px solid #8a654c;border-radius:.5rem;box-shadow:0 .22rem .4rem #56382e55;touch-action:none;user-select:none;cursor:grab;transform:translateX(var(--clover-slide,0px)); }
+.clover-reader-card:active { cursor:grabbing; }
+.clover-reader-card small { font-size:.68rem; }

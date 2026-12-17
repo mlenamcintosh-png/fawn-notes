@@ -846,7 +846,36 @@ const cartItems = byId('market-cart-items');
 const cartTotal = byId('market-cart-total');
 const cartStatus = byId('market-cart-status');
 const scanControl = byId('market-cart-scan');
-const payable = groceryTill.querySelector('button[type="submit"]');
+const payable = byId('clover-pay-cash');
+const terminal = byId('clover-card-terminal');
+const cardControl = byId('clover-slide-card');
+let drag, suppressClickUntil = 0;
+cardControl.addEventListener('pointerdown', event => {
+  if (cardControl.disabled || !event.isPrimary || event.button !== 0) return;
+  drag = {id:event.pointerId,start:event.clientX};
+  cardControl.setPointerCapture(event.pointerId);
+});
+cardControl.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const distance = Math.min(140,Math.max(0,event.clientX-drag.start));
+  cardControl.style.setProperty('--clover-slide',distance+'px');
+});
+function endCardGesture(event) {
+  if (drag?.id !== event.pointerId) return;
+  const distance = event.clientX-drag.start;
+  drag = null;
+  cardControl.style.removeProperty('--clover-slide');
+  if (event.type === 'pointercancel') return;
+  if (Math.abs(distance) > 9) suppressClickUntil = performance.now()+600;
+  if (distance >= 48 && !cardControl.disabled) groceryTill.requestSubmit();
+}
+cardControl.addEventListener('pointerup',endCardGesture);
+cardControl.addEventListener('pointercancel',endCardGesture);
+cardControl.addEventListener('lostpointercapture',endCardGesture);
+cardControl.addEventListener('click', event => {
+  if (event.detail && performance.now() < suppressClickUntil) return;
+  if (!cardControl.disabled) groceryTill.requestSubmit();
+});
 const paymentStatus = byId('clover-cashier-status');
 const cartStore = 'fawn-grocery-cart-v1';
 const attemptStore = 'fawn-grocery-attempt-v1';
@@ -872,6 +901,8 @@ function cartInCents() { return cart.reduce((total,id) => total + shopItems.get(
 function cartMoney(cents) { return money.format(cents/100); }
 function setGroceryPayment() {
   const cash = groceryTill.elements.payment.value === 'buy_cash';
+  terminal.hidden = cash;
+  payable.hidden = !cash;
   byId('clover-cash-tender').hidden = !cash;
   groceryTill.elements.cash.required = cash;
 }
@@ -964,9 +995,9 @@ scanControl.addEventListener('click',async () => {
   groceryTill.hidden = false;
   cartStatus.textContent = 'Clover scanned all ' + codes.length + ' · ' + cartMoney(running);
   displayText('clover-cashier-item','Cart total · ' + cartMoney(running));
-  paymentStatus.textContent = checkoutAttempt ? 'A payment may be pending. Press Pay Clover to check it safely.' : '';
+  paymentStatus.textContent = checkoutAttempt ? 'A payment may be pending. Use the same payment control to check it safely.' : '';
   renderCart();
-  payable.focus({preventScroll:true});
+  (payable.hidden ? cardControl : payable).focus({preventScroll:true});
 });
 groceryTill.elements.payment.addEventListener('change',setGroceryPayment);
 byId('clover-cashier-cancel').addEventListener('click',() => { invalidateScan(); renderCart(); scanControl.focus(); });
@@ -1000,6 +1031,7 @@ groceryTill.addEventListener('submit',async event => {
   storeCart();
   paying = true;
   payable.disabled = true;
+  cardControl.disabled = true;
   renderCart();
   const version = sessionVersion;
   const attempt = checkoutAttempt;
@@ -1014,7 +1046,7 @@ groceryTill.addEventListener('submit',async event => {
       const rejected = error.code === 'P0001';
       if (setup || rejected) { checkoutAttempt = null; storeCart(); }
       paymentStatus.textContent = setup ? 'Cart payments need the supermarket database update.' :
-        rejected ? error.message : 'Payment could not be confirmed. Press Pay Clover again to check the same payment.';
+        rejected ? error.message : 'Payment could not be confirmed. Use the same payment control again to check it.';
       return;
     }
     showCash(data.cash);
@@ -1025,10 +1057,11 @@ groceryTill.addEventListener('submit',async event => {
     invalidateScan();
     fetchWallet();
   } catch {
-    if (version === sessionVersion) paymentStatus.textContent = 'Payment could not be confirmed. Press Pay Clover again to check the same payment.';
+    if (version === sessionVersion) paymentStatus.textContent = 'Payment could not be confirmed. Use the same payment control again to check it.';
   } finally {
     paying = false;
     payable.disabled = false;
+    cardControl.disabled = false;
     renderCart();
   }
 });
