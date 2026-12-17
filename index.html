@@ -14,7 +14,7 @@
 <script src="audited-recipe-photos.js?v=1" defer></script>
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
-<script src="room.js?v=resident-moods" defer></script>
+<script src="room.js?v=news-station" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
 
@@ -397,7 +397,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="rescue-clinic.css?v=1">
 <script src="rescue-clinic.js?v=5" defer></script>
 <link rel="stylesheet" href="woodland-places.css?v=1">
-<script src="woodland-places.js?v=2" defer></script>
+<script src="woodland-places.js?v=3" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
 <script type="module" src="my-space.js?v=7"></script>
@@ -412,6 +412,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
 <link rel="stylesheet" href="fairy-dispatch.css">
+<link rel="stylesheet" href="news-station.css">
 <script defer src="fairy-dispatch.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
@@ -459,11 +460,10 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <nav aria-label="Main"><a href="#home">Home</a><a href="#recipes">Recipe book</a><a href="#profile">Profile</a><a href="#moods">Mood tracker</a><button id="settings-button" type="button">Settings</button><a id="space-nav" href="#my-space" hidden>My Space</a><a href="#woodland-directory">Directory</a></nav>
   <nav class="woodland-top-nav" aria-label="Woodland pages">
     <a href="#animal-rescue">Animal Rescue</a>
-    <a href="#fairy-magazine">Fairy Magazine</a>
+    <a href="#news-station">News Station</a>
     <a href="#bramble-library">Bramble Library</a>
     <a href="#petal-post">Petal Post</a>
     <a href="#thimble-and-bow">Thimble &amp; Bow</a>
-    <a href="#firefly-weather">Firefly Weather</a>
     <a href="#clover-corner">Supermarket</a><a href="#clover-bank">Bank</a>
   </nav>
   <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button></div>
@@ -694,12 +694,12 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <ul class="woodland-page-list">
     <li><a href="#profile">Fawn <span>86142739</span></a></li>
     <li><a href="#animal-rescue">Woodland Animal Rescue <span>82431976</span></a></li>
-    <li><a href="#fairy-magazine">Fairy Magazine Desk <span>87961825</span></a></li>
+    <li><a href="#news-station">Dewdrop News Station <span>87961825</span></a></li>
     <li><a href="#recipes">Moonbeam Bakery <span>83570246</span></a></li>
     <li><a href="#bramble-library">Bramble Library <span>89261437</span></a></li>
     <li><a href="#petal-post">Petal Post Office <span>85374619</span></a></li>
     <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>81752863</span></a></li>
-    <li><a href="#firefly-weather">Firefly Weather Desk <span>86490327</span></a></li>
+    <li><a href="#news-weather">Dewdrop News Station · Weather <span>86490327</span></a></li>
     <li><a href="#clover-corner">Clover Corner Supermarket</a></li><li><a href="#clover-bank">Pink Clover Bank <span>87649253</span></a></li>
   </ul>
   <section class="woodland-job-picker" aria-labelledby="woodland-job-heading">
@@ -746,11 +746,60 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </div>
   </article>
 </section>
-<section hidden id="fairy-magazine" class="section woodland-page fairy-desk" aria-labelledby="fairy-magazine-title">
-  <div class="place-heading"><a href="#woodland-directory">‹ Woodland directory</a><button type="button" data-dial-contact="87961825">Open phone · 87961825</button></div>
+<section hidden id="news-station" class="section woodland-page fairy-desk" aria-labelledby="news-station-title">
+  <header class="place-heading">
+    <a href="#woodland-directory">‹ Woodland directory</a>
+    <button type="button" data-dial-contact="87961825">Call the station · 87961825</button>
+    <h2 id="news-station-title">Dewdrop News Station</h2>
+    <p>Reporting from Pink Clover Woods</p>
+  </header>
+  <nav class="news-nav dispatch-contents" aria-label="News station segments">
+    <a href="#news-station" data-news-link="studio">Studio news</a>
+    <a href="#news-weather" data-news-link="weather">Outdoor weather</a>
+    <a href="#news-print" data-news-link="print">Print edition</a>
+  </nav>
+  <section class="news-segment" data-news-segment="studio" aria-labelledby="studio-news-title">
+    <h3 id="studio-news-title">Woodland headlines</h3>
+    <figure class="news-screen news-studio">
+      <img class="news-set" src="news-assets/studio.webp" alt="" width="1200" height="675">
+      <img class="news-anchor" src="news-assets/anchor.webp" alt="Percy, a ginger cat with a blue tie, at the microphone">
+      <span class="news-desk-front" aria-hidden="true"></span>
+      <figcaption><strong>Percy Paws</strong><span>Studio anchor</span></figcaption>
+    </figure>
+    <blockquote>“Good evening, Pink Clover Woods. The violet-stamp mystery is in print, Juniper has a new patient roster, and there’s a seat by the window at Bramble Library. Now over to Pip outside for the weather.”</blockquote>
+    <ul class="news-headlines">
+      <li><a href="#news-print">Read the violet-stamp mystery in the Dispatch</a></li>
+      <li><a href="#animal-rescue">See who’s at Juniper’s Clinic</a></li>
+      <li><a href="#bramble-library">Visit Bramble Library</a></li>
+    </ul>
+    <a href="#news-weather">Over to Pip for the weather →</a>
+  </section>
+  <section class="news-segment" id="firefly-weather" data-news-segment="weather" hidden aria-labelledby="outdoor-weather-title">
+    <h3 id="outdoor-weather-title">The Outdoor Weather Report</h3>
+    <figure class="news-screen news-outdoors" id="news-outdoors" data-scene="sun">
+      <img class="news-set news-sun" src="news-assets/sun.webp" alt="" width="1200" height="675">
+      <img class="news-set news-rain" src="news-assets/rain.webp" alt="" width="1080" height="607">
+      <img class="news-reporter" src="news-assets/reporter.webp" alt="Pip, a puppy in a red tie, reporting outside">
+      <figcaption><strong>Pip Clover</strong><span id="news-scene-caption">Outdoor weather reporter</span></figcaption>
+    </figure>
+    <blockquote id="news-weather-line">“Pip here, checking the conditions in Bridgetown for you.”</blockquote>
+    <label>Outdoor scene <select id="news-weather-scene">
+      <option value="auto">Follow current weather</option>
+      <option value="sun">Sunny scene preview</option>
+      <option value="rain">Rainy scene preview</option>
+    </select></label>
+  <div class="firefly-card">
+    <h3>Bridgetown, Barbados · 5-day forecast</h3>
+    <p id="firefly-weather-status" role="status"></p>
+    <ul id="firefly-forecast" class="firefly-forecast"></ul>
+    <button type="button" id="firefly-refresh">Refresh forecast</button>
+    <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
+  </div>
+  </section>
+  <section data-news-segment="print" hidden aria-label="Dewdrop Dispatch print edition">
   <div class="dewdrop-paper">
     <header class="dewdrop-masthead">
-      <p>Fairy Magazine Desk</p>
+      <p>Dewdrop News Station · Print edition</p>
       <h2 id="fairy-magazine-title">The Dewdrop Dispatch</h2>
       <div><span>Pink Clover Woods</span><span>December edition</span><span>One violet petal</span></div>
     </header>
@@ -793,7 +842,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
         <article><h4>Today’s clinic roster</h4><p id="dispatch-clinic-tip">Juniper is checking in today’s patients.</p><a href="#animal-rescue">Go to Juniper’s clinic</a></article>
         <article><h4>Before you shop</h4><p>Pay directly by Woodland card at Clover Corner, or withdraw cash at the bank first. Bring the card number and PIN from your private My Space card for the ATM.</p><a href="#clover-bank">Visit the bank</a> · <a href="#clover-corner">Browse the aisles</a></article>
         <article><h4>Moonbeam’s recipe counter</h4><p>Search by recipe or ingredient. Try “coconut” to find tea cake, macaroons, pudding and ice pops in the updated recipe book.</p><a href="#recipes">Open the Recipe Book</a></article>
-        <article><h4>Plan a town shift</h4><p>Choose an occupation in the directory for work mail. Check Firefly Weather before planning a trip into town. Its forecast is for Bridgetown, Barbados.</p><a href="#woodland-directory">Pick an occupation</a> · <a href="#firefly-weather">Read the forecast</a></article>
+        <article><h4>Plan a town shift</h4><p>Choose an occupation in the directory for work mail. Check the station’s weather report before planning a trip into town. Its forecast is for Bridgetown, Barbados.</p><a href="#woodland-directory">Pick an occupation</a> · <a href="#news-weather">Read the forecast</a></article>
         <article><h4>Sending a note?</h4><p>Use a Resident ID for a letter and a shared Woodland number for a text. Both are in your signed-in My Space.</p><a href="#petal-post">Visit Petal Post</a></article>
       </div>
     </section>
@@ -843,6 +892,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <button type="button" id="dispatch-next">Next ›</button>
     </nav>
   </div>
+  </section>
 </section>
 <section hidden id="bramble-library" class="section bramble-dashboard" aria-labelledby="bramble-library-title">
   <nav class="bramble-sidebar" aria-label="Bramble Library">
@@ -1010,20 +1060,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="tailor-display"><span class="tailor-form" aria-label="Dressmaker’s mannequin" role="img"><i></i></span></div>
     <p id="shop-fitting-note">Choose a piece on the sales floor to see its photo here.</p><div id="shop-fitting-photo" class="shop-photo" hidden></div>
     <button type="button" data-tailor-room="shop">Back to the sales floor</button>
-  </div>
-</section>
-<section hidden id="firefly-weather" class="section woodland-page" aria-labelledby="firefly-weather-title">
-  <header class="place-heading">
-    <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="86490327">Open phone · 86490327</button>
-    <h2 id="firefly-weather-title">Firefly Weather Desk</h2>
-  </header>
-  <div class="firefly-card">
-    <h3>Bridgetown, Barbados · 5-day forecast</h3>
-    <p id="firefly-weather-status" role="status"></p>
-    <ul id="firefly-forecast" class="firefly-forecast"></ul>
-    <button type="button" id="firefly-refresh">Refresh forecast</button>
-    <small>Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>.</small>
   </div>
 </section>
 <section hidden id="clover-corner" class="section woodland-page" aria-labelledby="clover-corner-title">
@@ -1306,7 +1342,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=14" defer></script>
+<script src="profile-phone.js?v=15" defer></script>
 <script>
 (() => {
   const form = document.getElementById('fairy-proof-form');

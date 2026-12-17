@@ -5,7 +5,19 @@ const pages = [...document.querySelectorAll('main > section')];
 
 function showPage(focus = false) {
   const route = location.hash.slice(1);
-  const requested = route === 'study' ? 'bramble-library' : route;
+  const newsSegments = {
+    'news-station':'studio', 'news-weather':'weather', 'news-print':'print',
+    'firefly-weather':'weather', 'fairy-magazine':'print'
+  };
+  const segment = Object.hasOwn(newsSegments,route) ? newsSegments[route] : '';
+  const requested = segment ? 'news-station' : route === 'study' ? 'bramble-library' : route;
+  if (segment) {
+    for (const panel of document.querySelectorAll('[data-news-segment]')) panel.hidden = panel.dataset.newsSegment !== segment;
+    for (const tab of document.querySelectorAll('[data-news-link]')) {
+      if (tab.dataset.newsLink === segment) tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    }
+  }
   const active = pages.find(page => page.id === requested) ?? pages[0];
   pages.forEach(page => { page.hidden = page !== active; });
   for (const link of document.querySelectorAll('.masthead nav a')) {
@@ -13,7 +25,7 @@ function showPage(focus = false) {
     else link.removeAttribute('aria-current');
   }
   if (focus) {
-    const heading = active.querySelector('h1, h2');
+    const heading = (segment && active.querySelector('[data-news-segment]:not([hidden]) h3')) || active.querySelector('h1, h2');
     heading.tabIndex = -1;
     heading.focus({preventScroll:true});
     window.scrollTo(0, 0);

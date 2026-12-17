@@ -99,11 +99,11 @@ const woodlandJobs = {
     ['A parcel for Fawn', 'We need someone to check the collection shelf. Fawn’s parcel is wrapped in a leaf, and it keeps chirping.'],
     ['Butterfly on break', 'Our butterfly courier has stopped for a flower break. Could you check the post office for the next delivery?']
   ]],
-  editor: ['Magazine editor', 'Fairy Magazine Desk', '#fairy-magazine', [
+  editor: ['Magazine editor', 'Dewdrop News Station', '#fairy-magazine', [
     ['We need a second pair of eyes', 'The moth has eaten a corner of the proof. Could you read the issue notice and tell us what’s still there?'],
     ['Violets on the cover', 'We’re putting the next proof together. Could you check the issue board before we send it to print?']
   ]],
-  forecaster: ['Weather forecaster', 'Firefly Weather Desk', '#firefly-weather', [
+  forecaster: ['Weather forecaster', 'Dewdrop News Station · Weather', '#firefly-weather', [
     ['Mist rolling in by the ferns', 'The frogs say it’s about to rain. Could you check tonight’s forecast at the desk?'],
     ['Firefly count at the pond', 'The fireflies are coming out early. Could you check the evening report before the lanterns go on?']
   ]]
@@ -276,7 +276,7 @@ const woodlandContacts = [
     'Today we rescued a duckling from a flowerpot. The duckling is adamant it was gardening.',
     'A siskin flew into our waiting room, inspected the seed mix, and left a strongly worded chirp.'
   ]],
-  ['87961825', 'Fairy Magazine Desk', [
+  ['87961825', 'Dewdrop News Station', [
     'The Dewdrop Dispatch! Your issue is in Fawn Mail. I’d read you the cover story, but our moth editor has eaten half the proof.',
     'Next month we are interviewing a fairy who rents out umbrellas to beetles.',
     'Our mushroom recipe called for a pinch of moonlight, which is unfortunately not sold by the spoonful.'
@@ -302,14 +302,14 @@ const woodlandContacts = [
     'Pink Clover Bank. Our teller is at the counter. For cash, the pink ATM is beside the door.',
     'Pink Clover Bank speaking. Your balance and recent activity are in the banking app in My Space.'
   ]],
-  ['86490327', 'Firefly Weather Desk', [
+  ['86490327', 'Dewdrop News Station · Weather', [
     'Tonight’s forecast is a little mist, a little moon, and an unreasonable number of glittery bugs.',
     'We’re expecting a chance of rain. The frogs have already cancelled their indoor plans.'
   ]]
 ];
 const contactsByNumber = new Map(woodlandContacts.map(([number, name, replies]) => [number, {name, replies}]));
 const callContact = document.getElementById('fawn-call-contact');
-const contactPages = new Map([['86142739', 'profile'], ['82431976', 'animal-rescue'], ['87961825', 'fairy-magazine'], ['83570246', 'recipes'], ['89261437', 'bramble-library'], ['85374619', 'petal-post'], ['81752863', 'thimble-and-bow'], ['86490327', 'firefly-weather'], ['87649253', 'clover-bank']]);
+const contactPages = new Map([['86142739', 'profile'], ['82431976', 'animal-rescue'], ['87961825', 'news-station'], ['83570246', 'recipes'], ['89261437', 'bramble-library'], ['85374619', 'petal-post'], ['81752863', 'thimble-and-bow'], ['86490327', 'news-weather'], ['87649253', 'clover-bank']]);
 const contactList = document.getElementById('fawn-woodland-contacts');
 for (const [number, name] of woodlandContacts) {
   const entry = document.createElement('button');
