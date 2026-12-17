@@ -81,12 +81,12 @@
 #bookshelf .bramble-shelf-scene {
   background:linear-gradient(#321f2415,#321f2455),url("study-decor/fireplace-bookshelf.webp") center / cover;
 }
-#bookshelf-list .bramble-book:nth-of-type(4n+1) { background:#754257;color:#fff; }
-#bookshelf-list .bramble-book:nth-of-type(4n+2) { background:#e9c6a5;color:#311c19; }
-#bookshelf-list .bramble-book:nth-of-type(4n+3) { background:#536657;color:#fff; }
-#bookshelf-list .bramble-book:nth-of-type(4n+4) { background:#e5bacb;color:#311c2a; }
+#bookshelf-list .bramble-book:nth-of-type(4n+1) { background:#79492f;color:#fff; }
+#bookshelf-list .bramble-book:nth-of-type(4n+2) { background:#d9bb8c;color:#311c19; }
+#bookshelf-list .bramble-book:nth-of-type(4n+3) { background:#4b5744;color:#fff; }
+#bookshelf-list .bramble-book:nth-of-type(4n+4) { background:#9d5136;color:#fff8ee; }
 .bramble-cover-layout { display:grid;grid-template-columns:minmax(5rem,12rem) minmax(0,1fr);align-items:start;gap:.8rem; }
-.bramble-review-cover { display:block;width:100%;height:auto; }
+.bramble-review-cover { display:block;width:100%;height:auto;border-radius:.62rem; }
 #dispatch-crossword,#dispatch-crossword-answer { overflow-x:auto; }
 .dispatch-cross { min-width:calc(var(--tiles)*1.48rem);width:min(100%,35rem);max-width:none; }
 #dispatch-crossword-clues > div { columns:2 14rem; }

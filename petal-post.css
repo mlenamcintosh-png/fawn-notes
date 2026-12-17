@@ -1,0 +1,61 @@
+.petal-office {
+  --post-ink:#593e38; --post-paper:#fff8eb; --post-rose:#bd778c; --post-edge:#d49caa;
+  color:var(--post-ink);
+  background:#f6e8db;
+  border:1px solid var(--post-edge);
+  border-radius:.85rem;
+  overflow:hidden;
+  box-shadow:0 .3rem 0 #b9857938;
+}
+.petal-awning {
+  height:1.3rem;
+  background:repeating-linear-gradient(107deg,#a7617b 0 2.1rem,#f7d7db 2.1rem 4.2rem);
+  border-bottom:3px solid #9e5771;
+}
+.petal-intro { margin:1rem clamp(.75rem,3vw,1.6rem); font-family:Georgia,serif; }
+.petal-tabs,.petal-trays,.petal-samples { display:flex;flex-wrap:wrap;gap:.5rem; }
+.petal-tabs { margin:0 clamp(.65rem,3vw,1.6rem); }
+.petal-office button {
+  color:var(--post-ink);
+  background:#fff2e4;
+  border:1px solid var(--post-edge);
+}
+.petal-office button[aria-pressed="true"] { background:#885063;color:#fff9ef; }
+.petal-panel {
+  margin:.65rem clamp(.65rem,3vw,1.6rem) 1.1rem;
+  padding:clamp(.65rem,3vw,1.2rem);
+  border:1px solid var(--post-edge);
+  border-radius:.65rem;
+  background:var(--post-paper);
+}
+.petal-panel-heading { display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap; }
+.petal-panel h3,.petal-panel-heading p { margin:0 0 .6rem; }
+.petal-envelope {
+  position:relative;
+  box-sizing:border-box;
+  width:min(100%,27rem);
+  min-height:9.2rem;
+  margin:.5rem 0 .9rem;
+  padding:2.5rem 3.25rem .85rem 1rem;
+  background:linear-gradient(155deg,#f5d6d8,#fff8ee 66%);
+  border:1px solid #cf9fa6;
+  border-radius:.45rem;
+  box-shadow:0 .28rem 0 #e9c3c5;
+}
+.petal-envelope p { margin:.25rem 0; }
+#petal-item-kind { font-weight:700; }
+.petal-stamp {
+  position:absolute;top:.6rem;right:.65rem;
+  display:grid;place-items:center;
+  width:2.15rem;height:2.5rem;
+  background:#e6c9d8;color:#6b354c;
+  border:3px dotted #fff3df;
+  font-size:1.1rem;
+}
+.petal-trays button { border-bottom:4px solid #bf8794; }
+#petal-tracking-form { display:flex;align-items:end;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem; }
+#petal-tracking-form label { display:grid;gap:.23rem; }
+.petal-timeline { list-style:none;padding:0; }
+.petal-timeline li { border-left:2px solid #c19b84;padding:.35rem .65rem; }
+.petal-timeline [aria-current="step"] { background:#f4e0dc;border-color:#96677a;font-weight:700; }
+#petal-post [hidden] { display:none; }

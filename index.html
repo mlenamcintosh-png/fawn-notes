@@ -15,6 +15,8 @@
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
 <script src="board-books.js?v=2" defer></script>
+<script src="petal-post.js" defer></script>
+<link rel="stylesheet" href="petal-post.css">
 <script src="room.js?v=pull-out-shelf" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
 <style>
@@ -413,7 +415,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script defer src="resident-study.js"></script>
 <script defer src="card-nfc.js"></script>
 <link rel="stylesheet" href="fairy-dispatch.css">
-<link rel="stylesheet" href="daily-dispatch.css?v=3">
+<link rel="stylesheet" href="daily-dispatch.css?v=4">
 <link rel="stylesheet" href="news-station.css?v=5">
 <link rel="stylesheet" href="clinic-rooms.css">
 <script defer src="news-tv.js?v=3"></script>
@@ -1022,9 +1024,46 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" data-dial-contact="85374619">Open phone · 85374619</button>
     <h2 id="petal-post-title">Petal Post Office</h2>
   </header>
-  <div class="petal-counter">
-    <span aria-hidden="true">✉</span>
-    <div><h3>At the collection counter</h3><p>There’s a leaf-wrapped parcel waiting for Fawn. It chirps every time the postmaster moves it.</p></div>
+  <div class="petal-office">
+    <div class="petal-awning" aria-hidden="true"></div>
+    <p class="petal-intro">“Welcome to Petal Post. The sorting trays are filling up. Care to lend a hand?”</p>
+    <nav class="petal-tabs" aria-label="Post office counters">
+      <button type="button" data-petal-open="sort" aria-controls="petal-sort" aria-pressed="true">Sort the mail</button>
+      <button type="button" data-petal-open="track" aria-controls="petal-track" aria-pressed="false">Track a parcel</button>
+      <button type="button" data-petal-open="letters" aria-controls="petal-letters" aria-pressed="false">My letters</button>
+    </nav>
+    <section id="petal-sort" class="petal-panel" aria-labelledby="petal-sort-title">
+      <div class="petal-panel-heading"><h3 id="petal-sort-title">Sorting room</h3><p id="petal-progress"></p></div>
+      <div class="petal-envelope" id="petal-envelope">
+        <span class="petal-stamp" id="petal-stamp" aria-hidden="true">✿</span>
+        <p id="petal-item-kind"></p><p id="petal-item-address"></p>
+      </div>
+      <p id="petal-instruction">Read the address and choose a delivery tray.</p>
+      <div class="petal-trays" id="petal-trays"></div>
+      <p id="petal-sort-status" role="status"></p>
+      <button type="button" id="petal-replay" hidden>Start another shift</button>
+    </section>
+    <section id="petal-track" class="petal-panel" hidden aria-labelledby="petal-track-title">
+      <h3 id="petal-track-title">Parcel tracking</h3>
+      <p>Follow a story parcel along its delivery route.</p>
+      <form id="petal-tracking-form">
+        <label>Tracking number <input name="code" maxlength="16" placeholder="PETAL-311" required></label>
+        <button type="submit">Track parcel</button>
+      </form>
+      <div class="petal-samples" aria-label="Available story parcels">
+        <button type="button" data-petal-code="PETAL-311">Fawn’s chirping parcel</button>
+        <button type="button" data-petal-code="PETAL-126">Bramble’s book delivery</button>
+        <button type="button" data-petal-code="PETAL-418">Moonbeam’s ribbon order</button>
+      </div>
+      <p id="petal-tracking-status" role="status"></p>
+      <ol id="petal-timeline" class="petal-timeline"></ol>
+    </section>
+    <section id="petal-letters" class="petal-panel" hidden aria-labelledby="petal-letters-title">
+      <h3 id="petal-letters-title">Resident letters</h3>
+      <p>Have a letter to send? Bring the recipient’s Resident ID to the counter. Your sent and received letters are in My Space.</p>
+      <button type="button" id="petal-open-mail">Open my letters</button>
+      <p id="petal-mail-status" role="status"></p>
+    </section>
   </div>
 </section>
 <section hidden id="thimble-and-bow" class="section woodland-page" aria-labelledby="thimble-and-bow-title">
