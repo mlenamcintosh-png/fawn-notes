@@ -1143,7 +1143,8 @@ function clearParcelViewer() {
   byId('petal-parcels-signin').hidden = Boolean(user);
   byId('petal-parcels-status').textContent = user ? 'Open My parcels to check for deliveries.' : 'Sign in to see parcels addressed to you.';
 }
-async function loadPrivateParcels() {
+async function loadPrivateParcels(revealCode) {
+  if (typeof revealCode !== 'string') revealCode = null;
   clearParcelViewer();
   if (!user) return;
   const version = sessionVersion;
@@ -1175,6 +1176,35 @@ async function loadPrivateParcels() {
         route.append(row);
       }
       card.append(heading,route);
+      if (parcel.tracking_code === revealCode) card.open = true;
+      const current = parcel.stages[parcel.current_stage];
+      if (parcel.current_stage === parcel.stages.length - 1 && /^Waiting for .+ at Petal Post$/.test(current)) {
+        const collect = document.createElement('button');
+        collect.type = 'button';
+        collect.textContent = 'Collect parcel';
+        collect.addEventListener('click',async () => {
+          if (collect.disabled || version !== sessionVersion) return;
+          collect.disabled = true;
+          state.textContent = 'Quill is fetching your parcel…';
+          try {
+            const {error} = await client.rpc('petal_collect_parcel',{p_tracking_code:parcel.tracking_code});
+            if (version !== sessionVersion) return;
+            if (error) {
+              state.textContent = ['PGRST202','42883'].includes(error.code)
+                ? 'The collection counter is awaiting its database update.'
+                : error.code === 'P0001' ? error.message : 'Quill couldn’t confirm collection. Try again.';
+              return;
+            }
+            await loadPrivateParcels(parcel.tracking_code);
+            if (version === sessionVersion) state.textContent = 'Quill handed you the parcel. It’s marked as collected.';
+          } catch {
+            if (version === sessionVersion) state.textContent = 'Quill couldn’t confirm collection. Try again.';
+          } finally {
+            collect.disabled = false;
+          }
+        });
+        card.append(collect);
+      }
       return card;
     }));
   } catch {
