@@ -338,6 +338,7 @@ try { pendingProduct = sessionStorage.getItem('fawn-pending-shop-item') || ''; }
 
 function clearWallet() {
   walletState = undefined;
+  displayText('clover-card-tail','VIRTUAL CARD');
   byId('resident-credit-card').hidden = true;
   displayText('resident-card-number', '');
   displayText('resident-balance', '');
@@ -367,6 +368,7 @@ function updateWallet(data) {
   walletState = data;
   byId('resident-credit-card').hidden = false;
   const [label, digits] = data.card.split('-');
+  displayText('clover-card-tail',digits?.length >= 4 ? '•••• ' + digits.slice(-4) : 'VIRTUAL CARD');
   displayText('resident-card-number', label + ' ' + digits.match(/.{1,3}/g).join(' '));
   displayText('resident-balance', data.unlimited ? 'Balance · Unlimited' : 'Balance · ' + money.format(data.balance / 100));
   if (data.unlimited) {
@@ -883,6 +885,7 @@ let cart = [];
 let checkoutAttempt = null;
 let scanId = 0;
 let scanned = false;
+let orderConfirmed = false;
 let paying = false;
 function storeCart() {
   try {
@@ -929,7 +932,9 @@ function renderCart() {
   }));
   cartTotal.textContent = cart.length ? cart.length + ' item' + (cart.length === 1 ? '' : 's') + ' · ' + cartMoney(cartInCents()) : 'Your cart is empty.';
   scanControl.disabled = !cart.length || paying;
-  const locked = Boolean(checkoutAttempt) || paying;
+  cardControl.disabled = !scanned || paying;
+  payable.disabled = !scanned || paying;
+  const locked = Boolean(checkoutAttempt) || paying || orderConfirmed;
   groceryTill.elements.payment.disabled = locked;
   groceryTill.elements.cash.disabled = locked;
   byId('clover-cashier-cancel').disabled = locked;
@@ -937,6 +942,7 @@ function renderCart() {
 function invalidateScan() {
   scanId++;
   scanned = false;
+  orderConfirmed = false;
   scanControl.textContent = 'Bring cart to Clover';
   groceryTill.hidden = true;
   cartStatus.textContent = '';
@@ -992,6 +998,9 @@ scanControl.addEventListener('click',async () => {
   }
   setGroceryPayment();
   scanned = true;
+  orderConfirmed = false;
+  displayText('clover-reader-total',cartMoney(running));
+  displayText('clover-reader-status',checkoutAttempt ? 'Check payment' : 'Tap or slide your card');
   groceryTill.hidden = false;
   cartStatus.textContent = 'Clover scanned all ' + codes.length + ' · ' + cartMoney(running);
   displayText('clover-cashier-item','Cart total · ' + cartMoney(running));
@@ -1036,6 +1045,7 @@ groceryTill.addEventListener('submit',async event => {
   const version = sessionVersion;
   const attempt = checkoutAttempt;
   paymentStatus.textContent = 'Clover is ringing up your cart…';
+  displayText('clover-reader-status','Processing…');
   try {
     const args = {p_request:attempt.id,p_codes:cart.slice(),p_payment:attempt.payment,p_tender:attempt.tender};
     let response = await client.rpc('woodland_grocery_checkout',args);
@@ -1050,6 +1060,7 @@ groceryTill.addEventListener('submit',async event => {
     if (version !== sessionVersion) return;
     const {data,error} = response;
     if (error) {
+      displayText('clover-reader-status','Check payment');
       const code = error.code || '';
       const rejected = code === 'P0001';
       const setup = code === 'PGRST202';
@@ -1064,6 +1075,7 @@ groceryTill.addEventListener('submit',async event => {
       return;
     }
     if (!data || !Array.isArray(data.items) || typeof data.id !== 'string' || !Number.isFinite(data.total)) {
+      displayText('clover-reader-status','Check receipt');
       paymentStatus.textContent = 'The till returned an incomplete receipt. Try the same payment control again. Reference RECEIPT.';
       return;
     }
@@ -1071,6 +1083,10 @@ groceryTill.addEventListener('submit',async event => {
     checkoutAttempt = null;
     storeCart();
     invalidateScan();
+    orderConfirmed = true;
+    groceryTill.hidden = false;
+    displayText('clover-reader-status','Approved');
+    paymentStatus.textContent = 'Paid. Your receipt is above the reader.';
     showCash(data.cash);
     paintReceipt(data);
     fetchWallet();
@@ -1079,6 +1095,7 @@ groceryTill.addEventListener('submit',async event => {
       const message = checkoutAttempt
         ? 'The till lost its connection. Use the same payment control to check again. Reference CONNECTION.'
         : 'Payment was confirmed, but the receipt couldn’t be shown. Check your Woodland wallet activity.';
+      if (checkoutAttempt) displayText('clover-reader-status','Check payment');
       (checkoutAttempt ? paymentStatus : cartStatus).textContent = message;
     }
   } finally {
@@ -1088,4 +1105,5 @@ groceryTill.addEventListener('submit',async event => {
     renderCart();
   }
 });
+displayText('clover-card-tail','VIRTUAL CARD');
 renderCart();

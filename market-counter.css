@@ -55,3 +55,20 @@
 .clover-reader-card { z-index:1;justify-self:start;width:min(63%,10rem);min-height:5.2rem;text-align:left;display:grid;align-content:center;gap:.22rem;padding:.46rem;background:linear-gradient(145deg,#fff5db,#dfb790);color:#4f3326;border:1px solid #8a654c;border-radius:.5rem;box-shadow:0 .22rem .4rem #56382e55;touch-action:none;user-select:none;cursor:grab;transform:translateX(var(--clover-slide,0px)); }
 .clover-reader-card:active { cursor:grabbing; }
 .clover-reader-card small { font-size:.68rem; }
+.clover-terminal {min-height:10rem;background:linear-gradient(150deg,#f9edf0,#ebdadc);padding:.6rem;border:1px solid #c29aa5;}
+.clover-terminal-slot {width:49%;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr auto;align-content:stretch;gap:.38rem;padding:.54rem;background:linear-gradient(155deg,#4f6357,#263c32);border-left:5px solid #27392c;box-shadow:0 3px 0 #26372c66,inset 0 1px #fff4;}
+.clover-reader-brand,.clover-reader-hardware,.clover-card-title,.clover-card-features{display:flex;justify-content:space-between;align-items:center;gap:.2rem;}
+.clover-reader-brand {font-size:.7rem;line-height:1;}
+.clover-reader-display {display:grid;gap:.16rem;text-align:left;align-content:center;padding:.35rem;border-radius:.3rem;background:#d8e8c0;color:#273822;box-shadow:inset 0 2px 3px #40513855;font-family:ui-monospace,monospace;overflow-wrap:anywhere;}
+.clover-reader-display span,.clover-reader-display small{font-size:.62rem;}
+.clover-reader-display strong{font-size:clamp(.85rem,2.1vw,1.1rem);}
+.clover-reader-hardware{font-size:.5rem;letter-spacing:.04em;}
+.clover-reader-lights{display:flex;gap:.15rem;}
+.clover-reader-lights i{width:.32rem;height:.32rem;background:#e2c88c;border-radius:50%;}
+.clover-reader-lights i:first-child{background:#bcda89;box-shadow:0 0 4px #c2ef8f;}
+.clover-reader-card{width:min(54%,12.25rem);min-height:7.25rem;padding:.52rem;gap:.31rem;background:repeating-linear-gradient(115deg,transparent 0 11px,#fff5 11px 12px),linear-gradient(145deg,#fff1d4,#dbac91);box-shadow:0 .25rem .55rem #56382e77,inset 0 1px #fff6;}
+.clover-card-title{font-size:clamp(.65rem,1.7vw,.86rem);line-height:1.05;}
+.clover-card-chip{display:block;box-sizing:border-box;width:1.55rem;height:1.17rem;border-radius:.25rem;border:1px solid #aa783e;background:linear-gradient(0deg,transparent 30%,#9f784d 30% 35%,transparent 35% 65%,#9f784d 65% 70%,transparent 70%),linear-gradient(90deg,#c1985f 30%,#9f784d 30% 36%,#e5c68c 36% 66%,#9f784d 66% 73%,#d5b17a 73%);}
+.clover-card-waves{font:700 .67rem ui-monospace,monospace;letter-spacing:-.12em;margin-right:.16rem;}
+.clover-card-number{font:700 .65rem ui-monospace,monospace;letter-spacing:.09em;}
+.clover-reader-card:disabled{opacity:.89;cursor:default;}
