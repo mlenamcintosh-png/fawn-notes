@@ -1,0 +1,94 @@
+.woodland-dressing {
+  margin-block:1rem 1.25rem;
+  padding:clamp(.85rem,3vw,1.45rem);
+  border:1px solid #bd947a;
+  border-radius:1rem;
+  background:linear-gradient(145deg,#fff8ec,#f2dfcf);
+  box-shadow:0 4px 0 #bf927f,0 10px 20px #53352e24,inset 0 1px #fff9f4;
+  color:#503427;
+}
+.woodland-dressing h3 { margin:0 0 .2rem; }
+.woodland-dressing header p { margin:.2rem 0 .65rem; }
+.woodland-dressing-layout { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.7rem,2.5vw,1.3rem);align-items:start; }
+.woodland-avatar-stage {
+  display:grid;
+  place-items:center;
+  min-height:15rem;
+  border:clamp(4px,1.1vw,9px) solid #83543b;
+  border-radius:.75rem;
+  background:
+    radial-gradient(ellipse at 50% 39%,#fff4d788 0,#fff0cb25 55%,#45322655 100%),
+    repeating-linear-gradient(90deg,#b9a395 0 2px,#d9c3ae 2px 29px,#d1b9a2 29px 31px);
+  box-shadow:inset 0 0 0 2px #e9c2a5,inset 0 0 20px #57381e88,0 .23rem 0 #4f3325;
+}
+#woodland-avatar-preview { width:min(100%,15.5rem);padding:.5rem 0; }
+#woodland-avatar-preview svg { display:block;width:100%;height:auto;filter:drop-shadow(4px 8px 4px #4b2d2745); }
+#woodland-avatar-form { display:grid;gap:.52rem; }
+#woodland-avatar-form label { display:grid;gap:.2rem; }
+#woodland-avatar-form select { display:block;width:100%; }
+#woodland-avatar-form .actions { display:flex;flex-wrap:wrap;gap:.45rem; }
+#woodland-avatar-status { font-size:.85rem;margin:.25rem 0 0; }
+main > .section:not(#bramble-library),main > #home .scrapbook-card,.masthead .woodland-top-nav a {
+  box-shadow:0 1px 0 #fff9f3af inset,0 3px 0 #6a3b3530,0 8px 22px #583d3622;
+}
+main > #home .scrapbook-card h2 {
+  background:linear-gradient(180deg,#fbeaf1,#edc3d6);
+  box-shadow:inset 0 1px #fffbf8,0 2px 0 #b886ac42;
+}
+main > #home .scrapbook-card img { filter:drop-shadow(0 .2rem .25rem #59393336); }
+.masthead .woodland-top-nav a { background-image:linear-gradient(180deg,#fff7fd80,#be809826); }
+.masthead .woodland-top-nav a[aria-current="page"] { box-shadow:inset 0 2px .3rem #7846563b,0 1px #fff6f2; }
+#bookshelf-list.bramble-book-row {
+  padding-bottom:.02rem;
+  padding-inline:clamp(.8rem,3vw,1.55rem);
+  gap:3px;
+  border-bottom:.72rem solid #59351f;
+  background:linear-gradient(0deg,#2c191680,#2c191600 63%);
+  box-shadow:inset 0 -.16rem #bd8758,0 .28rem 0 #9f6741,0 .65rem .7rem #26190db3;
+}
+#bookshelf-list .bramble-book,.bramble-pulled-spine {
+  position:relative;
+  isolation:isolate;
+  border-radius:.24rem .31rem .11rem .17rem;
+  border-color:#2f1e19;
+  background-image:linear-gradient(90deg,#24181385,#ffffff36 14%,transparent 35%,#00000026 91%,#40241a99),
+    repeating-linear-gradient(0deg,#fff9db15 0 .04rem,transparent .04rem .16rem);
+  box-shadow:inset 2px 0 #ffebcc72,inset -3px 0 #35241e90,3px 2px 5px #1c140f9c;
+}
+.bramble-pulled-spine { position:fixed; }
+#bookshelf-list .bramble-book::before,.bramble-pulled-spine::before {
+  content:"";
+  position:absolute;
+  inset:8% 10%;
+  border-block:3px double currentColor;
+  opacity:.35;
+  pointer-events:none;
+}
+#bookshelf-list .bramble-book::after,.bramble-pulled-spine::after {
+  content:"";
+  position:absolute;
+  inset:.24rem -.2rem .16rem auto;
+  width:.19rem;
+  border-radius:0 .14rem .12rem 0;
+  background:linear-gradient(90deg,#4b2e22,#94754b);
+  box-shadow:1px 1px 1px #1c110d88;
+  pointer-events:none;
+}
+#bookshelf-list .bramble-book-title,.bramble-pulled-spine .bramble-book-title { position:relative;z-index:1;text-shadow:0 1px #66513468; }
+#bookshelf-list .bramble-book:nth-of-type(odd),#bookshelf-list .bramble-book:nth-of-type(even),
+#bookshelf-list .bramble-book:is(:hover,:focus-visible) {
+  background-image:linear-gradient(90deg,#24181385,#ffffff36 14%,transparent 35%,#00000026 91%,#40241a99),
+    repeating-linear-gradient(0deg,#fff9db15 0 .04rem,transparent .04rem .16rem);
+}
+#collection-dialog.bramble-review .bramble-review-cover {
+  box-shadow:.25rem .32rem 0 #d9ba94,.31rem .38rem 0 #654637,.38rem .5rem .75rem #321e1e45;
+}
+html[data-fawn-theme="dark"] .woodland-dressing {
+  background:linear-gradient(140deg,#594238,#392a26);
+  color:#fee9d6; border-color:#a17968;
+}
+@media(max-width:570px) {
+  .woodland-dressing-layout { grid-template-columns:1fr; }
+  .woodland-avatar-stage { min-height:12rem; }
+  #woodland-avatar-preview { width:min(100%,12rem); }
+}

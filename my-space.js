@@ -1,3 +1,4 @@
+import './woodland-avatar.js';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 
 const byId = id => document.getElementById(id);
@@ -57,6 +58,7 @@ function renderResident() {
   byId('resident-edit').textContent = 'Edit ID';
   byId('resident-edit').setAttribute('aria-expanded','false');
   if (!resident) return;
+  window.dispatchEvent(new CustomEvent('woodland-avatar-resident',{detail:resident.animal}));
   for (const field of ['display_name','animal','birth_day','birth_month','birth_year','sex']) {
     profileForm.elements[field].value = resident[field] ?? '';
   }
@@ -105,6 +107,7 @@ async function syncSession(session) {
   const identity = session?.user ?? null;
   if (identity?.id === user?.id && user) return;
   user = identity;
+  window.dispatchEvent(new CustomEvent('woodland-avatar-account',{detail:user?.id ?? null}));
   const version = ++sessionVersion;
   resident = null;
   syncJournal();

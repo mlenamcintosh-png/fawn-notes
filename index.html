@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=1" defer></script>
-<script type="module" src="my-space.js?v=7"></script>
+<script type="module" src="my-space.js?v=8"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -465,6 +465,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   .scrapbook-room-link .home-bedroom-photo { height:auto; aspect-ratio:1; object-fit:cover; }
   #recipes .bakery-list .collection-card .recipe-atlas-missing { height:100%; min-height:0; background:#f9dfeb; border-radius:.65rem; display:grid; place-items:center; color:#8c4b68; }
 </style>
+<link rel="stylesheet" href="woodland-depth.css">
 </head>
 <body>
 <header class="masthead">
@@ -1170,6 +1171,33 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       </form>
       <p id="resident-mood-status" role="status"></p>
     </details>
+    <section class="resident-panel woodland-dressing" aria-labelledby="woodland-dressing-title">
+      <header><h3 id="woodland-dressing-title">Woodland dressing room</h3><p>Build an outfit for your woodland character.</p></header>
+      <div class="woodland-dressing-layout">
+        <div class="woodland-avatar-stage">
+          <div id="woodland-avatar-preview" role="img" aria-label="Your woodland character"></div>
+        </div>
+        <form id="woodland-avatar-form">
+          <label>Animal <select name="animal">
+            <option value="rabbit">Rabbit</option><option value="deer">Deer</option><option value="fox">Fox</option><option value="bear">Bear</option>
+          </select></label>
+          <label>Fur <select name="fur">
+            <option value="honey">Honey brown</option><option value="cream">Oat cream</option><option value="cocoa">Cocoa</option><option value="ash">Ash grey</option>
+          </select></label>
+          <label>Clothes <select name="clothes">
+            <option value="coat">Moss walking coat</option><option value="knit">Oat cable knit</option><option value="dress">Rose pinafore</option><option value="none">None</option>
+          </select></label>
+          <label>Shoes <select name="shoes">
+            <option value="boots">Chestnut walking boots</option><option value="mary">Berry strap shoes</option><option value="none">None</option>
+          </select></label>
+          <label>Accessory <select name="accessory">
+            <option value="scarf">Sage scarf</option><option value="bag">Leather satchel</option><option value="bow">Petal bow tie</option><option value="none">None</option>
+          </select></label>
+          <div class="actions"><button type="submit">Save outfit</button><button type="button" id="woodland-avatar-reset">Restore saved outfit</button></div>
+          <p id="woodland-avatar-status" role="status">Outfits are saved for your account in this browser.</p>
+        </form>
+      </div>
+    </section>
     <div class="resident-grid">
       <section class="resident-panel" aria-labelledby="resident-heading">
         <h3 id="resident-heading">Your Resident ID</h3>
