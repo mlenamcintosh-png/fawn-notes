@@ -465,7 +465,9 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   .scrapbook-room-link .home-bedroom-photo { height:auto; aspect-ratio:1; object-fit:cover; }
   #recipes .bakery-list .collection-card .recipe-atlas-missing { height:100%; min-height:0; background:#f9dfeb; border-radius:.65rem; display:grid; place-items:center; color:#8c4b68; }
 </style>
-<link rel="stylesheet" href="woodland-depth.css">
+<link rel="stylesheet" href="woodland-depth.css?v=2">
+<link rel="stylesheet" href="market-counter.css">
+<script defer src="market-counter.js"></script>
 </head>
 <body>
 <header class="masthead">
@@ -1107,14 +1109,23 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section hidden id="clover-corner" class="section woodland-page" aria-labelledby="clover-corner-title">
   <a href="#woodland-directory">‹ Woodland directory</a>
   <h2 id="clover-corner-title">Clover Corner Supermarket</h2>
-  <div class="tailor-awning" aria-hidden="true"></div>
-  <p class="clover-cashier">“Take your time browsing. I’ll be at the till when you’re ready.” <strong>— Clover, cashier</strong></p>
-  <div class="shop-filter">
-    <label>Aisle <select id="grocery-filter"><option value="">All aisles</option></select></label>
-    <label>Find groceries <input id="grocery-search" type="search"></label>
-  </div>
-  <p id="grocery-count" role="status"></p>
-  <ul id="grocery-stock" class="shop-photo-grid"></ul>
+  <div class="market-layout">
+    <div class="market-checkout">
+      <h3>Checkout</h3>
+      <figure class="market-scene">
+        <img class="market-scene-background" src="market-assets/checkout.webp" alt="" width="1200" height="675">
+        <img class="market-clover" src="market-assets/clover.webp" alt="Clover the cashier, a yellow puppy wearing a little hat">
+        <span class="market-register-front" aria-hidden="true"></span>
+      </figure>
+      <div class="market-chat">
+        <p><strong>Clover, cashier</strong></p>
+        <p id="market-cashier-line">“Welcome in! What can I help you with?”</p>
+        <div class="actions">
+          <button type="button" data-market-topic="browse">Where should I start?</button>
+          <button type="button" data-market-topic="checkout">How do I check out?</button>
+          <button type="button" data-market-topic="chat">Just came to chat</button>
+        </div>
+      </div>
   <form id="clover-cashier-form" class="resident-panel shop-till" hidden>
     <h3>Clover’s till</h3>
     <p id="clover-cashier-item"></p>
@@ -1124,6 +1135,17 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <button type="button" id="clover-cashier-cancel">Cancel</button>
     <p id="clover-cashier-status" role="status"></p>
   </form>
+    </div>
+    <div class="market-aisles" aria-labelledby="market-aisles-title">
+      <h3 id="market-aisles-title">Shop the aisles</h3>
+  <div class="shop-filter">
+    <label>Aisle <select id="grocery-filter"><option value="">All aisles</option></select></label>
+    <label>Find groceries <input id="grocery-search" type="search"></label>
+  </div>
+  <p id="grocery-count" role="status"></p>
+  <ul id="grocery-stock" class="shop-photo-grid"></ul>
+    </div>
+  </div>
 </section>
 <section hidden id="clover-bank" class="section woodland-page" aria-labelledby="clover-bank-title">
   <a href="#woodland-directory">‹ Woodland directory</a>

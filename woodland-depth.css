@@ -28,16 +28,6 @@
 #woodland-avatar-form select { display:block;width:100%; }
 #woodland-avatar-form .actions { display:flex;flex-wrap:wrap;gap:.45rem; }
 #woodland-avatar-status { font-size:.85rem;margin:.25rem 0 0; }
-main > .section:not(#bramble-library),main > #home .scrapbook-card,.masthead .woodland-top-nav a {
-  box-shadow:0 1px 0 #fff9f3af inset,0 3px 0 #6a3b3530,0 8px 22px #583d3622;
-}
-main > #home .scrapbook-card h2 {
-  background:linear-gradient(180deg,#fbeaf1,#edc3d6);
-  box-shadow:inset 0 1px #fffbf8,0 2px 0 #b886ac42;
-}
-main > #home .scrapbook-card img { filter:drop-shadow(0 .2rem .25rem #59393336); }
-.masthead .woodland-top-nav a { background-image:linear-gradient(180deg,#fff7fd80,#be809826); }
-.masthead .woodland-top-nav a[aria-current="page"] { box-shadow:inset 0 2px .3rem #7846563b,0 1px #fff6f2; }
 #bookshelf-list.bramble-book-row {
   padding-bottom:.02rem;
   padding-inline:clamp(.8rem,3vw,1.55rem);
