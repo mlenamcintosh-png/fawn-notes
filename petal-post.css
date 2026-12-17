@@ -67,7 +67,7 @@
   clip-path:polygon(0 68%,8% 73%,17% 70%,23% 72%,25% 76%,32% 78%,42% 84%,51% 88.5%,56% 87%,65% 91%,76% 83%,100% 87%,100% 100%,0 100%);
 }
 .petal-intro strong { display:block;margin-bottom:.25rem; }
-.petal-scene-postmaster { width:11.5%;left:49%;bottom:17.2%; }
+.petal-scene-postmaster { width:11.5%;left:49%;bottom:15.2%; }
 .petal-intro p { margin:.35rem 0; }
 .petal-id-stamp { position:absolute;top:.55rem;right:.65rem;transform:rotate(-11deg); }
 .petal-id-stamp img,.petal-letter-stamp {
