@@ -1,23 +1,44 @@
-import spriteSheets from './fitting-sprite-data.js';
-
 const canvas = document.getElementById('fitting-preview');
 const ctx = canvas.getContext('2d');
 const form = document.getElementById('fitting-form');
-// The fitting room owns its template controls, keeping them independent of account code.
-form.insertAdjacentHTML('afterbegin', `
-<label>Template <select name="base"><option value="farmer_base_bald">Farmer A</option><option value="farmer_girl_base_bald">Farmer B</option><option value="farmer_base">Farmer A with hair</option><option value="farmer_girl_base">Farmer B with hair</option><option value="farmer_base_mannequin">Mannequin A</option><option value="farmer_girl_mannequin">Mannequin B</option><option value="farmer_base_mannequin_cursed">Cursed mannequin A</option><option value="farmer_girl_mannequin_cursed">Cursed mannequin B</option><option value="classic">Original chibi</option></select></label>
-          <label data-sprite-control>Sprite hairstyle <select name="hair"><option value="none">Default</option><option value="hair0">Style 1</option><option value="hair1">Style 2</option><option value="hair2">Style 3</option><option value="hair3">Style 4</option></select></label>
-          <label data-sprite-control>Sprite shirt <select name="top"><option value="none">Use outfit selection</option><option value="top0">Shirt 1</option><option value="top1">Shirt 2</option><option value="top2">Shirt 3</option><option value="top3">Shirt 4</option></select></label>
-          <label data-sprite-control>Sprite bottoms <select name="lower"><option value="none">None</option><option value="lower0">Bottoms 1</option><option value="lower1">Bottoms 2</option><option value="lower2">Bottoms 3</option><option value="lower3">Bottoms 4</option></select></label>
-          <label data-sprite-control>Sprite hat <select name="spriteHat"><option value="none">None</option><option value="hat0">Hat 1</option><option value="hat1">Hat 2</option><option value="hat2">Hat 3</option><option value="hat3">Hat 4</option></select></label>
-          <label data-sprite-control>Sprite accessory <select name="spriteExtra"><option value="none">None</option><option value="extra0">Accessory 1</option><option value="extra1">Accessory 2</option></select></label>
-`);
-for (const name of ['hat','accessory']) {
-  form.elements[name].closest('label').setAttribute('data-chibi-control','');
+const options = {
+  hair: ['Hair','none|No hair','bob|Ribbon bob','braids|Twin braids','curls|Cloud curls'],
+  bottoms: ['Bottoms','none|None','skirt|Pleated skirt','trousers|Corduroy trousers','shorts|Linen shorts']
+};
+for (const [name,[caption,...choices]] of Object.entries(options)) {
+  const label = document.createElement('label');
+  label.textContent = caption+' ';
+  const select = document.createElement('select');
+  select.name = name;
+  for (const choice of choices) {
+    const [value,text] = choice.split('|');
+    select.add(new Option(text,value));
+  }
+  label.append(select);
+  form.elements.shirt.closest('label').before(label);
 }
+const hairColour = document.createElement('label');
+hairColour.textContent = 'Hair colour ';
+const hairSwatch = document.createElement('input');
+hairSwatch.type = 'color';
+hairSwatch.name = 'hairColour';
+hairColour.append(hairSwatch);
+form.elements.hair.closest('label').after(hairColour);
+for (const [name,value,label] of [
+  ['shirt','lace','Lace blouse'],
+  ['hat','bonnet','Lace bonnet'],
+  ['accessory','glasses','Round spectacles'],
+  ['accessory','satchel','Leaf-stitched satchel'],
+  ['shoes','mary','Mary Janes']
+]) form.elements[name].add(new Option(label,value));
 const status = document.getElementById('fitting-status');
-const defaults = {base:'farmer_base_bald', hair:'none', top:'none', lower:'none', spriteHat:'none', spriteExtra:'none', skin:'#fce2db', eyes:'#e87ab1', shirt:'none', shoes:'none', hat:'none', accessory:'none'};
-const clothing = {sage:'#82916d', berry:'#af647a', denim:'#668aa5'};
+const defaults = {skin:'#fce2db', eyes:'#e87ab1', hair:'none', hairColour:'#724837', bottoms:'none', shirt:'none', shoes:'none', hat:'none', accessory:'none'};
+const clothing = {
+  sage:['#465b43','#81936a','#b2be8f','#e9d2a1'],
+  berry:['#793d58','#b46782','#deb0bf','#f3d1ad'],
+  denim:['#304a64','#5c7e99','#95b4c5','#e6bf84'],
+  lace:['#b58886','#f1dbcc','#fff7e7','#d99c9e']
+};
 let account;
 // Pixel masks sampled from the supplied template. The green background is transparent.
 const sprite = [
@@ -155,121 +176,211 @@ function tint(hex, target, amount) {
     Math.round(channel + (target[index] - channel) * amount)).join(',') + ')';
 }
 
-const layers = Object.fromEntries(Object.entries(spriteSheets).map(([key,[width,hex]])=>
-  [key,{width,pixels:hex.match(/.{8}/g)}]));
-
-function drawSprite(look) {
-  const originX = 16, originY = 9;
-  const outfit = clothing[look.shirt];
-  const alternate = look.base.includes('girl');
-  const shirtY = alternate ? 17 : 16;
-  function layer(key,dx,dy,recolour) {
-    const image = layers[key];
-    if (!image) return;
-    image.pixels.forEach((pixel,index)=>{
-      const alpha = parseInt(pixel.slice(6),16);
-      if (!alpha) return;
-      const x = index%image.width, y = Math.floor(index/image.width);
-      const colour = '#'+pixel.slice(0,6);
-      ctx.fillStyle = recolour?.(colour,x,y) ?? colour;
-      ctx.globalAlpha = alpha/255;
-      ctx.fillRect(originX+dx+x,originY+dy+y,1,1);
-    });
-    ctx.globalAlpha = 1;
-  }
-  layer(look.base,0,0,(colour,x,y)=>{
-    if (colour === '#f9ae89') {
-      if (y >= shirtY && y < shirtY+6 && outfit && look.top === 'none') return outfit;
-      return look.skin;
-    }
-    if (colour === '#e06b65') return tint(look.skin,[100,43,54],.35);
-    if (colour === '#682b0f' && y < 15) return look.eyes;
-    if (y >= 27 && x >= 3 && x <= 12 && ['#3d1123','#5b1f24','#77291a','#682b0f','#ad471b'].includes(colour)) {
-      if (look.shoes === 'none') return tint(look.skin,[75,39,45],.22);
-      const palette = layers.shoePalette.pixels;
-      const shade = ['#3d1123','#5b1f24','#77291a','#682b0f','#ad471b'].indexOf(colour);
-      return '#'+palette[(look.shoes === 'boots' ? 4 : 8)+Math.min(shade,3)].slice(0,6);
-    }
-    return colour;
-  });
-  layer(look.lower,0,alternate ? 1 : 0);
-  if (look.shirt === 'custom') {
-    for (let y=0;y<9;y++) for (let x=0;x<10;x++) {
-      const row = Math.floor(y*margins.length/9);
-      const column = Math.floor((x+.5)*width/10);
-      const colour = stitches[row*width+column];
-      if (colour) {
-        ctx.fillStyle = colour;
-        ctx.fillRect(originX+3+x,originY+shirtY-1+y,1,1);
-      }
-    }
-  } else layer(look.top,4,shirtY-1);
-  layer(look.hair,0,alternate ? 1 : 0);
-  layer(look.spriteExtra,0,alternate ? 1 : 0);
-  layer(look.spriteHat,-2,-3);
-}
-
 function draw() {
   const look = Object.fromEntries(new FormData(form));
-  for (const control of form.querySelectorAll('[data-sprite-control]')) control.style.display = look.base === 'classic' ? 'none' : '';
-  for (const control of form.querySelectorAll('[data-chibi-control]')) control.style.display = look.base !== 'classic' ? 'none' : '';
   ctx.clearRect(0,0,48,48);
-  if (look.base !== 'classic') {
-    drawSprite(look);
-    return;
+  const fill = (x,y,w,h,colour) => {
+    ctx.fillStyle = colour;
+    ctx.fillRect(x,y,w,h);
+  };
+  const pixel = (x,y,colour)=>fill(x,y,1,1,colour);
+  const rows = (y,bands,colour)=>bands.forEach(([left,right],i)=>fill(left,y+i,right-left+1,1,colour));
+  const hair = look.hairColour;
+  const hairDark = tint(hair,[33,18,24],.48);
+  const hairShine = tint(hair,[255,222,183],.38);
+
+  if (look.hair !== 'none') {
+    const edge = look.hair === 'curls' ? 8 : 10;
+    fill(edge,13,48-2*edge,12,hairDark);
+    fill(edge+1,15,46-2*edge,8,hair);
   }
+
   const palette = {
     b:look.skin, s:tint(look.skin,[96,46,57],.22), o:'#70434c',
     i:look.eyes, j:tint(look.eyes,[255,255,255],.75), w:'#fff8f8'
   };
-  const fill = (x,y,width,height,colour) => {
-    ctx.fillStyle = colour;
-    ctx.fillRect(x,y,width,height);
-  };
-  sprite.forEach((row,y)=>[...row].forEach((pixel,x)=>{
-    if (pixel === '.') return;
-    const fabric = clothing[look.shirt];
-    let colour = palette[pixel];
-    if (fabric && pixel === 'b' && y >= 29 && y <= 37) {
-      colour = (x <= 17 || x >= 30) ? tint(fabric,[53,45,55],.18) : fabric;
-    }
-    if (look.shoes !== 'none' && pixel === 'b' && y >= 42) {
-      colour = look.shoes === 'boots' ? '#80523f' : '#d98aa4';
-    }
-    fill(x,y,1,1,colour);
+  sprite.forEach((row,y)=>[...row].forEach((part,x)=>{
+    if (part !== '.') pixel(x,y,palette[part]);
   }));
+
+  if (look.bottoms === 'skirt') {
+    rows(36,[[18,29],[17,30],[16,31],[16,31],[15,32],[15,32]],'#573b48');
+    rows(37,[[18,29],[17,30],[17,30],[16,31]],'#a36676');
+    for (const x of [19,23,27]) fill(x,38,1,3,'#ce92a0');
+    for (const x of [21,25,29]) fill(x,37,1,4,'#814b61');
+    fill(16,40,16,1,'#dab0ae');
+    fill(18,36,12,1,'#e4b98c');
+  }
+  if (look.bottoms === 'trousers' || look.bottoms === 'shorts') {
+    const shorts = look.bottoms === 'shorts';
+    const [edge,main,stitch] = shorts ? ['#8a6550','#d5ad85','#f5ddbc'] : ['#4b382f','#86634b','#ba9473'];
+    fill(17,36,14,4,edge);
+    for (const x of [18,25]) {
+      fill(x,39,5,shorts ? 2 : 4,main);
+      fill(x+1,39,1,shorts ? 2 : 3,stitch);
+      fill(x,shorts ? 41 : 42,5,1,edge);
+    }
+    fill(18,37,12,2,main);
+    fill(18,36,12,1,stitch);
+    pixel(23,37,'#ead0a2');
+  }
+
+  const fabric = clothing[look.shirt];
+  if (fabric) {
+    const [edge,main,light,trim] = fabric;
+    sprite.forEach((row,y)=>{
+      if (y < 29 || y > 37) return;
+      [...row].forEach((part,x)=>{
+        if (part !== 'b') return;
+        if (y > 34 && (x < 18 || x > 29)) return;
+        const shaded = y === 37 || x < 17 || x > 30;
+        pixel(x,y,shaded ? edge : (x+y)%6 === 0 ? light : main);
+      });
+    });
+    if (look.shirt === 'denim') {
+      for (const x of [19,27]) {
+        fill(x,29,2,5,light);
+        pixel(x,33,trim);
+      }
+      fill(20,33,8,4,edge);
+      fill(21,33,6,3,main);
+      fill(22,34,4,1,light);
+    } else {
+      rows(29,[[19,21],[20,22],[21,22]],light);
+      rows(29,[[26,28],[25,27],[25,26]],light);
+      fill(23,31,2,6,edge);
+      for (const y of [32,34,36]) pixel(23,y,trim);
+      fill(18,35,3,1,light);
+      fill(27,35,3,1,light);
+      if (look.shirt === 'lace') {
+        for (const x of [18,20,22,25,27,29]) pixel(x,37,trim);
+      }
+    }
+  }
   if (look.shirt === 'custom') {
     stitches.forEach((colour,index)=>{
-      if (colour) fill(13+index%width,28+Math.floor(index/width),1,1,colour);
+      if (colour) pixel(13+index%width,28+Math.floor(index/width),colour);
     });
   }
-  if (look.shirt === 'denim') {
-    fill(20,29,2,5,'#9cbbcf');
-    fill(26,29,2,5,'#9cbbcf');
-    fill(21,33,6,3,'#52718d');
-  } else if (clothing[look.shirt]) {
-    for (const y of [31,34,37]) fill(23,y,2,1,'#ead5aa');
+
+  if (look.shoes !== 'none') {
+    const [sole,upper,shine] = {
+      boots:['#432b2b','#875740','#bd8a68'],
+      slippers:['#734757','#ce839f','#f4bdd1'],
+      mary:['#372932','#685467','#e8bd91']
+    }[look.shoes];
+    for (const x of [17,25]) {
+      fill(x+1,44,5,3,sole);
+      fill(x,43,7,3,upper);
+      fill(x+1,43,3,1,shine);
+      fill(x,46,7,1,sole);
+      if (look.shoes === 'boots') {
+        fill(x+1,42,5,1,sole);
+        pixel(x+3,44,shine);
+      } else if (look.shoes === 'mary') {
+        fill(x+1,44,5,1,sole);
+        pixel(x+4,44,shine);
+      } else pixel(x+3,44,'#fff4e9');
+    }
   }
+
+  if (look.hair !== 'none') {
+    rows(5,[[18,29],[16,31],[14,33],[13,34],[12,35],[12,35],[11,36],[11,36]],hairDark);
+    rows(6,[[18,29],[16,31],[14,33],[13,34],[13,34],[12,35]],hair);
+    rows(10,[[15,22],[14,22],[13,21],[13,19],[12,17],[12,15]],hair);
+    rows(10,[[25,33],[25,34],[26,34],[28,35],[30,35],[32,35]],hair);
+    fill(17,8,6,1,hairShine);
+    fill(15,9,4,1,hairShine);
+    fill(26,8,5,1,hairShine);
+    fill(29,9,3,1,hairShine);
+    if (look.hair === 'bob') {
+      for (const x of [11,34]) {
+        fill(x,13,3,10,hairDark);
+        fill(x+1,14,2,8,hair);
+        fill(x+1,16,1,4,hairShine);
+      }
+      fill(31,13,4,2,'#e7a2b3');
+      pixel(32,13,'#fff0d7');
+    }
+    if (look.hair === 'braids') {
+      for (const x of [11,32]) {
+        for (const y of [17,21,25,29]) {
+          fill(x+1, y, 4, 4, hairDark);
+          fill(x+2, y, 3, 2, hair);
+          fill(x+2, y, 2, 1, hairShine);
+        }
+        fill(x+1,30,4,1,'#e8a8bc');
+      }
+    }
+    if (look.hair === 'curls') {
+      for (const [x,y] of [[11,9],[16,6],[22,5],[28,6],[33,9],[10,15],[34,15],[9,20],[35,20]]) {
+        fill(x,y+1,5,3,hairDark);
+        fill(x+1,y,3,4,hair);
+        fill(x+1,y+1,2,1,hairShine);
+        pixel(x+3,y+3,hairDark);
+      }
+    }
+  }
+
   if (look.hat === 'beret') {
-    fill(17,5,13,5,'#a45368');
-    fill(15,8,17,3,'#884259');
-    fill(22,4,2,2,'#884259');
+    rows(3,[[25,26],[18,30],[15,33],[14,34],[14,34],[16,33],[18,31]],'#713b57');
+    rows(5,[[17,30],[15,33],[16,32]],'#ad6683');
+    fill(18,5,6,1,'#de9db0');
+    fill(18,8,14,1,'#8b4e6c');
+    pixel(30,7,'#ebbb86');
   }
   if (look.hat === 'straw') {
-    fill(17,4,14,7,'#ddb77d');
-    fill(17,9,14,2,'#a56270');
-    fill(13,11,22,2,'#c69b63');
+    rows(3,[[19,28],[17,30],[16,31],[16,31],[16,31],[13,34],[10,37],[11,36]],'#976741');
+    rows(4,[[19,28],[17,30],[17,30]],'#e7c188');
+    fill(16,7,16,1,'#994f70');
+    fill(12,9,24,1,'#d8a76b');
+    for (const x of [14,18,22,26,30,34]) pixel(x,9,'#f4dba5');
+    fill(29,7,3,2,'#d27e9a');
   }
+  if (look.hat === 'bonnet') {
+    rows(4,[[18,29],[16,31],[14,33],[13,34],[12,35],[11,36],[11,36]],'#a36275');
+    rows(5,[[18,29],[16,31],[14,33],[13,34]],'#d890aa');
+    for (let x=12;x<36;x+=2) fill(x,9,1,2,'#fff1dc');
+    fill(11,10,2,9,'#e9b1be');
+    fill(35,10,2,9,'#e9b1be');
+    pixel(12,19,'#fff1dc');
+    pixel(35,19,'#fff1dc');
+  }
+
   if (look.accessory === 'bow') {
-    fill(19,28,10,2,'#d989a5');
-    fill(19,30,3,1,'#d989a5');
-    fill(26,30,3,1,'#d989a5');
-    fill(23,28,2,3,'#ae627b');
+    rows(27,[[19,20],[18,29],[18,29],[19,28]],'#ac5e7a');
+    fill(19,28,4,2,'#e5a0b7');
+    fill(25,28,4,2,'#e5a0b7');
+    fill(23,28,2,2,'#f3bdd0');
+    pixel(21,31,'#ac5e7a');
+    pixel(26,31,'#ac5e7a');
   }
   if (look.accessory === 'scarf') {
-    fill(17,27,14,3,'#e4c79d');
-    fill(26,30,4,4,'#e4c79d');
-    fill(26,33,4,1,'#c69b63');
+    rows(27,[[18,29],[17,30],[18,30]],'#c09366');
+    fill(18,28,12,1,'#eed1a6');
+    fill(26,29,4,6,'#d9af80');
+    fill(26,32,4,1,'#af6d70');
+    for (const x of [26,28]) pixel(x,35,'#eed1a6');
+  }
+  if (look.accessory === 'glasses') {
+    const frame = '#694e51';
+    for (const x of [14,26]) {
+      fill(x+1,20,6,1,frame);
+      fill(x,21,1,4,frame);
+      fill(x+7,21,1,4,frame);
+      fill(x+1,25,6,1,frame);
+      pixel(x+1,21,'#f5d2bd');
+    }
+    fill(22,22,4,1,frame);
+  }
+  if (look.accessory === 'satchel') {
+    for (let i=0;i<9;i++) pixel(19+i,28+i,'#724b38');
+    fill(26,35,7,5,'#664638');
+    fill(27,35,5,4,'#b68153');
+    fill(27,36,5,1,'#e6ad77');
+    pixel(29,37,'#768a59');
+    pixel(30,36,'#a6af6d');
+    pixel(29,38,'#e7ca91');
   }
 }
 
@@ -350,11 +461,16 @@ function load() {
     : plaid();
   refreshPattern();
   controls.forEach(sync=>sync());
+  hairSwatch.closest('label').style.display = form.elements.hair.value === 'none' ? 'none' : '';
   draw();
   status.textContent = 'Looks save to your account in this browser.';
 }
 
-form.addEventListener('input',draw);
+form.addEventListener('input',()=>{
+  const label = hairSwatch.closest('label');
+  label.style.display = form.elements.hair.value === 'none' ? 'none' : '';
+  draw();
+});
 form.addEventListener('submit',event=>{
   event.preventDefault();
   if (!account) return;
