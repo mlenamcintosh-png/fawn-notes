@@ -1,4 +1,4 @@
-import './woodland-fitting.js?v=2';
+import './woodland-fitting.js?v=3';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 
 const byId = id => document.getElementById(id);

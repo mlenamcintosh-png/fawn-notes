@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=cart" defer></script>
-<script type="module" src="my-space.js?v=17"></script>
+<script type="module" src="my-space.js?v=18"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -467,7 +467,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="woodland-depth.css?v=3">
 <link rel="stylesheet" href="market-counter.css?v=4">
 <script defer src="market-counter.js?v=2"></script>
-<link rel="stylesheet" href="woodland-fitting.css?v=2">
+<link rel="stylesheet" href="woodland-fitting.css?v=3">
 </head>
 <body>
 <header class="masthead">
@@ -1249,10 +1249,22 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
               <label>Exact colour <input type="color" name="eyes" value="#e87ab1"></label>
             </fieldset>
           </div>
-          <label>Outfit <select name="shirt"><option value="none">Base template</option><option value="sage">Sage cardigan</option><option value="berry">Berry jumper</option><option value="denim">Blue overalls</option></select></label>
+          <label>Outfit <select name="shirt"><option value="none">Base template</option><option value="sage">Sage cardigan</option><option value="berry">Berry jumper</option><option value="denim">Blue overalls</option><option value="custom">My pixel outfit</option></select></label>
           <label>Shoes <select name="shoes"><option value="boots">Chestnut boots</option><option value="slippers">Petal slippers</option><option value="none">Bare paws</option></select></label>
           <label>Hat <select name="hat"><option value="none">No hat</option><option value="beret">Berry beret</option><option value="straw">Straw hat</option></select></label>
           <label>Accessory <select name="accessory"><option value="none">None</option><option value="bow">Petal bow</option><option value="scarf">Oat scarf</option></select></label>
+          <details id="fitting-designer">
+            <summary>Design clothes</summary>
+            <p>Paint the grid to dress your character. Start with the plaid pinafore or clear it to design your own.</p>
+            <div class="fitting-tools">
+              <label>Thread colour <input id="fitting-thread" type="color" value="#a3653d"></label>
+              <label><input id="fitting-mirror" type="checkbox"> Mirror stitches</label>
+              <button type="button" id="fitting-eraser" aria-pressed="false">Eraser</button>
+              <button type="button" id="fitting-plaid">Use plaid</button>
+              <button type="button" id="fitting-clear">Clear design</button>
+            </div>
+            <div id="fitting-pattern" role="group" aria-label="Clothing design grid"></div>
+          </details>
           <button type="submit">Save look</button>
           <p id="fitting-status" role="status">Looks save to your account in this browser.</p>
         </form>

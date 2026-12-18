@@ -57,6 +57,81 @@ const sprite = [
   '................................................'
 ];
 
+const pattern = document.getElementById('fitting-pattern');
+const eraser = document.getElementById('fitting-eraser');
+const thread = document.getElementById('fitting-thread');
+const mirror = document.getElementById('fitting-mirror');
+const width = 22;
+const margins = [5,4,3,2,1,0,0,0,1,2,3,3,2];
+const size = width*margins.length;
+const inside = (x,y) => x >= margins[y] && x < width-margins[y];
+let stitches = [];
+
+function plaid() {
+  return Array.from({length:size},(_,index)=>{
+    const x = index%width, y = Math.floor(index/width);
+    const distance = Math.floor(Math.abs(x-10.5));
+    if (!inside(x,y)) return null;
+    if (y < 7 && distance >= 6) return y >= 5 ? '#eed6ad' : '#d4af80';
+    if (y < 4 && distance < 4-y) return '#fff0d5';
+    if (y === 6) return '#f0d7af';
+    if (y === 12) return '#664334';
+    if (distance%5 === 2 || y%4 === 0) return '#454957';
+    if (distance%5 === 4 || y%4 === 2) return '#d4ad79';
+    return '#a3653d';
+  });
+}
+
+function refreshPattern() {
+  for (const cell of pattern.querySelectorAll('button')) {
+    const colour = stitches[Number(cell.dataset.stitch)];
+    cell.style.setProperty('--stitch',colour || '#fffcf8');
+  }
+}
+
+function paint(cell) {
+  if (!cell?.matches('button[data-stitch]') || !pattern.contains(cell)) return;
+  const index = Number(cell.dataset.stitch);
+  const colour = eraser.getAttribute('aria-pressed') === 'true' ? null : thread.value;
+  stitches[index] = colour;
+  if (mirror.checked) {
+    const row = Math.floor(index/width);
+    stitches[row*width + width-1-index%width] = colour;
+  }
+  form.elements.shirt.value = 'custom';
+  refreshPattern();
+  draw();
+}
+
+for (let i=0;i<size;i++) {
+  const x = i%width, y = Math.floor(i/width);
+  const cell = document.createElement(inside(x,y) ? 'button' : 'span');
+  if (cell.tagName === 'BUTTON') {
+    cell.type = 'button';
+    cell.dataset.stitch = i;
+    cell.setAttribute('aria-label',`Row ${y+1}, column ${x+1}`);
+    cell.addEventListener('click',()=>paint(cell));
+  }
+  pattern.append(cell);
+}
+pattern.addEventListener('pointerdown',event=>{
+  if (event.button !== 0 || !event.target.matches('button[data-stitch]')) return;
+  pattern.setPointerCapture(event.pointerId);
+  paint(event.target);
+});
+pattern.addEventListener('pointermove',event=>{
+  if (pattern.hasPointerCapture(event.pointerId)) paint(document.elementFromPoint(event.clientX,event.clientY));
+});
+eraser.addEventListener('click',()=>eraser.setAttribute('aria-pressed',String(eraser.getAttribute('aria-pressed') !== 'true')));
+function usePattern(next) {
+  stitches = next;
+  form.elements.shirt.value = 'custom';
+  refreshPattern();
+  draw();
+}
+document.getElementById('fitting-plaid').addEventListener('click',()=>usePattern(plaid()));
+document.getElementById('fitting-clear').addEventListener('click',()=>usePattern(Array(size).fill(null)));
+
 function rgb(hex) {
   return hex.slice(1).match(/../g).map(part => parseInt(part, 16));
 }
@@ -89,6 +164,11 @@ function draw() {
     }
     fill(x,y,1,1,colour);
   }));
+  if (look.shirt === 'custom') {
+    stitches.forEach((colour,index)=>{
+      if (colour) fill(13+index%width,28+Math.floor(index/width),1,1,colour);
+    });
+  }
   if (look.shirt === 'denim') {
     fill(20,29,2,5,'#9cbbcf');
     fill(26,29,2,5,'#9cbbcf');
@@ -191,6 +271,10 @@ function load() {
       [...input.options].some(option=>option.value===value);
     input.value = valid ? value : fallback;
   }
+  stitches = Array.isArray(saved?.stitches) && saved.stitches.length === size
+    ? saved.stitches.map((colour,index)=>inside(index%width,Math.floor(index/width)) && /^#[0-9a-f]{6}$/i.test(colour) ? colour : null)
+    : plaid();
+  refreshPattern();
   controls.forEach(sync=>sync());
   draw();
   status.textContent = 'Looks save to your account in this browser.';
@@ -201,7 +285,7 @@ form.addEventListener('submit',event=>{
   event.preventDefault();
   if (!account) return;
   try {
-    localStorage.setItem('fawn-fitting-v2:'+account,JSON.stringify(Object.fromEntries(new FormData(form))));
+    localStorage.setItem('fawn-fitting-v2:'+account,JSON.stringify({...Object.fromEntries(new FormData(form)),stitches}));
     status.textContent = 'Look saved.';
   } catch {
     status.textContent = 'This browser couldn’t save the look.';

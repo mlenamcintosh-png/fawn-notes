@@ -15,3 +15,15 @@
 #fitting-form label{display:grid;gap:.15rem;}
 #fitting-status{font-size:.82rem;margin:.2rem 0;}
 @media(max-width:550px){.fitting-layout{grid-template-columns:1fr}.fitting-stage{max-width:22rem;margin-inline:auto;}}
+#woodland-fitting .fitting-stage{background:linear-gradient(#fff8ed,#f3d5cc);box-shadow:none;}
+#fitting-preview{width:84%;margin:8% auto;}
+#fitting-designer{border:1px solid #bb8b95;border-radius:.65rem;padding:.55rem;}
+#fitting-designer summary{cursor:pointer;font-weight:700;}
+#fitting-designer p{margin:.45rem 0;font-size:.85rem;}
+.fitting-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.55rem;}
+#fitting-form .fitting-tools label{display:flex;align-items:center;gap:.3rem;}
+#fitting-eraser[aria-pressed=true]{outline:2px solid #a65d78;}
+#fitting-pattern{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));touch-action:none;user-select:none;}
+#fitting-pattern button,#fitting-pattern span{min-width:0;min-height:0;width:100%;aspect-ratio:1;padding:0;margin:0;border-radius:0;box-shadow:none;}
+#fitting-pattern button{border:1px solid #633d4733;background:var(--stitch,#fffcf8);}
+#fitting-pattern button:focus-visible{position:relative;z-index:1;outline:2px solid #60284d;}
