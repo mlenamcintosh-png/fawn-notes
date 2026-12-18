@@ -1,8 +1,22 @@
+import spriteSheets from './fitting-sprite-data.js';
+
 const canvas = document.getElementById('fitting-preview');
 const ctx = canvas.getContext('2d');
 const form = document.getElementById('fitting-form');
+// The fitting room owns its template controls, keeping them independent of account code.
+form.insertAdjacentHTML('afterbegin', `
+<label>Template <select name="base"><option value="farmer_base_bald">Farmer A</option><option value="farmer_girl_base_bald">Farmer B</option><option value="farmer_base">Farmer A with hair</option><option value="farmer_girl_base">Farmer B with hair</option><option value="farmer_base_mannequin">Mannequin A</option><option value="farmer_girl_mannequin">Mannequin B</option><option value="farmer_base_mannequin_cursed">Cursed mannequin A</option><option value="farmer_girl_mannequin_cursed">Cursed mannequin B</option><option value="classic">Original chibi</option></select></label>
+          <label data-sprite-control>Sprite hairstyle <select name="hair"><option value="none">Default</option><option value="hair0">Style 1</option><option value="hair1">Style 2</option><option value="hair2">Style 3</option><option value="hair3">Style 4</option></select></label>
+          <label data-sprite-control>Sprite shirt <select name="top"><option value="none">Use outfit selection</option><option value="top0">Shirt 1</option><option value="top1">Shirt 2</option><option value="top2">Shirt 3</option><option value="top3">Shirt 4</option></select></label>
+          <label data-sprite-control>Sprite bottoms <select name="lower"><option value="none">None</option><option value="lower0">Bottoms 1</option><option value="lower1">Bottoms 2</option><option value="lower2">Bottoms 3</option><option value="lower3">Bottoms 4</option></select></label>
+          <label data-sprite-control>Sprite hat <select name="spriteHat"><option value="none">None</option><option value="hat0">Hat 1</option><option value="hat1">Hat 2</option><option value="hat2">Hat 3</option><option value="hat3">Hat 4</option></select></label>
+          <label data-sprite-control>Sprite accessory <select name="spriteExtra"><option value="none">None</option><option value="extra0">Accessory 1</option><option value="extra1">Accessory 2</option></select></label>
+`);
+for (const name of ['hat','accessory']) {
+  form.elements[name].closest('label').setAttribute('data-chibi-control','');
+}
 const status = document.getElementById('fitting-status');
-const defaults = {skin:'#fce2db', eyes:'#e87ab1', shirt:'none', shoes:'none', hat:'none', accessory:'none'};
+const defaults = {base:'farmer_base_bald', hair:'none', top:'none', lower:'none', spriteHat:'none', spriteExtra:'none', skin:'#fce2db', eyes:'#e87ab1', shirt:'none', shoes:'none', hat:'none', accessory:'none'};
 const clothing = {sage:'#82916d', berry:'#af647a', denim:'#668aa5'};
 let account;
 // Pixel masks sampled from the supplied template. The green background is transparent.
@@ -141,8 +155,69 @@ function tint(hex, target, amount) {
     Math.round(channel + (target[index] - channel) * amount)).join(',') + ')';
 }
 
+const layers = Object.fromEntries(Object.entries(spriteSheets).map(([key,[width,hex]])=>
+  [key,{width,pixels:hex.match(/.{8}/g)}]));
+
+function drawSprite(look) {
+  const originX = 16, originY = 9;
+  const outfit = clothing[look.shirt];
+  const alternate = look.base.includes('girl');
+  const shirtY = alternate ? 17 : 16;
+  function layer(key,dx,dy,recolour) {
+    const image = layers[key];
+    if (!image) return;
+    image.pixels.forEach((pixel,index)=>{
+      const alpha = parseInt(pixel.slice(6),16);
+      if (!alpha) return;
+      const x = index%image.width, y = Math.floor(index/image.width);
+      const colour = '#'+pixel.slice(0,6);
+      ctx.fillStyle = recolour?.(colour,x,y) ?? colour;
+      ctx.globalAlpha = alpha/255;
+      ctx.fillRect(originX+dx+x,originY+dy+y,1,1);
+    });
+    ctx.globalAlpha = 1;
+  }
+  layer(look.base,0,0,(colour,x,y)=>{
+    if (colour === '#f9ae89') {
+      if (y >= shirtY && y < shirtY+6 && outfit && look.top === 'none') return outfit;
+      return look.skin;
+    }
+    if (colour === '#e06b65') return tint(look.skin,[100,43,54],.35);
+    if (colour === '#682b0f' && y < 15) return look.eyes;
+    if (y >= 27 && x >= 3 && x <= 12 && ['#3d1123','#5b1f24','#77291a','#682b0f','#ad471b'].includes(colour)) {
+      if (look.shoes === 'none') return tint(look.skin,[75,39,45],.22);
+      const palette = layers.shoePalette.pixels;
+      const shade = ['#3d1123','#5b1f24','#77291a','#682b0f','#ad471b'].indexOf(colour);
+      return '#'+palette[(look.shoes === 'boots' ? 4 : 8)+Math.min(shade,3)].slice(0,6);
+    }
+    return colour;
+  });
+  layer(look.lower,0,alternate ? 1 : 0);
+  if (look.shirt === 'custom') {
+    for (let y=0;y<9;y++) for (let x=0;x<10;x++) {
+      const row = Math.floor(y*margins.length/9);
+      const column = Math.floor((x+.5)*width/10);
+      const colour = stitches[row*width+column];
+      if (colour) {
+        ctx.fillStyle = colour;
+        ctx.fillRect(originX+3+x,originY+shirtY-1+y,1,1);
+      }
+    }
+  } else layer(look.top,4,shirtY-1);
+  layer(look.hair,0,alternate ? 1 : 0);
+  layer(look.spriteExtra,0,alternate ? 1 : 0);
+  layer(look.spriteHat,-2,-3);
+}
+
 function draw() {
   const look = Object.fromEntries(new FormData(form));
+  for (const control of form.querySelectorAll('[data-sprite-control]')) control.style.display = look.base === 'classic' ? 'none' : '';
+  for (const control of form.querySelectorAll('[data-chibi-control]')) control.style.display = look.base !== 'classic' ? 'none' : '';
+  ctx.clearRect(0,0,48,48);
+  if (look.base !== 'classic') {
+    drawSprite(look);
+    return;
+  }
   const palette = {
     b:look.skin, s:tint(look.skin,[96,46,57],.22), o:'#70434c',
     i:look.eyes, j:tint(look.eyes,[255,255,255],.75), w:'#fff8f8'
@@ -151,7 +226,6 @@ function draw() {
     ctx.fillStyle = colour;
     ctx.fillRect(x,y,width,height);
   };
-  ctx.clearRect(0,0,48,48);
   sprite.forEach((row,y)=>[...row].forEach((pixel,x)=>{
     if (pixel === '.') return;
     const fabric = clothing[look.shirt];
