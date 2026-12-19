@@ -1,5 +1,4 @@
-const kitchenReady = import('./moonbeam-kitchen.js');
-kitchenReady.catch(error=>console.error('Moonbeam kitchen could not start',error));
+import('./clover-atm-scene.js').catch(error=>console.error('The bank scene could not load',error));
 const phoneTime = document.getElementById('fawn-phone-time');
 const phoneDate = document.getElementById('fawn-phone-date');
 const phoneLock = document.getElementById('fawn-lock-screen');
@@ -81,9 +80,9 @@ mailBack.addEventListener('click', () => {
 document.getElementById('fawn-mail-recipe-link').addEventListener('click', () => phoneMail.close());
 
 const woodlandJobs = {
-  chef: ['Chef', 'Moonbeam Restaurant', '#recipes', [
-    ['Pip’s stew ticket is on the rail', 'Pip has asked for carrot and potato stew. Could you open the kitchen and start his order?'],
-    ['The lunch rail is filling up', 'Bramble, Clover and Hazel are stopping by for lunch. Head to the kitchen when you’re ready for another ticket.']
+  chef: ['Chef', 'Moonbeam Bakery', '#recipes', [
+    ['A vanilla cake for the picnic', 'The picnic order just came in. Can you pull the Vanilla Cloud Cake card before we start mixing?'],
+    ['The jam jar is open', 'We have raspberry jam left over from the morning bake. Could you check the Little Lantern Jam Cookies card for the next batch?']
   ]],
   vet: ['Vet', 'Woodland Animal Rescue', '#animal-rescue', [
     ['Today’s patient check-in', 'Hi, Juniper here! The daily roster is up. Could you check in the first patient and look over their chart?'],
@@ -252,12 +251,7 @@ soundToggle.addEventListener('change', () => {
 });
 document.addEventListener('pointerdown', prepareJobAudio);
 document.getElementById('woodland-job-open-mail').addEventListener('click', () => openFawnMail());
-visitWork.addEventListener('click', () => {
-  phoneMail.close();
-  if (visitWork.getAttribute('href') === '#recipes') {
-    kitchenReady.then(()=>document.dispatchEvent(new Event('moonbeam:open-kitchen')));
-  }
-});
+visitWork.addEventListener('click', () => phoneMail.close());
 updateJobStatus();
 renderJobMail();
 scheduleJobRequests();
