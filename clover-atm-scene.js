@@ -27,7 +27,7 @@ scene.append(photo,portrait,desktop);
 bank.querySelector('h2').after(scene);
 machine.querySelector(':scope > img')?.remove();
 machine.insertAdjacentHTML('afterbegin',
-  '<div class="clover-atm-mast"><strong>♧ Pink Clover</strong><span aria-hidden="true"><i></i><i></i> ATM</span></div>');
+  '<div class="clover-atm-mast"><strong>ATM</strong><span aria-hidden="true"><i></i><i></i> Pink Clover</span></div>');
 machine.insertAdjacentHTML('beforeend', `
   <div class="clover-atm-hardware">
     <div class="clover-atm-tray" aria-label="Your wallet">
@@ -155,6 +155,40 @@ function atmSound(kind) {
   rustle.connect(volume).connect(atmAudio.destination);
   rustle.start(now+.045);
   rustle.onended = ()=>volume.disconnect();
+}
+const marketCard = document.getElementById('clover-slide-card');
+const marketTill = document.getElementById('clover-cashier-form');
+const marketReader = document.getElementById('clover-reader-status');
+marketCard?.classList.add('resident-credit-card','clover-market-woodland');
+function syncMarketCard() {
+  if (!marketCard) return;
+  marketCard.querySelector('strong').textContent = residentCard.querySelector('strong').textContent;
+  marketCard.querySelector('.clover-card-number').textContent = currentCard()
+    ? cardNumber.textContent : 'Woodland card';
+}
+new MutationObserver(syncMarketCard).observe(cardNumber,{childList:true,characterData:true,subtree:true});
+const marketCardTail = marketCard?.querySelector('.clover-card-number');
+if (marketCardTail) {
+  new MutationObserver(()=>{
+    const expected = currentCard() ? cardNumber.textContent : 'Woodland card';
+    if (marketCardTail.textContent !== expected) syncMarketCard();
+  }).observe(marketCardTail,{childList:true,characterData:true,subtree:true});
+}
+syncMarketCard();
+function terminalBeep() { wakeAudio()?.then(()=>atmSound('tap')); }
+form.addEventListener('click',event=>{
+  if (event.target.closest('button') && !event.target.closest('[data-drop="tap"]')) terminalBeep();
+},true);
+marketTill?.addEventListener('click',event=>{
+  if (event.target.closest('button')) terminalBeep();
+},true);
+if (marketReader) {
+  const marketStatus = document.getElementById('clover-cashier-status');
+  new MutationObserver(()=>{
+    if (marketReader.textContent === 'Check payment' && /bank balance is too low|insufficient funds/i.test(marketStatus.textContent)) {
+      marketReader.textContent = 'Declined · insufficient funds';
+    }
+  }).observe(marketStatus,{childList:true,characterData:true,subtree:true});
 }
 function useCard(method) {
   if (confirm.disabled || cardState !== 'wallet') return;
@@ -379,5 +413,28 @@ style.textContent += `
 #clover-atm-form .atm-dragging {z-index:5;cursor:grabbing!important;pointer-events:none;filter:drop-shadow(0 4px 4px #3b2b2688);}
 #clover-atm-form .atm-drop-ready {outline:3px solid #d0a651;outline-offset:1px;}
 @media(max-width:440px){#clover-atm-form .clover-atm-pad{grid-column:1;grid-row:auto;}}
+`;
+style.textContent += `
+#clover-atm-form .clover-atm {
+  position:relative;
+  border:clamp(.38rem,1.15vw,.85rem) solid #91a2af;
+  border-right-color:#536779;
+  border-bottom:1.2rem solid #394e5f;
+  border-radius:1.1rem 1.1rem .6rem .6rem;
+  background:linear-gradient(158deg,#6e8291,#344858 74%);
+  box-shadow:inset 0 0 0 1px #c1cfda, .32rem .35rem 0 #283d4c,0 .45rem 1.1rem #1d2d3840;
+  padding:clamp(.45rem,1.6vw,.9rem);
+}
+#clover-atm-form .clover-atm-mast {display:grid;gap:.22rem;padding:.4rem;text-align:center;border:2px solid #adbbc5;background:#121b22;border-radius:.4rem;color:#f7fbff;box-shadow:inset 0 -2px #2c3a45;}
+#clover-atm-form .clover-atm-mast strong {font-size:clamp(1.5rem,4vw,2.5rem);line-height:1;letter-spacing:.15em;}
+#clover-atm-form .clover-atm-mast span {justify-content:center;}
+#clover-atm-form .clover-atm-screen {border:4px solid #25343e;border-radius:.32rem;background:linear-gradient(155deg,#247451,#153b33);color:#f3ffe8;box-shadow:inset 0 0 10px #09281e,0 0 0 1px #a7b6c2;}
+#clover-atm-form .clover-atm-bay,#clover-atm-form .clover-atm-tray {background:linear-gradient(#a4b4c0,#748b9a);color:#182b37;border-color:#5a6e7e;}
+#clover-atm-form .clover-atm-slot {box-shadow:inset 0 2px 7px #000,0 1px #bdced8;}
+#clover-atm-form .clover-atm-motion-status {color:#f1f7fa;}
+#clover-card-terminal .clover-market-woodland {background:linear-gradient(145deg,#f8cddd,#ead4f4);border:0;border-radius:.6rem;color:#55223c;box-shadow:none;}
+#clover-card-terminal .clover-market-woodland .clover-card-features,
+#clover-card-terminal .clover-market-woodland .clover-card-title > span {display:none;}
+#clover-card-terminal .clover-market-woodland .clover-card-number {font:inherit;letter-spacing:normal;}
 `;
 document.head.append(style);
