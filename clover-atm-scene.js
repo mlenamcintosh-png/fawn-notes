@@ -45,14 +45,19 @@ machine.insertAdjacentHTML('beforeend', `
     <div class="clover-atm-bay">
       <span>Cash dispenser</span>
       <button type="button" data-drop="cash" class="clover-atm-slot" aria-label="Insert deposit cash">
-        <span class="atm-slot-label">Cash slot</span><span class="clover-atm-notes">♧ WOODLAND CASH</span>
+        <span class="clover-atm-notes" aria-hidden="true"></span>
       </button>
     </div>
     <p class="clover-atm-motion-status" role="status">Drag your card to the reader, or choose a reader control.</p>
   </div>`);
 const details = form.querySelector('fieldset');
 details.classList.add('clover-atm-details');
-machine.querySelector('.clover-atm-screen').after(details);
+const screen = machine.querySelector('.clover-atm-screen');
+const menu = screen.querySelector('.clover-atm-actions');
+screen.append(details);
+details.hidden = true;
+details.insertAdjacentHTML('afterbegin','<button type="button" class="atm-screen-back">‹ Back to services</button>');
+const screenBack = details.querySelector('.atm-screen-back');
 details.querySelector('[name="card"]').closest('label').hidden = true;
 details.querySelector('legend').textContent = 'Transaction controls';
 
@@ -75,6 +80,7 @@ let cardState = 'wallet';
 let cashReady = false;
 let stagedAmount = null;
 let drag;
+let activeService = '';
 
 function animate(item, motion) {
   item.dataset.motion = '';
@@ -92,8 +98,11 @@ function syncWallet() {
   card.querySelector('strong').textContent = cardTitle;
   walletCard.querySelector('.atm-card-number').textContent = number ? cardNumber.textContent : 'Sign in for your card';
   walletCash.querySelector('small').textContent = walletBalance.textContent || 'Wallet cash';
+  walletCard.hidden = !activeService || cardState !== 'wallet' || Boolean(form.elements.card.value);
+  walletCash.hidden = activeService !== 'deposit';
   walletCard.disabled = !number || cardState !== 'wallet';
   walletCash.disabled = !number || cashReady;
+  hardware.querySelector('.clover-atm-tray').hidden = walletCard.hidden && walletCash.hidden;
 }
 function setCardState(state) {
   cardState = state;
@@ -192,6 +201,10 @@ if (marketReader) {
 }
 function useCard(method) {
   if (confirm.disabled || cardState !== 'wallet') return;
+  if (!activeService) {
+    message.textContent = 'Choose a service on the screen first.';
+    return;
+  }
   const number = currentCard();
   if (!number) {
     message.textContent = 'Sign in and open your Woodland Wallet to use your card.';
@@ -206,6 +219,7 @@ function useCard(method) {
     animate(card,'tap');
     audioReady?.then(()=>atmSound('tap'));
   }
+  syncWallet();
   message.textContent = method === 'insert' ? 'Card inserted. Enter your PIN and confirm.' : 'Card tapped. Enter your PIN and confirm.';
   form.elements.pin.focus({preventScroll:true});
 }
@@ -227,9 +241,9 @@ function acceptCash() {
 tap.addEventListener('click',()=>useCard('tap'));
 insert.addEventListener('click',()=>{
   if (cardState === 'returned') {
+    form.elements.card.value = '';
     setCardState('wallet');
     card.dataset.motion = '';
-    form.elements.card.value = '';
     message.textContent = 'Card back in your wallet.';
     walletCard.focus();
   } else useCard('insert');
@@ -310,9 +324,34 @@ form.addEventListener('submit',event=>{
       : confirm.disabled ? 'The ATM is processing your transaction.' : 'Insert the deposit cash first.';
   } else wakeAudio();
 },true);
+function showService(service) {
+  activeService = service;
+  menu.hidden = Boolean(service);
+  details.hidden = !service;
+  amount.closest('label').hidden = service === 'atm_balance';
+  syncWallet();
+}
+menu.addEventListener('click',event=>{
+  const item = event.target.closest('[data-bank-action]');
+  if (!item) return;
+  showService(item.dataset.bankAction);
+  message.textContent = 'Tap or insert your Woodland card to continue.';
+  screenBack.focus({preventScroll:true});
+});
+screenBack.addEventListener('click',()=>{
+  if (confirm.disabled) return;
+  if (cashReady || cardState !== 'wallet') {
+    returnCard();
+    message.textContent = 'Take your card or cash from the slot before going back.';
+    return;
+  }
+  form.reset();
+  menu.querySelector('button').focus({preventScroll:true});
+});
 form.addEventListener('reset',()=>{
   stagedAmount = null;
   cashReady = false;
+  showService('');
   setCardState('wallet');
   card.dataset.motion = '';
   notes.dataset.motion = '';
@@ -436,5 +475,28 @@ style.textContent += `
 #clover-card-terminal .clover-market-woodland .clover-card-features,
 #clover-card-terminal .clover-market-woodland .clover-card-title > span {display:none;}
 #clover-card-terminal .clover-market-woodland .clover-card-number {font:inherit;letter-spacing:normal;}
+`;
+style.textContent += `
+#clover-atm-form .clover-atm {grid-template-columns:minmax(0,1fr);}
+#clover-atm-form .clover-atm-screen {grid-column:1/-1;min-height:8rem;padding:.8rem;}
+#clover-atm-form .clover-atm-pad {grid-column:1/-1;grid-row:auto;max-width:18rem;width:100%;margin-inline:auto;}
+#clover-atm-form .clover-atm-details {
+  margin:.6rem 0 0;padding:.5rem;border:1px solid #80ac86;border-radius:.35rem;
+  color:#f4ffe7;background:#153f32;
+}
+#clover-atm-form .clover-atm-details legend {color:#f4ffe7;}
+#clover-atm-form .clover-atm-details input {width:100%;box-sizing:border-box;background:#f5ffe8;color:#203b2c;}
+#clover-atm-form .clover-atm-details [type=reset] {display:none;}
+#clover-atm-form .clover-atm-details label[hidden],
+#clover-atm-form .clover-atm-details[hidden],
+#clover-atm-form .clover-atm-actions[hidden],
+#clover-atm-form .clover-atm-tray[hidden],
+#clover-atm-form .clover-atm-tray button[hidden] {display:none;}
+#clover-atm-form .atm-screen-back {font-size:.74rem;margin-bottom:.35rem;}
+#clover-atm-form .clover-atm-notes {
+  height:1.22rem;border:2px solid #ac946d;border-radius:.13rem;
+  background:radial-gradient(ellipse at center,#b6a47f 0 15%,transparent 16%),repeating-linear-gradient(0deg,#e2d5b6 0 3px,#c9b590 3px 4px);
+  box-shadow:0 2px #8c7758,0 4px #c3ad86;
+}
 `;
 document.head.append(style);
