@@ -31,14 +31,14 @@ machine.insertAdjacentHTML('afterbegin',
 machine.insertAdjacentHTML('beforeend', `
   <div class="clover-atm-hardware">
     <div class="clover-atm-tray" aria-label="Your wallet">
-      <button type="button" class="atm-wallet-card"><strong>Woodland Card</strong><span>▣</span><small></small></button>
+      <button type="button" class="atm-wallet-card resident-credit-card" aria-label="Drag your Woodland card"><strong>Pink Clover Credit</strong><span class="atm-card-number"></span></button>
       <button type="button" class="atm-wallet-cash"><strong>♧ Cash</strong><small></small></button>
     </div>
     <div class="clover-atm-bay">
       <span>Card reader</span>
       <button type="button" data-drop="tap" class="atm-tap-pad">))) Tap card</button>
       <button type="button" data-drop="insert" class="clover-atm-slot" aria-label="Insert card">
-        <span class="atm-slot-label">Insert card</span><span class="clover-atm-card">▣ WOODLAND</span>
+        <span class="atm-slot-label">Insert card</span><span class="clover-atm-card"><strong>Pink Clover Credit</strong></span>
       </button>
       <button type="button" data-return-card hidden>Return inserted card</button>
     </div>
@@ -68,6 +68,7 @@ const eject = hardware.querySelector('[data-return-card]');
 const message = hardware.querySelector('[role=status]');
 const confirm = document.getElementById('clover-atm-confirm');
 const cardNumber = document.getElementById('resident-card-number');
+const residentCard = document.getElementById('resident-credit-card');
 const walletBalance = document.getElementById('resident-cash');
 const amount = form.elements.amount;
 let cardState = 'wallet';
@@ -86,7 +87,10 @@ function currentCard() {
 }
 function syncWallet() {
   const number = currentCard();
-  walletCard.querySelector('small').textContent = number ? '•••• '+number.slice(-4) : 'Sign in for your card';
+  const cardTitle = residentCard.querySelector('strong').textContent;
+  walletCard.querySelector('strong').textContent = cardTitle;
+  card.querySelector('strong').textContent = cardTitle;
+  walletCard.querySelector('.atm-card-number').textContent = number ? cardNumber.textContent : 'Sign in for your card';
   walletCash.querySelector('small').textContent = walletBalance.textContent || 'Wallet cash';
   walletCard.disabled = !number || cardState !== 'wallet';
   walletCash.disabled = !number || cashReady;
@@ -106,6 +110,52 @@ function returnCard() {
   animate(card,'out');
   message.textContent = 'Click the card in the slot to take it.';
 }
+let atmAudio;
+function wakeAudio() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio || !(window.woodlandVolume?.master() ?? 1)) return;
+  try {
+    atmAudio ??= new Audio();
+    return atmAudio.state === 'running' ? Promise.resolve() : atmAudio.resume().catch(()=>{});
+  } catch {
+    return;
+  }
+}
+function atmSound(kind) {
+  const level = window.woodlandVolume?.master() ?? 1;
+  if (!level || atmAudio?.state !== 'running') return;
+  const now = atmAudio.currentTime;
+  const tone = atmAudio.createOscillator();
+  const envelope = atmAudio.createGain();
+  const tap = kind === 'tap';
+  const duration = tap ? .105 : .32;
+  tone.type = tap ? 'sine' : 'triangle';
+  tone.frequency.setValueAtTime(tap ? 1100 : 156,now);
+  tone.frequency.exponentialRampToValueAtTime(tap ? 1380 : 84,now+duration);
+  envelope.gain.setValueAtTime(.001,now);
+  envelope.gain.linearRampToValueAtTime((tap ? .11 : .075)*level,now+.012);
+  envelope.gain.exponentialRampToValueAtTime(.001,now+duration);
+  tone.connect(envelope).connect(atmAudio.destination);
+  tone.start(now);
+  tone.stop(now+duration);
+  tone.onended = ()=>envelope.disconnect();
+  if (tap) return;
+
+  const buffer = atmAudio.createBuffer(1,Math.floor(atmAudio.sampleRate*.4),atmAudio.sampleRate);
+  const samples = buffer.getChannelData(0);
+  for (let i=0;i<samples.length;i++) {
+    const progress = i/samples.length;
+    samples[i] = (Math.random()*2-1)*Math.sin(Math.PI*progress)**2
+      * (.5+.5*Math.sin(progress*Math.PI*12)**2);
+  }
+  const rustle = atmAudio.createBufferSource();
+  const volume = atmAudio.createGain();
+  rustle.buffer = buffer;
+  volume.gain.value = .09*level;
+  rustle.connect(volume).connect(atmAudio.destination);
+  rustle.start(now+.045);
+  rustle.onended = ()=>volume.disconnect();
+}
 function useCard(method) {
   if (confirm.disabled || cardState !== 'wallet') return;
   const number = currentCard();
@@ -113,11 +163,15 @@ function useCard(method) {
     message.textContent = 'Sign in and open your Woodland Wallet to use your card.';
     return;
   }
+  const audioReady = wakeAudio();
   form.elements.card.value = number;
   if (method === 'insert') {
     setCardState('inserted');
     animate(card,'in');
-  } else animate(card,'tap');
+  } else {
+    animate(card,'tap');
+    audioReady?.then(()=>atmSound('tap'));
+  }
   message.textContent = method === 'insert' ? 'Card inserted. Enter your PIN and confirm.' : 'Card tapped. Enter your PIN and confirm.';
   form.elements.pin.focus({preventScroll:true});
 }
@@ -220,7 +274,7 @@ form.addEventListener('submit',event=>{
     message.textContent = cashReady ? 'Take your cash before starting another transaction.'
       : cardState === 'returned' ? 'Take your card before starting another transaction.'
       : confirm.disabled ? 'The ATM is processing your transaction.' : 'Insert the deposit cash first.';
-  }
+  } else wakeAudio();
 },true);
 form.addEventListener('reset',()=>{
   stagedAmount = null;
@@ -236,6 +290,7 @@ new MutationObserver(()=>{
   if (result.startsWith('Cash withdrawn.')) {
     returnCard();
     animate(notes,'out');
+    atmSound('cash');
     cashReady = true;
     cashSlot.setAttribute('aria-label','Take your dispensed cash');
     syncWallet();
@@ -313,7 +368,12 @@ style.textContent += `
 #clover-atm-form .atm-tap-pad {width:100%;border-style:dashed!important;}
 .clover-atm-tray {grid-column:1/-1;display:flex;gap:.55rem;align-items:stretch;background:#b0a48d;padding:.45rem;border-radius:.5rem;box-shadow:inset 0 2px 4px #493d3355;}
 #clover-atm-form .clover-atm-tray button {position:relative;display:grid;text-align:left;gap:.18rem;touch-action:none;user-select:none;cursor:grab;border:1px solid #ad8370;min-width:0;}
-#clover-atm-form .atm-wallet-card {background:linear-gradient(130deg,#fff1d5,#c99875);color:#543c2f;}
+#clover-atm-form .clover-atm-tray .atm-wallet-card {
+  margin:0;min-height:7rem;max-width:24rem;padding:.75rem;align-content:start;gap:.35rem;
+  border:0;border-radius:.6rem;background:linear-gradient(145deg,#f8cddd,#ead4f4);color:#55223c;box-shadow:none;
+}
+#clover-atm-form .clover-atm-card {background:linear-gradient(145deg,#f8cddd,#ead4f4);border:0;color:#55223c;}
+#clover-atm-form .clover-atm-card::before {content:none;}
 #clover-atm-form .atm-wallet-cash {background:linear-gradient(130deg,#e3ebc6,#b3c48f);color:#3a4c31;}
 #clover-atm-form .clover-atm-tray button:disabled {cursor:default;opacity:.58;}
 #clover-atm-form .atm-dragging {z-index:5;cursor:grabbing!important;pointer-events:none;filter:drop-shadow(0 4px 4px #3b2b2688);}
