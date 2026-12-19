@@ -1,3 +1,5 @@
+const cashierShift = import('./clover-cashier-shift.js');
+cashierShift.catch(error=>console.error('The cashier shift could not load',error));
 import('./clover-atm-scene.js').catch(error=>console.error('The bank scene could not load',error));
 const phoneTime = document.getElementById('fawn-phone-time');
 const phoneDate = document.getElementById('fawn-phone-date');
@@ -80,6 +82,10 @@ mailBack.addEventListener('click', () => {
 document.getElementById('fawn-mail-recipe-link').addEventListener('click', () => phoneMail.close());
 
 const woodlandJobs = {
+  cashier: ['Cashier', 'Clover Corner Market', '#clover-corner', [
+    ['Bramble is at the produce belt', 'Can you open a till and scan Bramble’s vegetables?'],
+    ['Another basket at Clover Corner', 'The animals have more produce to check out. Open the cashier shift to help.']
+  ]],
   chef: ['Chef', 'Moonbeam Bakery', '#recipes', [
     ['A vanilla cake for the picnic', 'The picnic order just came in. Can you pull the Vanilla Cloud Cake card before we start mixing?'],
     ['The jam jar is open', 'We have raspberry jam left over from the morning bake. Could you check the Little Lantern Jam Cookies card for the next batch?']
@@ -251,7 +257,12 @@ soundToggle.addEventListener('change', () => {
 });
 document.addEventListener('pointerdown', prepareJobAudio);
 document.getElementById('woodland-job-open-mail').addEventListener('click', () => openFawnMail());
-visitWork.addEventListener('click', () => phoneMail.close());
+visitWork.addEventListener('click', () => {
+  phoneMail.close();
+  if (visitWork.getAttribute('href') === '#clover-corner') {
+    cashierShift.then(()=>document.dispatchEvent(new Event('clover:open-cashier-shift'))).catch(()=>{});
+  }
+});
 updateJobStatus();
 renderJobMail();
 scheduleJobRequests();
