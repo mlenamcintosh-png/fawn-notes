@@ -45,7 +45,7 @@ letter.addEventListener('reset',()=>queueMicrotask(updateStationery));
 updateStationery();
 
 const subject = letter.elements.subject;
-const decoration = /^\[P([0-2])S([0-2])\] /;
+const decoration = /^\[P([0-2])S([0-2])\](?: |$)/;
 subject.maxLength = 93;
 letter.addEventListener('submit',()=>{
   const prior=subject.value;
