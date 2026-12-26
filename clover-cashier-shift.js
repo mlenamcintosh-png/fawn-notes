@@ -12,7 +12,22 @@ job.innerHTML = `
     <div class="clover-hardware">
       <button type="button" data-scale class="clover-scale"><span>Scale</span><output data-weight>0.000 kg</output></button>
       <button type="button" data-scan class="clover-scanner"><span>Barcode scanner</span><i aria-hidden="true"></i></button>
-      <button type="button" data-bag><span>Paper bag</span><output data-bag-count>0 packed</output></button>
+      <button type="button" data-bag><span class="clover-paper-bag" aria-hidden="true"><img alt=""><i>♧</i></span><span>Bag item</span><output data-bag-count>0 packed</output></button>
+    </div>
+    <div class="clover-register">
+      <div class="clover-register-brand"><strong>♧ Clover Register</strong><span aria-hidden="true">● ●</span></div>
+      <dl class="clover-register-screen">
+        <div><dt>Total due</dt><dd data-register-total></dd></div>
+        <div><dt>Paid</dt><dd data-register-paid></dd></div>
+        <div><dt>Change due</dt><dd data-register-change></dd></div>
+      </dl>
+      <div class="clover-payment-tray" hidden>
+        <button type="button" data-receive-cash>Take customer’s cash</button>
+        <div class="clover-card-checkout" hidden>
+          <div class="clover-terminal-slot"><div class="clover-reader-brand">Woodland Pay</div><div class="clover-reader-display" data-card-reader>Ready</div><div class="clover-reader-hardware">))) &nbsp; CARD SLOT</div></div>
+          <button type="button" data-guest-card class="clover-reader-card resident-credit-card"><strong>Pink Clover Credit</strong><span data-cardholder></span><small>Tap or slide to pay</small></button>
+        </div>
+      </div>
     </div>
     <div class="clover-cash" hidden>
       <p data-tender></p><div data-coins></div><output data-change></output>
@@ -20,7 +35,7 @@ job.innerHTML = `
     </div>
   </div>
   <aside><h3>Till receipt</h3><ol data-receipt></ol><strong data-total></strong>
-  <button type="button" data-void>Void last scan</button><button type="button" data-next>Start shift</button></aside>
+  <button type="button" data-void>Void last scan</button><button type="button" data-card-receipt hidden>Hand over receipt</button><button type="button" data-next>Start shift</button></aside>
 </div>
 <p data-status role="status"></p>`;
 document.body.append(job);
@@ -58,6 +73,23 @@ style.textContent = `
 #clover-cashier-game [data-coins]{display:flex;flex-wrap:wrap;gap:.25rem;margin:.45rem 0}
 #clover-cashier-game [data-change]{display:block;margin:.3rem 0}
 .clover-drag-ghost{position:fixed;z-index:10;width:5rem;height:5rem;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 3px #24152877);transform:translate(-50%,-50%)}
+
+#clover-cashier-game .clover-register{margin:.75rem 0;padding:.65rem;border-radius:.8rem;background:linear-gradient(150deg,#a8b1bc,#56616e 68%);border:2px solid #7b8996;border-bottom:.45rem solid #3b4653;box-shadow:inset 0 1px #d2dce4,0 .22rem .5rem #53384235}
+#clover-cashier-game .clover-register-brand{display:flex;justify-content:space-between;color:#fff5e8;margin-bottom:.35rem}
+#clover-cashier-game .clover-register-brand span{color:#a6e0af;letter-spacing:.2em}
+#clover-cashier-game .clover-register-screen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:0;padding:.55rem;border:3px ridge #79858a;border-radius:.4rem;background:linear-gradient(#203e32,#13261e);color:#d5ffd4;font:.8rem monospace}
+#clover-cashier-game .clover-register-screen dd{font-size:clamp(.75rem,2vw,1.18rem);font-weight:700;margin:.23rem 0 0;overflow-wrap:anywhere}
+#clover-cashier-game .clover-payment-tray{margin-top:.5rem}
+#clover-cashier-game .clover-card-checkout{position:relative;display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:7.5rem;padding:.4rem;background:#9da58b;border-radius:.5rem;gap:.4rem}
+#clover-cashier-game .clover-card-checkout .clover-terminal-slot{position:static;width:47%;background:linear-gradient(145deg,#78748f,#4b4964);color:#fff7ed;padding:.45rem;border:2px solid #39374e;border-radius:.6rem;box-shadow:0 .2rem #39374e;box-sizing:border-box}
+#clover-cashier-game .clover-card-checkout .clover-reader-display{background:#413d4c;color:#fff5df;padding:.35rem;border:1px solid #9993a3}
+#clover-cashier-game .clover-card-checkout .clover-reader-card{width:49%;min-height:5.2rem;margin:0;padding:.55rem;display:grid;text-align:left;gap:.18rem;background:linear-gradient(145deg,#f8cddd,#ead4f4);color:#55223c;touch-action:none;cursor:grab;}
+#clover-cashier-game .clover-paper-bag{position:relative;width:2.85rem;height:3.1rem;justify-self:center;display:grid;place-items:end center;background:linear-gradient(105deg,#d4ab73 0 18%,#f1d4a5 19% 83%,#d7aa6e 84%);clip-path:polygon(3% 13%,12% 17%,22% 10%,31% 17%,42% 9%,52% 18%,65% 10%,77% 17%,90% 10%,97% 16%,92% 100%,9% 100%);}
+#clover-cashier-game .clover-paper-bag i{font-style:normal;z-index:1;color:#875a36;padding:.15rem}
+#clover-cashier-game .clover-paper-bag img{position:absolute;top:-.1rem;left:20%;width:60%;height:60%;object-fit:contain;}
+#clover-cashier-game .clover-paper-bag img:not([src]){display:none;}
+#clover-cashier-game .clover-bag-fly{position:fixed;z-index:10;width:5.5rem;height:5.5rem;object-fit:contain;pointer-events:none;}
+#clover-cashier-game .clover-cash{border-bottom:.4rem solid #877a62;box-shadow:inset 0 .25rem .45rem #5b49354d;}
 @keyframes clover-belt-food{from{left:-25%}to{left:58%}}
 @keyframes clover-belt-roll{to{background-position:29px 0}}
 @media(max-width:650px){#clover-cashier-game .clover-worktop{grid-template-columns:1fr}}
@@ -80,16 +112,16 @@ const products = {
 };
 const guests = [
   {name:'Bramble the rabbit',icon:'🐇',order:[['carrot',450],['lettuce'],['apple',350]],tender:1000},
-  {name:'Pip the duck',icon:'🦆',order:[['potato',700],['tomato',400]],tender:1000},
+  {name:'Pip the duck',icon:'🦆',order:[['potato',700],['tomato',400]],card:true},
   {name:'Hazel the squirrel',icon:'🐿️',order:[['apple',550],['broccoli',380],['carrot',300],['tomato',250]],tender:2000},
-  {name:'Clover the mouse',icon:'🐭',order:[['lettuce'],['potato',420],['lettuce']],tender:1000}
+  {name:'Clover the mouse',icon:'🐭',order:[['lettuce'],['potato',420],['lettuce']],card:true}
 ];
 const money = cents => new Intl.NumberFormat('en-BB',{style:'currency',currency:'BBD'}).format(cents/100);
 const belt = q('.clover-belt'), food = q('[data-produce]'), scanner = q('[data-scan]');
 const next = q('[data-next]'), receipt = q('[data-receipt]'), drawer = q('.clover-cash');
 const status = q('[data-status]');
 let guestIndex = 0, itemIndex = 0, lines = [], served = 0, change = 0;
-let phase = 'start', weighed = false, arrival = 0, audio;
+let phase = 'start', weighed = false, arrival = 0, paid = 0, audio;
 const total = ()=>lines.reduce((sum,line)=>sum+line.cents,0);
 function say(text){status.textContent=text;}
 function renderReceipt() {
@@ -100,13 +132,22 @@ function renderReceipt() {
   }));
   q('[data-total]').textContent='Total '+money(total());
   q('[data-bag-count]').textContent=lines.filter(line=>line.bagged).length+' packed';
-  q('[data-void]').disabled=!lines.length || !['scan','bag','payment'].includes(phase);
+  q('[data-void]').disabled=!lines.length || !['scan','bag','tender'].includes(phase);
+  q('[data-register-total]').textContent=money(total());
+  q('[data-register-paid]').textContent=money(paid);
+  q('[data-register-change]').textContent=money(Math.max(0,paid-total()));
 }
 function updateControls() {
   q('[data-scale]').disabled=phase!=='scan';
   scanner.disabled=phase!=='scan' && phase!=='bag';
   q('[data-bag]').disabled=phase!=='bag';
   drawer.hidden=phase!=='payment';
+  const card=guests[guestIndex].card;
+  q('.clover-payment-tray').hidden=!['tender','card-processing','card-paid'].includes(phase);
+  q('[data-receive-cash]').hidden=card||phase!=='tender';
+  q('.clover-card-checkout').hidden=!card;
+  q('[data-guest-card]').disabled=phase!=='tender';
+  q('[data-card-receipt]').hidden=phase!=='card-paid';
   renderReceipt();
 }
 function sendFood() {
@@ -135,10 +176,11 @@ function sendFood() {
 }
 function startOrder() {
   const guest=guests[guestIndex];
-  itemIndex=0; lines=[]; change=0;
+  itemIndex=0; lines=[]; change=0; paid=0;
+  q('.clover-paper-bag img').removeAttribute('src');
   q('[data-guest-icon]').textContent=guest.icon;
   q('[data-guest]').textContent=guest.name;
-  q('[data-order]').textContent=guest.order.length+' items · Paying cash';
+  q('[data-order]').textContent=guest.order.length+' items · Paying by '+(guest.card?'card':'cash');
   next.hidden=true;
   sendFood();
 }
@@ -184,16 +226,75 @@ function scan() {
 function bag() {
   if(phase!=='bag')return;
   lines.at(-1).bagged=true;
+  const copy=q('.clover-paper-bag img');
+  copy.src=food.querySelector('img').src;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const flying=food.querySelector('img').cloneNode();
+    const from=food.getBoundingClientRect(),to=q('.clover-paper-bag').getBoundingClientRect();
+    flying.className='clover-bag-fly';
+    flying.style.left=from.left+from.width/2+'px';
+    flying.style.top=from.top+from.height/2+'px';
+    job.append(flying);
+    flying.animate([
+      {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+      {transform:`translate(calc(-50% + ${to.left+to.width/2-from.left-from.width/2}px),calc(-50% + ${to.top+to.height/2-from.top-from.height/2}px)) scale(.28)`,opacity:.15}
+    ],{duration:390,easing:'ease-in'}).finished.then(()=>flying.remove(),()=>flying.remove());
+  }
   food.hidden=true;
   itemIndex++;
   const guest=guests[guestIndex];
   if(itemIndex<guest.order.length){sendFood();return;}
-  phase='payment';
+  phase='tender';
   change=0;
-  q('[data-tender]').textContent='Customer handed you '+money(guest.tender)+' · Total '+money(total());
+  q('[data-cardholder]').textContent=guest.name;
+  q('[data-card-reader]').textContent='Ready · '+money(total());
+  updateControls();
+  say(guest.card?'The customer hands you their Woodland card. Tap it or slide it through the reader.':'The customer is holding out '+money(guest.tender)+'. Take the cash to open the drawer.');
+}
+q('[data-receive-cash]').addEventListener('click',()=>{
+  if(phase!=='tender'||guests[guestIndex].card)return;
+  paid=guests[guestIndex].tender;
+  phase='payment';
+  q('[data-tender]').textContent='Cash received '+money(paid);
   showChange();
   updateControls();
-  say('Use the till drawer to count the customer’s change.');
+  say('Count the amount shown under Change due, then hand it over.');
+});
+const guestCard=q('[data-guest-card]');
+function chargeGuestCard(){
+  if(phase!=='tender'||!guests[guestIndex].card)return;
+  phase='card-processing';
+  q('[data-card-reader]').textContent='Processing…';
+  beep();
+  updateControls();
+  setTimeout(()=>{
+    if(phase!=='card-processing')return;
+    paid=total();
+    phase='card-paid';
+    q('[data-card-reader]').textContent='Approved · '+money(paid);
+    updateControls();
+    say('Card approved. Hand the card and receipt back to the customer.');
+  },470);
+}
+guestCard.addEventListener('click',chargeGuestCard);
+let cardDrag;
+guestCard.addEventListener('pointerdown',event=>{
+  if(event.button!==0||guestCard.disabled)return;
+  cardDrag={id:event.pointerId,start:event.clientX};
+  guestCard.setPointerCapture(event.pointerId);
+});
+guestCard.addEventListener('pointermove',event=>{
+  if(cardDrag?.id!==event.pointerId)return;
+  guestCard.style.translate=Math.min(115,Math.max(0,event.clientX-cardDrag.start))+'px';
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  guestCard.addEventListener(type,event=>{
+    if(cardDrag?.id!==event.pointerId)return;
+    const distance=event.clientX-cardDrag.start;
+    cardDrag=null;
+    guestCard.style.translate='';
+    if(type==='pointerup'&&distance>=45)chargeGuestCard();
+  });
 }
 function showChange(){q('[data-change]').textContent='Change counted '+money(change);}
 q('[data-scale]').addEventListener('click',weigh);
@@ -234,7 +335,7 @@ function installDrag(){
 }
 installDrag();
 q('[data-void]').addEventListener('click',()=>{
-  if(!lines.length)return;
+  if(q('[data-void]').disabled||!lines.length)return;
   lines.pop();
   itemIndex=lines.length;
   sendFood();
@@ -249,8 +350,15 @@ for(const value of [1,5,10,25,100,200,500,1000]){
 }
 q('[data-clear]').addEventListener('click',()=>{change=0;showChange();});
 q('[data-handoff]').addEventListener('click',()=>{
-  const due=guests[guestIndex].tender-total();
+  if(phase!=='payment')return;
+  const due=paid-total();
   if(change!==due){say(change<due?'There’s still change to give.':'That’s too much change. Clear the drawer and try again.');return;}
+  finishCustomer();
+});
+q('[data-card-receipt]').addEventListener('click',()=>{
+  if(phase==='card-paid')finishCustomer();
+});
+function finishCustomer(){
   phase='done';
   served++;
   updateControls();
@@ -258,7 +366,7 @@ q('[data-handoff]').addEventListener('click',()=>{
   next.textContent='Next customer';
   say(guests[guestIndex].name+' thanks you for the groceries. '+served+' served this shift.');
   next.focus();
-});
+}
 next.addEventListener('click',()=>{
   if(phase==='done')guestIndex=(guestIndex+1)%guests.length;
   startOrder();
