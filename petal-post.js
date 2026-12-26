@@ -46,12 +46,12 @@
   ];
   get('chat').addEventListener('click', () => speak(chats[chatIndex++ % chats.length]));
 
-  const destinations = ['Bramble Library','Moonbeam Bakery','Juniper’s Clinic','Thimble & Bow'];
+  const destinations = ['Bramble Library','Moonbeam Bakery','Juniper’s Clinic','Clover Corner Market'];
   const letters = [
     [0,'Book return','For Mr. Alder · Bramble Library','✿'],
     [1,'Recipe envelope','For the baker · Moonbeam Bakery','★'],
     [2,'Thank-you note','For the on-call vet · Juniper’s Clinic','♡'],
-    [3,'Ribbon sample','For the fitting room · Thimble & Bow','✦'],
+    [3,'Produce delivery slip','For the produce counter · Clover Corner Market','✦'],
     [0,'Reading circle invitation','For the Reading Hour · Bramble Library','☾'],
     [2,'Supply order','For the recovery room · Juniper’s Clinic','❋']
   ];
