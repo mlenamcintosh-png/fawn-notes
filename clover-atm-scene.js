@@ -360,6 +360,15 @@ form.addEventListener('reset',()=>{
 });
 new MutationObserver(()=>{
   const result = status.textContent.trim();
+  const declined = /aren.t enough funds|balance is too low|insufficient funds/i.test(result);
+  status.dataset.declined = String(declined);
+  if (declined) {
+    returnCard();
+    message.textContent = cardState === 'returned'
+      ? 'Declined. Take your Woodland card from the slot.'
+      : 'Declined. Check your available balance or choose a smaller amount.';
+    return;
+  }
   if (result.startsWith('Cash withdrawn.')) {
     returnCard();
     animate(notes,'out');
@@ -499,4 +508,5 @@ style.textContent += `
   box-shadow:0 2px #8c7758,0 4px #c3ad86;
 }
 `;
+style.textContent += '#clover-atm-status[data-declined="true"]{color:#ffe2b3;font-weight:700;}';
 document.head.append(style);
