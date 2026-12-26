@@ -114,3 +114,37 @@ css.textContent=`
 .petal-letter summary .petal-custom-stamp{object-fit:contain;border:0;border-radius:0;background:none}
 `;
 document.head.append(css);
+
+const signIn = document.getElementById('space-signin');
+const privateSpace = document.getElementById('space-private');
+const openMail = document.getElementById('petal-open-mail');
+function guestGuide() {
+  const guide = document.createElement('section');
+  guide.className = 'woodland-service resident-guest-guide';
+  guide.innerHTML = `
+    <h3>Become a woodland resident</h3>
+    <p>Sign in with an email link, then create a Resident ID in My Space to get a Woodland card and send letters.</p>
+    <button type="button">Sign in to get started</button>`;
+  guide.querySelector('button').addEventListener('click',()=>signIn.click());
+  return guide;
+}
+const homeGuide = guestGuide();
+const spaceGuide = guestGuide();
+document.getElementById('home').querySelector('.scrapbook-banner').after(homeGuide);
+privateSpace.before(spaceGuide);
+const guestMailButton = document.createElement('button');
+guestMailButton.type = 'button';
+guestMailButton.textContent = 'Sign in to send or read letters';
+guestMailButton.addEventListener('click',()=>signIn.click());
+openMail.before(guestMailButton);
+function updateGuestGuides() {
+  const isGuest = privateSpace.hidden;
+  homeGuide.hidden = !isGuest;
+  spaceGuide.hidden = !isGuest;
+  guestMailButton.hidden = !isGuest;
+  openMail.hidden = isGuest;
+  openMail.textContent = extras.hidden ? 'Set up your Resident ID' : 'Open my letters';
+}
+new MutationObserver(updateGuestGuides).observe(privateSpace,{attributes:true,attributeFilter:['hidden']});
+new MutationObserver(updateGuestGuides).observe(extras,{attributes:true,attributeFilter:['hidden']});
+updateGuestGuides();
