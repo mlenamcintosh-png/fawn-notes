@@ -81,6 +81,33 @@ let cashReady = false;
 let stagedAmount = null;
 let drag;
 let activeService = '';
+let cardMethod = '';
+let atmVersion = 0;
+let bankClient;
+const pin = form.elements.pin;
+const pinLabel = pin.closest('label');
+const atmCurrency = new Intl.NumberFormat('en',{style:'currency',currency:'USD'});
+function setCardMethod(method) {
+  cardMethod = method;
+  pin.value = '';
+  pin.required = method === 'insert';
+  pin.disabled = method !== 'insert';
+  pinLabel.hidden = method !== 'insert';
+  for (const button of machine.querySelectorAll('#clover-atm-pad button')) {
+    button.disabled = method !== 'insert';
+  }
+}
+setCardMethod('');
+async function getBankClient() {
+  if (!bankClient) {
+    const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.89.0');
+    bankClient=createClient('https://gjsoaxehzgbapsxozium.supabase.co','sb_publishable_RFOLNch3AZ5s_Ft2W9fl6w_1Ftn1ady',{
+      auth:{storageKey:'fawn-my-space-auth',autoRefreshToken:false,detectSessionInUrl:false,flowType:'pkce'}
+    });
+  }
+  return bankClient;
+}
+
 
 function animate(item, motion) {
   item.dataset.motion = '';
@@ -115,6 +142,7 @@ function setCardState(state) {
 }
 function returnCard() {
   if (cardState !== 'inserted') return;
+  setCardMethod('');
   setCardState('returned');
   animate(card,'out');
   message.textContent = 'Click the card in the slot to take it.';
@@ -212,6 +240,7 @@ function useCard(method) {
   }
   const audioReady = wakeAudio();
   form.elements.card.value = number;
+  setCardMethod(method);
   if (method === 'insert') {
     setCardState('inserted');
     animate(card,'in');
@@ -220,8 +249,8 @@ function useCard(method) {
     audioReady?.then(()=>atmSound('tap'));
   }
   syncWallet();
-  message.textContent = method === 'insert' ? 'Card inserted. Enter your PIN and confirm.' : 'Card tapped. Enter your PIN and confirm.';
-  form.elements.pin.focus({preventScroll:true});
+  message.textContent = method === 'insert' ? 'Card inserted. Enter your PIN and confirm.' : 'Card tapped. Confirm when you’re ready.';
+  (method === 'insert' ? pin : confirm).focus({preventScroll:true});
 }
 function acceptCash() {
   if (confirm.disabled || cashReady) return;
@@ -242,6 +271,7 @@ tap.addEventListener('click',()=>useCard('tap'));
 insert.addEventListener('click',()=>{
   if (cardState === 'returned') {
     form.elements.card.value = '';
+    setCardMethod('');
     setCardState('wallet');
     card.dataset.motion = '';
     message.textContent = 'Card back in your wallet.';
@@ -314,15 +344,58 @@ form.addEventListener('input',event=>{
     message.textContent = 'Amount changed. Click the cash slot to take your notes before continuing.';
   }
 });
-form.addEventListener('submit',event=>{
-  if (cashReady || cardState === 'returned' || confirm.disabled ||
-      (confirm.textContent.includes('Deposit') && amount.valueAsNumber !== stagedAmount)) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (cashReady || cardState === 'returned' || confirm.disabled || !cardMethod ||
+      (activeService === 'deposit' && amount.valueAsNumber !== stagedAmount)) {
     message.textContent = cashReady ? 'Take your cash before starting another transaction.'
       : cardState === 'returned' ? 'Take your card before starting another transaction.'
-      : confirm.disabled ? 'The ATM is processing your transaction.' : 'Insert the deposit cash first.';
-  } else wakeAudio();
+      : confirm.disabled ? 'The ATM is processing your transaction.'
+      : !cardMethod ? 'Tap or insert your Woodland card first.' : 'Insert the deposit cash first.';
+    return;
+  }
+  wakeAudio();
+  const version = atmVersion;
+  const action = activeService;
+  const method = cardMethod;
+  const cardValue = form.elements.card.value;
+  const enteredPin = method === 'insert' ? pin.value : null;
+  if (method === 'insert' && !/^[0-9]{4}$/.test(enteredPin)) {
+    pin.reportValidity();
+    return;
+  }
+  confirm.disabled = true;
+  status.textContent = 'Working…';
+  try {
+    const client = await getBankClient();
+    const {data,error} = await client.rpc('woodland_atm_card',{
+      p_action:action,p_amount:action==='atm_balance'?0:Math.round(amount.valueAsNumber*100),
+      p_card:cardValue,p_method:method,p_pin:enteredPin
+    });
+    if (version !== atmVersion) return;
+    if (error) {
+      status.textContent = error.code === 'P0001' ? error.message : 'The bank is unavailable right now.';
+      if (method === 'insert') pin.value = '';
+      return;
+    }
+    const cash = atmCurrency.format(data.cash/100);
+    const balance = data.unlimited ? 'Unlimited' : atmCurrency.format(data.balance/100);
+    walletBalance.textContent = cash+' in cash';
+    const balanceLine = document.getElementById('resident-balance');
+    if (balanceLine) balanceLine.textContent = 'Balance · '+balance;
+    if (method === 'tap') {
+      form.elements.card.value = '';
+      setCardMethod('');
+      syncWallet();
+    } else pin.value = '';
+    status.textContent = action === 'atm_balance' ? 'Bank balance · '+balance
+      : (action === 'withdraw' ? 'Cash withdrawn.' : 'Cash deposited.')+' Wallet · '+cash;
+  } catch {
+    if (version === atmVersion) status.textContent = 'Couldn’t reach the bank.';
+  } finally {
+    if (version === atmVersion) confirm.disabled = false;
+  }
 },true);
 function showService(service) {
   activeService = service;
@@ -349,6 +422,9 @@ screenBack.addEventListener('click',()=>{
   menu.querySelector('button').focus({preventScroll:true});
 });
 form.addEventListener('reset',()=>{
+  atmVersion++;
+  confirm.disabled = false;
+  setCardMethod('');
   stagedAmount = null;
   cashReady = false;
   showService('');
