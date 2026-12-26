@@ -15,7 +15,7 @@
 <script src="published.js?v=bramble-2" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
 <script src="board-books.js?v=2" defer></script>
-<script src="petal-post.js?v=2" defer></script>
+<script src="petal-post.js?v=3" defer></script>
 <link rel="stylesheet" href="petal-post.css?v=5">
 <script src="room.js?v=pull-out-shelf" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&amp;display=swap">
@@ -402,7 +402,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="woodland-places.css?v=1">
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
-<script src="shop-catalog.js?v=cart" defer></script>
+<script src="shop-catalog.js?v=groceries" defer></script>
 <script type="module" src="my-space.js?v=18"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
@@ -424,7 +424,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script defer src="woodland-volume.js"></script>
 <script defer src="woodland-dialogue.js?v=3"></script>
 <script defer src="woodland-crosswords.js"></script>
-<script defer src="daily-dispatch.js?v=2"></script>
+<script defer src="daily-dispatch.js?v=3"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
 <style>
   :root {
@@ -478,7 +478,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <a href="#news-station">News Station</a>
     <a href="#bramble-library">Bramble Library</a>
     <a href="#petal-post">Petal Post</a>
-    <a href="#thimble-and-bow">Thimble &amp; Bow</a>
     <a href="#clover-corner">Supermarket</a><a href="#clover-bank">Bank</a>
   </nav>
   <div class="header-tools"><button type="button" id="space-signin" hidden>Sign in</button></div>
@@ -713,7 +712,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <li><a href="#recipes">Moonbeam Bakery <span>83570246</span></a></li>
     <li><a href="#bramble-library">Bramble Library <span>89261437</span></a></li>
     <li><a href="#petal-post">Petal Post Office <span>85374619</span></a></li>
-    <li><a href="#thimble-and-bow">Thimble &amp; Bow Tailors <span>81752863</span></a></li>
     <li><a href="#news-weather">Dewdrop News Station · Weather <span>86490327</span></a></li>
     <li><a href="#clover-corner">Clover Corner Supermarket</a></li><li><a href="#clover-bank">Pink Clover Bank <span>87649253</span></a></li>
   </ul>
@@ -1077,43 +1075,11 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </section>
   </div>
 </section>
-<section hidden id="thimble-and-bow" class="section woodland-page" aria-labelledby="thimble-and-bow-title">
-  <header class="place-heading">
-    <a href="#woodland-directory">‹ Woodland directory</a>
-    <button type="button" data-dial-contact="81752863">Open phone · 81752863</button>
-    <h2 id="thimble-and-bow-title">Thimble &amp; Bow Tailors</h2>
-  </header>
-  <div class="tailor-storefront" id="tailor-outside">
-    <div class="tailor-awning" aria-hidden="true"></div>
-    <div class="tailor-display" aria-label="Two dressed mannequins in the shop window">
-      <span class="tailor-form tailor-form-dressed" aria-hidden="true"><i></i></span>
-      <span class="tailor-form tailor-form-dressed tailor-form-alt" aria-hidden="true"><i></i></span>
-    </div>
-    <button type="button" data-tailor-room="shop">Enter Thimble &amp; Bow</button>
-  </div>
-  <div class="resident-panel" id="tailor-shop" hidden>
-    <h3>On the sales floor</h3>
-    <div class="shop-filter"><label>Collection <select id="fashion-filter"><option value="">All aesthetics</option></select></label><label>Find clothes <input id="fashion-search" type="search"></label></div>
-    <p id="fashion-count" role="status"></p>
-    <ul id="fashion-stock" class="shop-photo-grid"></ul>
-    <form id="tailor-till" class="resident-panel shop-till" hidden>
-      <h4>Tailor’s checkout</h4><p id="tailor-till-item"></p>
-      <label>Payment <select name="payment"><option value="buy_card">Woodland card</option><option value="buy_cash">Cash</option></select></label>
-      <label id="tailor-cash-tender" hidden>Cash handed over <input name="cash" type="number" min=".01" step=".01"></label>
-      <button type="submit" class="primary">Pay tailor</button>
-      <button type="button" id="tailor-till-cancel">Cancel</button>
-      <p id="tailor-till-status" role="status"></p>
-    </form>
-    <button type="button" data-tailor-room="fitting">Enter the fitting room</button>
-    <button type="button" data-tailor-room="outside">Back outside</button>
-  </div>
-  <div class="resident-panel" id="tailor-fitting" hidden>
-    <h3>Fitting room</h3>
-    <div class="tailor-display"><span class="tailor-form" aria-label="Dressmaker’s mannequin" role="img"><i></i></span></div>
-    <p id="shop-fitting-note">Choose a piece on the sales floor to see its photo here.</p><div id="shop-fitting-photo" class="shop-photo" hidden></div>
-    <button type="button" data-tailor-room="shop">Back to the sales floor</button>
-  </div>
-</section>
+<div hidden inert aria-hidden="true" id="thimble-and-bow">
+  <div id="tailor-outside"></div><div id="tailor-shop"></div><div id="tailor-fitting"></div>
+  <form id="tailor-till"><select name="payment"><option value="buy_card">Card</option></select><input name="cash"><span id="tailor-cash-tender"></span><button type="button" id="tailor-till-cancel"></button><span id="tailor-till-status"></span></form>
+  <p id="resident-closet-empty"></p><ul id="resident-closet"></ul>
+</div>
 <section hidden id="clover-corner" class="section woodland-page" aria-labelledby="clover-corner-title">
   <a href="#woodland-directory">‹ Woodland directory</a>
   <h2 id="clover-corner-title">Clover Corner Supermarket</h2>
@@ -1351,7 +1317,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </div>
   <div id="resident-extras" hidden>
     <section class="resident-panel"><h3>Cash wallet</h3><p id="resident-cash"></p><a href="#clover-bank">Visit Pink Clover Bank</a></section>
-    <section class="resident-panel"><h3>My wardrobe</h3><p id="resident-closet-empty">Your purchased clothes will appear here.</p><ul id="resident-closet"></ul><a href="#thimble-and-bow">Visit the tailors</a></section>
         <section class="resident-panel" aria-labelledby="resident-post-title">
           <h3 id="resident-post-title">Petal Post Office</h3>
           <p>Write a letter and address it to another resident. Quill will deliver it to their inbox.</p>
@@ -1487,7 +1452,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=17" defer></script>
+<script src="profile-phone.js?v=18" defer></script>
 
 <dialog id="space-auth" aria-labelledby="space-auth-title">
   <form method="dialog" class="close"><button aria-label="Close sign-in">×</button></form>
