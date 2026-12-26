@@ -95,10 +95,6 @@ const woodlandJobs = {
     ['Today’s patient check-in', 'Hi, Juniper here! The daily roster is up. Could you check in the first patient and look over their chart?'],
     ['Help with the afternoon charts', 'Could you review any waiting charts and help the patients who are ready to go home?']
   ]],
-  designer: ['Designer', 'Thimble & Bow Tailors', '#thimble-and-bow', [
-    ['A cape fitting this afternoon', 'Could you take a look at the blush cape in our window? We’re getting it ready for its first fitting.'],
-    ['One last ribbon', 'We found a cream ribbon for the cape. Could you stop by and check how it looks with the fabric?']
-  ]],
   librarian: ['Librarian', 'Bramble Library', '#bramble-library', [
     ['A book with a stowaway', 'Could you check the returns desk? One book came back with a pressed leaf and possibly a sleeping mouse.'],
     ['Room on the bottom shelf', 'The smallest readers are coming in. Could you help get the bottom shelf ready?']
@@ -307,10 +303,6 @@ const woodlandContacts = [
     'We can send that letter by butterfly, but she takes a flower break every three minutes.',
     'One parcel for Fawn arrived wrapped in a leaf. The return address just says under the big mushroom.'
   ]],
-  ['81752863', 'Thimble & Bow Tailors', [
-    'Your dress is ready. We had to let the pockets out to fit two emergency biscuits.',
-    'The ribbon fitting ran late. A beetle insisted on trying every shade of pink.'
-  ]],
   ['87649253', 'Pink Clover Bank', [
     'Pink Clover Bank. Our teller is at the counter. For cash, the pink ATM is beside the door.',
     'Pink Clover Bank speaking. Your balance and recent activity are in the banking app in My Space.'
@@ -322,7 +314,7 @@ const woodlandContacts = [
 ];
 const contactsByNumber = new Map(woodlandContacts.map(([number, name, replies]) => [number, {name, replies}]));
 const callContact = document.getElementById('fawn-call-contact');
-const contactPages = new Map([['86142739', 'profile'], ['82431976', 'animal-rescue'], ['87961825', 'news-station'], ['83570246', 'recipes'], ['89261437', 'bramble-library'], ['85374619', 'petal-post'], ['81752863', 'thimble-and-bow'], ['86490327', 'news-weather'], ['87649253', 'clover-bank']]);
+const contactPages = new Map([['86142739', 'profile'], ['82431976', 'animal-rescue'], ['87961825', 'news-station'], ['83570246', 'recipes'], ['89261437', 'bramble-library'], ['85374619', 'petal-post'], ['86490327', 'news-weather'], ['87649253', 'clover-bank']]);
 const contactList = document.getElementById('fawn-woodland-contacts');
 for (const [number, name] of woodlandContacts) {
   const entry = document.createElement('button');
