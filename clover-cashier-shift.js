@@ -152,12 +152,12 @@ style.textContent = `
 #clover-cashier-game [data-receive-cash]{display:flex;align-items:center;gap:.45rem}
 @media(max-width:650px){#clover-cashier-game .clover-worktop{grid-template-columns:1fr}}
 
-.clover-shift-summary{width:min(25rem,calc(100% - 2rem));box-sizing:border-box;border:1px solid #b77e96;border-radius:.85rem;background:#fff4f7;color:#5d3345;padding:1rem;}
-.clover-shift-summary::backdrop{background:#2b17256e;}
-.clover-shift-summary h2{margin:.1rem 0 .55rem;}
-.clover-shift-summary dl{display:grid;grid-template-columns:1fr auto;gap:.35rem;}
-.clover-shift-summary dd{margin:0;font-weight:700;}
-.clover-summary-icon{display:grid;place-items:center;background:#d6e2c9;color:#426341;width:1.7rem;height:1.7rem;border-radius:.4rem;font-size:1.05rem;margin:0 auto;}
+
+
+
+
+
+
 @keyframes clover-belt-food{from{left:-25%}to{left:58%}}
 @keyframes clover-belt-roll{to{background-position:29px 0}}
 @media(max-width:650px){#clover-cashier-game .clover-worktop{grid-template-columns:1fr}}
@@ -176,15 +176,14 @@ document.addEventListener('clover:open-cashier-shift',openTill);
 function openTill() {
   if(job.open)return;
   const today=makeQueue(new Date());
-  const changedResident=activeReportKey&&activeReportKey!==reportKey(queue.day);
-  if(changedResident||(today.day!==queue.day&&['start','done','complete'].includes(phase))){
+  if(today.day!==queue.day&&['start','done','complete'].includes(phase)){
     queue=today;
     guests=today.customers;
     guestIndex=0;
     served=0;
-    shiftStats={scanned:0,voids:0,mistakes:0,cash:0,card:0};
+
     phase='start';
-    activeReportKey='';
+
     arrival++;
     lines=[];
     paid=0;
@@ -201,7 +200,7 @@ function openTill() {
 }
 const q = selector=>job.querySelector(selector);
 q('[data-close]').addEventListener('click',()=>job.close());
-job.addEventListener('close',()=>saveShift());
+
 const products = {
   carrot:{name:'Carrots',price:460}, lettuce:{name:'Romaine lettuce',price:315,unit:true},
   tomato:{name:'Tomatoes',price:580}, apple:{name:'Apples',price:640},
@@ -258,64 +257,6 @@ const next = q('[data-next]'), receipt = q('[data-receipt]'), drawer = q('.clove
 const status = q('[data-status]');
 let guestIndex = 0, itemIndex = 0, lines = [], served = 0, change = 0;
 let phase = 'start', weighed = false, arrival = 0, paid = 0, audio;
-let shiftStats = {scanned:0,voids:0,mistakes:0,cash:0,card:0};
-let activeReportKey='';
-const summary = document.createElement('dialog');
-summary.className = 'clover-shift-summary';
-summary.setAttribute('aria-labelledby','clover-summary-title');
-summary.innerHTML = `
-  <h2 id="clover-summary-title">Clover Corner shift</h2>
-  <p data-summary-date></p>
-  <dl data-summary-values></dl>
-  <form method="dialog"><button type="submit">Close</button></form>`;
-document.body.append(summary);
-const phoneApps = document.querySelector('#fawn-home-screen .fawn-app-extra');
-if (phoneApps) {
-  const app = document.createElement('button');
-  app.type = 'button';
-  app.innerHTML = '<span aria-hidden="true" class="clover-summary-icon">♧</span>Shifts';
-  app.addEventListener('click',openSummary);
-  phoneApps.append(app);
-}
-const tillSummary = document.createElement('button');
-tillSummary.type = 'button';
-tillSummary.textContent = 'Shift summary';
-tillSummary.addEventListener('click',openSummary);
-q('[data-close]').before(tillSummary);
-function reportKey(day){
-  const id = document.getElementById('resident-number')?.textContent.trim();
-  const signedIn = document.getElementById('resident-extras')?.hidden === false;
-  return 'clover-shift-summary-v1:'+((signedIn&&id)||'guest')+':'+day;
-}
-function saveShift(){
-  if (!activeReportKey||(!served&&!shiftStats.scanned&&!shiftStats.mistakes)) return;
-  try {
-    localStorage.setItem(activeReportKey,JSON.stringify({
-      ...shiftStats,served,capacity:guests.length,savedAt:new Date().toISOString()
-    }));
-  } catch {}
-}
-function openSummary(){
-  const day = makeQueue(new Date()).day;
-  let data;
-  try {data=JSON.parse(localStorage.getItem(reportKey(day)));} catch {}
-  const list=summary.querySelector('[data-summary-values]');
-  list.replaceChildren();
-  summary.querySelector('[data-summary-date]').textContent=data
-    ? receiptClock.format(new Date(data.savedAt))+(data.served===data.capacity?' · Shift complete':' · In progress')
-    : 'Start a shift at Clover Corner to see today’s results here.';
-  if(data){
-    for(const [label,value] of [
-      ['Customers served',data.served+' / '+data.capacity],['Successful scans',data.scanned],
-      ['Voids',data.voids],['Till mistakes',data.mistakes],['Cash orders',data.cash],['Card orders',data.card]
-    ]){
-      const term=document.createElement('dt'),definition=document.createElement('dd');
-      term.textContent=label;definition.textContent=value;
-      list.append(term,definition);
-    }
-  }
-  if(!summary.open)summary.showModal();
-}
 const total = ()=>lines.reduce((sum,line)=>sum+line.cents,0);
 function say(text){status.textContent=text;}
 function renderReceipt() {
@@ -369,7 +310,7 @@ function sendFood() {
   },matchMedia('(prefers-reduced-motion: reduce)').matches?20:570);
 }
 function startOrder() {
-  activeReportKey ||= reportKey(queue.day);
+
   const guest=guests[guestIndex];
   itemIndex=0; lines=[]; change=0; paid=0;
   const paper=q('[data-printed-paper]');
@@ -435,15 +376,15 @@ function printerSound(){
   }catch{}
 }
 function scan() {
-  if(phase==='bag'){shiftStats.mistakes++;saveShift();say('Already scanned. Bag this item or void the last scan.');return;}
+  if(phase==='bag'){say('Already scanned. Bag this item or void the last scan.');return;}
   if(phase!=='scan')return;
   const [key,weight]=guests[guestIndex].order[itemIndex];
   const product=products[key];
-  if(!product.unit&&!weighed){shiftStats.mistakes++;saveShift();say('Put this produce on the scale first.');return;}
+  if(!product.unit&&!weighed){say('Put this produce on the scale first.');return;}
   lines.push({name:product.name,weight,cents:product.unit?product.price:Math.round(product.price*weight/1000),bagged:false});
   phase='bag';
-  shiftStats.scanned++;
-  saveShift();
+
+
   beep();
   scanner.dataset.flash='';
   setTimeout(()=>delete scanner.dataset.flash,160);
@@ -567,8 +508,8 @@ installDrag();
 q('[data-void]').addEventListener('click',()=>{
   if(q('[data-void]').disabled||!lines.length)return;
   lines.pop();
-  shiftStats.voids++;
-  saveShift();
+
+
   itemIndex=lines.length;
   sendFood();
   say('Last scan voided. Weigh and scan the item again.');
@@ -591,7 +532,7 @@ q('[data-clear]').addEventListener('click',()=>{change=0;showChange();});
 q('[data-handoff]').addEventListener('click',()=>{
   if(phase!=='payment')return;
   const due=paid-total();
-  if(change!==due){shiftStats.mistakes++;saveShift();say(change<due?'There’s still change to give.':'That’s too much change. Clear the drawer and try again.');return;}
+  if(change!==due){say(change<due?'There’s still change to give.':'That’s too much change. Clear the drawer and try again.');return;}
   printReceipt();
 });
 q('[data-card-receipt]').addEventListener('click',()=>{
@@ -659,8 +600,8 @@ q('[data-take-receipt]').addEventListener('click',()=>{
 function finishCustomer(){
   phase='done';
   served++;
-  shiftStats[guests[guestIndex].card?'card':'cash']++;
-  saveShift();
+
+
   updateControls();
   next.hidden=false;
   if(served===guests.length){
