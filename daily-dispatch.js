@@ -13,7 +13,6 @@
     ['Shelf helper','Bramble Library','Help Mr. Alder sort books for the reading nook.','bramble-library'],
     ['Ward assistant','Juniper’s Clinic','Get the recovery room ready for the next patient.','animal-rescue'],
     ['Letter sorter','Petal Post','Sort woodland letters by destination.','petal-post'],
-    ['Window dresser','Thimble & Bow','Help choose colours for the next window display.','thimble-and-bow'],
     ['Produce helper','Clover Corner','Restock the little fruit and vegetable baskets.','clover-corner']
   ];
   const plans = [
@@ -119,7 +118,7 @@
     const event = events.find(({m,d}) => m*100+d >= today) || events[0];
     const year = date.getUTCFullYear() + Number(event.m*100+event.d<today);
     const eventDate = new Date(Date.UTC(year,event.m,event.d,12));
-    const offers = ['a cocoa topping at Moonbeam Bakery','a ribbon bookmark at Bramble Library','a decorative stamp at Petal Post','a gift ribbon at Thimble & Bow'];
+    const offers = ['a cocoa topping at Moonbeam Bakery','a ribbon bookmark at Bramble Library','a decorative stamp at Petal Post'];
     get('coupon').textContent = event.name + ' · ' + dateLabel.format(eventDate) + '. This issue’s coupon is for ' + offers[(event.m+event.d)%offers.length] + ' on the festival day.';
     window.dewdropHeadline = 'Today’s job board includes '+featured[0][0].toLowerCase()+' at '+featured[0][1]+'. '+plans[day%plans.length];
 
