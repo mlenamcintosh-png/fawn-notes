@@ -14,28 +14,43 @@ job.innerHTML = `
       <button type="button" data-scan class="clover-scanner"><span>Barcode scanner</span><i aria-hidden="true"></i></button>
       <button type="button" data-bag><span class="clover-paper-bag" aria-hidden="true"><img alt=""><i>♧</i></span><span>Bag item</span><output data-bag-count>0 packed</output></button>
     </div>
+  </div>
+  <aside class="clover-till">
     <div class="clover-register">
-      <div class="clover-register-brand"><strong>♧ Clover Register</strong><span aria-hidden="true">● ●</span></div>
-      <dl class="clover-register-screen">
-        <div><dt>Total due</dt><dd data-register-total></dd></div>
-        <div><dt>Paid</dt><dd data-register-paid></dd></div>
-        <div><dt>Change due</dt><dd data-register-change></dd></div>
-      </dl>
+      <div class="clover-monitor">
+        <div class="clover-register-brand"><strong>♧ Clover Register</strong><span aria-hidden="true">●</span></div>
+        <dl class="clover-register-screen">
+          <div><dt>Total due</dt><dd data-register-total></dd></div>
+          <div><dt>Paid</dt><dd data-register-paid></dd></div>
+          <div><dt>Change due</dt><dd data-register-change></dd></div>
+        </dl>
+      </div>
+      <div class="clover-pedestal" aria-hidden="true"></div>
+      <section class="clover-printer" aria-label="Receipt printer">
+        <div class="clover-print-mouth"><article data-printed-paper hidden></article></div>
+        <div class="clover-printer-label"><span>Receipt printer</span><i aria-hidden="true"></i></div>
+        <button type="button" data-take-receipt hidden>Take receipt &amp; hand over</button>
+      </section>
+      <div class="clover-keyboard">
+        <div class="clover-key-rows" aria-hidden="true"></div>
+        <button type="button" data-void>Void last scan</button>
+      </div>
+      <div class="clover-cash-front" aria-hidden="true"><i></i><b>◉</b><i></i></div>
       <div class="clover-payment-tray" hidden>
-        <button type="button" data-receive-cash>Take customer’s cash</button>
+        <button type="button" data-receive-cash><span data-customer-bill class="clover-note" aria-hidden="true"></span><span>Take customer’s cash</span></button>
         <div class="clover-card-checkout" hidden>
           <div class="clover-terminal-slot"><div class="clover-reader-brand">Woodland Pay</div><div class="clover-reader-display" data-card-reader>Ready</div><div class="clover-reader-hardware">))) &nbsp; CARD SLOT</div></div>
           <button type="button" data-guest-card class="clover-reader-card resident-credit-card"><strong>Pink Clover Credit</strong><span data-cardholder></span><small>Tap or slide to pay</small></button>
         </div>
       </div>
+      <div class="clover-cash" hidden>
+        <p data-tender></p><div data-coins aria-label="Cash drawer"></div><output data-change></output>
+        <button type="button" data-clear>Clear change</button><button type="button" data-handoff>Confirm change &amp; print</button>
+      </div>
     </div>
-    <div class="clover-cash" hidden>
-      <p data-tender></p><div data-coins></div><output data-change></output>
-      <button type="button" data-clear>Clear change</button><button type="button" data-handoff>Give change &amp; receipt</button>
-    </div>
-  </div>
-  <aside><h3>Till receipt</h3><ol data-receipt></ol><strong data-total></strong>
-  <button type="button" data-void>Void last scan</button><button type="button" data-card-receipt hidden>Hand over receipt</button><button type="button" data-next>Start shift</button></aside>
+    <section class="clover-register-log"><h3>Items scanned</h3><ol data-receipt></ol><strong data-total></strong>
+    <button type="button" data-card-receipt hidden>Print receipt</button><button type="button" data-next>Start shift</button></section>
+  </aside>
 </div>
 <p data-status role="status"></p>`;
 document.body.append(job);
@@ -90,12 +105,53 @@ style.textContent = `
 #clover-cashier-game .clover-paper-bag img:not([src]){display:none;}
 #clover-cashier-game .clover-bag-fly{position:fixed;z-index:10;width:5.5rem;height:5.5rem;object-fit:contain;pointer-events:none;}
 #clover-cashier-game .clover-cash{border-bottom:.4rem solid #877a62;box-shadow:inset 0 .25rem .45rem #5b49354d;}
+
+#clover-cashier-game .clover-worktop{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+#clover-cashier-game .clover-till{padding:0;background:transparent;border:0;min-width:0}
+#clover-cashier-game .clover-register{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:.32rem .55rem;margin:0;padding:.6rem;background:linear-gradient(143deg,#f4c1d0,#eaa6bb 68%,#cf819a);border:2px solid #ac6881;border-bottom:.55rem solid #a9607b;box-shadow:inset 0 2px #ffe2ea,.22rem .3rem .55rem #713e5655}
+#clover-cashier-game .clover-monitor{grid-area:1/2/2/3;z-index:1;padding:.34rem;background:linear-gradient(145deg,#fce3eb,#e39fb7);border:2px solid #c77e9b;border-right-width:5px;border-bottom-width:5px;border-radius:.45rem;box-shadow:0 .22rem .25rem #8f4b633f}
+#clover-cashier-game .clover-register-brand{color:#5c2940;font-size:.77rem}
+#clover-cashier-game .clover-register-brand span{color:#427a54}
+#clover-cashier-game .clover-register-screen{border:2px inset #a9b7c0;background:linear-gradient(#e9f7ff,#cce3ee);color:#264758;font-size:.68rem;grid-template-columns:1fr}
+#clover-cashier-game .clover-register-screen div{display:flex;justify-content:space-between;gap:.3rem;align-items:baseline}
+#clover-cashier-game .clover-register-screen dd{margin:0;font-size:.79rem}
+#clover-cashier-game .clover-pedestal{grid-area:2/2/3/3;place-self:start center;width:48%;height:.85rem;border-bottom:4px solid #be7891;border-radius:0 0 .5rem .5rem;background:repeating-linear-gradient(90deg,#b9728c 0 3px,#efacc3 3px 6px)}
+#clover-cashier-game .clover-printer{grid-area:1/1/3/2;align-self:end;min-width:0;background:linear-gradient(145deg,#f5c0d1,#d78ba7);border:1px solid #ae6983;border-bottom:4px solid #b1708c;border-radius:.5rem;padding:.36rem;box-shadow:inset 0 2px #ffdae4,.15rem .22rem .35rem #8b516848}
+#clover-cashier-game .clover-print-mouth{display:grid;align-items:end;min-height:1.25rem;background:linear-gradient(to top,#4e273a 0 .65rem,transparent .65rem);border-bottom:2px solid #a4637d;border-radius:.25rem;padding:0 .15rem}
+#clover-cashier-game [data-printed-paper]{position:relative;margin:0 auto .25rem;width:min(100%,10rem);box-sizing:border-box;padding:.34rem .24rem .48rem;color:#423532;background:#fff9e8;font:clamp(.56rem,1.3vw,.72rem) monospace;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 -.15rem .3rem #6d425632;clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)}
+#clover-cashier-game [data-printed-paper][data-printing]{animation:clover-receipt-print .8s steps(12,end) both}
+@keyframes clover-receipt-print{from{clip-path:inset(100% 0 0 0);transform:translateY(.6rem)}to{clip-path:inset(0);transform:translateY(0)}}
+#clover-cashier-game .clover-printer-label{display:flex;justify-content:space-between;align-items:center;gap:.15rem;color:#542d40;font-size:.62rem;margin:.2rem 0}
+#clover-cashier-game .clover-printer-label i{width:.32rem;height:.32rem;border-radius:50%;background:#547c55;flex:none}
+#clover-cashier-game [data-take-receipt]{font-size:.69rem;width:100%}
+#clover-cashier-game .clover-keyboard,#clover-cashier-game .clover-cash-front,#clover-cashier-game .clover-payment-tray,#clover-cashier-game .clover-cash{grid-column:1/-1}
+#clover-cashier-game .clover-keyboard{display:grid;grid-template-columns:1fr auto;gap:.35rem;padding:.4rem;background:#d889a5;border:2px ridge #f3bbce;border-radius:.4rem}
+#clover-cashier-game .clover-key-rows{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}
+#clover-cashier-game .clover-key-rows i{min-height:.46rem;background:#ffe2e8;border-radius:.1rem;box-shadow:0 1px #a7617b}
+#clover-cashier-game .clover-key-rows i:nth-child(5n){background:#ef9ab8}
+#clover-cashier-game .clover-cash-front{background:linear-gradient(#f3c0d1,#df94ac);min-height:1.45rem;border:2px groove #fce4ed;border-radius:.3rem;display:flex;align-items:center;justify-content:space-evenly;color:#73425a}
+#clover-cashier-game .clover-cash-front i{height:.16rem;width:27%;border-radius:2rem;background:#60374c}
+#clover-cashier-game .clover-register-log{margin-top:.55rem;padding:.55rem;background:#fff9ef;border:1px dashed #ba8e99;border-radius:.45rem}
+#clover-cashier-game .clover-register-log ol{min-height:0}
+#clover-cashier-game [data-coins]{display:grid;grid-template-columns:repeat(auto-fit,minmax(3.05rem,1fr));gap:.38rem}
+#clover-cashier-game [data-coins] button{display:grid;place-items:center;gap:.26rem;padding:.3rem .15rem;background:#b7a88f;color:#33251f;border:1px solid #887761;box-shadow:inset 0 2px 4px #634e3c55;font-size:.65rem}
+#clover-cashier-game .clover-note,#clover-cashier-game .clover-coin{display:grid;place-items:center;font:bold .75rem Georgia,serif}
+#clover-cashier-game .clover-note{width:3.1rem;max-width:95%;height:1.7rem;border:3px double #547055;color:#263c2a;background:radial-gradient(ellipse at center,#eaf0cf 0 21%,transparent 22%),repeating-linear-gradient(125deg,#a8c09a 0 4px,#c6d4a6 4px 8px);border-radius:.16rem;box-shadow:0 2px #6c815e}
+#clover-cashier-game .clover-note[data-value="1000"]{filter:hue-rotate(58deg)}
+#clover-cashier-game .clover-note[data-value="2000"]{filter:hue-rotate(238deg)}
+#clover-cashier-game .clover-coin{width:1.55rem;height:1.55rem;border:3px double #8c8477;border-radius:50%;background:radial-gradient(circle at 32% 24%,#f9f4e8,#bcb6a7 60%,#888272);color:#554b40;box-shadow:0 2px #76644d;}
+#clover-cashier-game .clover-coin[data-value="1"],#clover-cashier-game .clover-coin[data-value="5"]{border-color:#8d5236;background:radial-gradient(circle at 32% 24%,#ffe3b8,#bf8059 60%,#986140)}
+#clover-cashier-game [data-receive-cash]{display:flex;align-items:center;gap:.45rem}
+@media(max-width:650px){#clover-cashier-game .clover-worktop{grid-template-columns:1fr}}
 @keyframes clover-belt-food{from{left:-25%}to{left:58%}}
 @keyframes clover-belt-roll{to{background-position:29px 0}}
 @media(max-width:650px){#clover-cashier-game .clover-worktop{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){#clover-cashier-game *{animation-duration:.01ms!important}}
 `;
 document.head.append(style);
+const keyboard = job.querySelector('.clover-key-rows');
+keyboard.append(...Array.from({length:36},()=>document.createElement('i')));
+
 const staff = document.createElement('button');
 staff.type = 'button';
 staff.textContent = 'Staff entrance';
@@ -177,6 +233,10 @@ function sendFood() {
 function startOrder() {
   const guest=guests[guestIndex];
   itemIndex=0; lines=[]; change=0; paid=0;
+  const paper=q('[data-printed-paper]');
+  paper.hidden=true;
+  delete paper.dataset.printing;
+  q('[data-take-receipt]').hidden=true;
   q('.clover-paper-bag img').removeAttribute('src');
   q('[data-guest-icon]').textContent=guest.icon;
   q('[data-guest]').textContent=guest.name;
@@ -247,6 +307,9 @@ function bag() {
   phase='tender';
   change=0;
   q('[data-cardholder]').textContent=guest.name;
+  const bill=q('[data-customer-bill]');
+  bill.textContent=guest.card?'':money(guest.tender);
+  bill.dataset.value=guest.tender||'';
   q('[data-card-reader]').textContent='Ready · '+money(total());
   updateControls();
   say(guest.card?'The customer hands you their Woodland card. Tap it or slide it through the reader.':'The customer is holding out '+money(guest.tender)+'. Take the cash to open the drawer.');
@@ -344,8 +407,15 @@ q('[data-void]').addEventListener('click',()=>{
 for(const value of [1,5,10,25,100,200,500,1000]){
   const button=document.createElement('button');
   button.type='button';
-  button.textContent=money(value);
-  button.addEventListener('click',()=>{change+=value;showChange();});
+  const cash=document.createElement('span');
+  cash.className=value>=500?'clover-note':'clover-coin';
+  cash.dataset.value=value;
+  cash.textContent=value>=100?'$'+value/100:value+'¢';
+  cash.setAttribute('aria-hidden','true');
+  const caption=document.createElement('span');
+  caption.textContent=money(value);
+  button.append(cash,caption);
+  button.addEventListener('click',()=>{if(phase==='payment'){change+=value;showChange();}});
   q('[data-coins]').append(button);
 }
 q('[data-clear]').addEventListener('click',()=>{change=0;showChange();});
@@ -353,10 +423,36 @@ q('[data-handoff]').addEventListener('click',()=>{
   if(phase!=='payment')return;
   const due=paid-total();
   if(change!==due){say(change<due?'There’s still change to give.':'That’s too much change. Clear the drawer and try again.');return;}
-  finishCustomer();
+  printReceipt();
 });
 q('[data-card-receipt]').addEventListener('click',()=>{
-  if(phase==='card-paid')finishCustomer();
+  if(phase==='card-paid')printReceipt();
+});
+function printReceipt(){
+  phase='printing';
+  updateControls();
+  const paper=q('[data-printed-paper]');
+  const guest=guests[guestIndex];
+  const orderLines=lines.map(line=>line.name+'  '+money(line.cents));
+  paper.textContent=['CLOVER CORNER',guest.name,...orderLines,'TOTAL '+money(total()),
+    'PAID '+money(paid)+' · '+(guest.card?'CARD':'CASH'),'CHANGE '+money(paid-total())].join('\n');
+  paper.hidden=false;
+  paper.dataset.printing='';
+  say('Printing the receipt…');
+  setTimeout(()=>{
+    if(phase!=='printing')return;
+    phase='receipt-ready';
+    const take=q('[data-take-receipt]');
+    take.hidden=false;
+    take.focus({preventScroll:true});
+    say('Take the printed receipt and hand it to '+guest.name+'.');
+  },matchMedia('(prefers-reduced-motion: reduce)').matches?20:800);
+}
+q('[data-take-receipt]').addEventListener('click',()=>{
+  if(phase!=='receipt-ready')return;
+  q('[data-printed-paper]').hidden=true;
+  q('[data-take-receipt]').hidden=true;
+  finishCustomer();
 });
 function finishCustomer(){
   phase='done';
