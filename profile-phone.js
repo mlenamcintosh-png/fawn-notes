@@ -274,7 +274,9 @@ const endButton = document.getElementById('fawn-end-call');
 const callStatus = document.getElementById('fawn-call-status');
 const callTranscript = document.getElementById('fawn-call-transcript');
 
+const dispatchExtension = '7000';
 const woodlandContacts = [
+  [dispatchExtension, 'Woodland Emergency Dispatch (in game)', []],
   ['86142739', 'Fawn', [
     'Oh, hello! Fawn speaking. I’d stay and chat, but I put icing on a warm cake and it’s making a run for the edge. Bye, darling!',
     'Oh hi! I can’t stay. There’s a ribbon tied to the kettle and I’m about to learn why. Bye, darling!',
@@ -334,9 +336,122 @@ for (const [number, name] of woodlandContacts) {
   pageLink.textContent = 'Visit page';
   pageLink.setAttribute('aria-label', 'Visit ' + name);
   pageLink.addEventListener('click', () => phoneCall.close());
-  row.append(entry, pageLink);
+  row.append(entry);
+  if (contactPages.has(number)) row.append(pageLink);
   contactList.append(row);
 }
+
+const dispatchPanel = document.createElement('div');
+dispatchPanel.className = 'woodland-dispatch';
+dispatchPanel.hidden = true;
+dispatchPanel.innerHTML = `
+  <p class="dispatch-fineprint">Fictional call for Fawn Notes. For a real emergency, use your own phone to call local emergency services.</p>
+  <ol class="dispatch-transcript" aria-label="Call conversation" aria-live="polite"></ol>
+  <div class="dispatch-choices" aria-label="Quick replies"></div>
+  <form class="dispatch-response">
+    <label>Type a reply <input name="reply" maxlength="150" required autocomplete="off"></label>
+    <button type="submit">Reply</button>
+  </form>`;
+callTranscript.after(dispatchPanel);
+const dispatchLog = dispatchPanel.querySelector('ol');
+const dispatchChoices = dispatchPanel.querySelector('.dispatch-choices');
+const dispatchForm = dispatchPanel.querySelector('form');
+const dispatchStyle = document.createElement('style');
+dispatchStyle.textContent = `
+.woodland-dispatch {text-align:left;max-width:26rem;margin:.55rem auto;color:#512d43}
+.dispatch-fineprint {font-size:.74rem;line-height:1.35}
+.dispatch-transcript {display:grid;gap:.4rem;max-height:13rem;overflow:auto;margin:.55rem 0;padding:.4rem;list-style:none;background:#f9e5f1;border:1px solid #d7aec6;border-radius:.65rem}
+.dispatch-transcript li {width:fit-content;max-width:94%;overflow-wrap:anywhere;background:#fff7fa;border-radius:.55rem;padding:.38rem .5rem;font-size:.84rem}
+.dispatch-transcript li[data-caller] {justify-self:end;background:#ead9f4}
+.dispatch-choices {display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}
+.dispatch-response {display:flex;align-items:end;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.dispatch-response label {display:grid;gap:.2rem;flex:1;min-width:8rem}
+.dispatch-response input {min-width:0;width:100%;box-sizing:border-box}
+`;
+document.head.append(dispatchStyle);
+let dispatchStep = '', dispatchService = '', dispatchPlace = '';
+const dispatchServices = {
+  police:{name:'Woodland police',question:'Is the trouble still happening, or has it stopped?',answers:['Still happening','It has stopped','I’m not sure']},
+  fire:{name:'fire brigade',question:'Is anyone still inside or near the smoke?',answers:['Someone is still inside','Everyone is outside','I’m not sure']},
+  medical:{name:'hospital ambulance team',question:'Is the person awake and talking?',answers:['Awake and talking','Not responding','I’m not sure']}
+};
+function dispatchMessage(text, caller=false) {
+  const bubble = document.createElement('li');
+  bubble.toggleAttribute('data-caller',caller);
+  bubble.textContent = (caller?'You: ':'Dispatcher: ')+text;
+  dispatchLog.append(bubble);
+  dispatchLog.scrollTop = dispatchLog.scrollHeight;
+}
+function dispatchQuickReplies(replies) {
+  dispatchChoices.replaceChildren();
+  for (const reply of replies) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = reply;
+    button.addEventListener('click',()=>handleDispatchReply(reply));
+    dispatchChoices.append(button);
+  }
+}
+function beginDispatch() {
+  stopRinging();
+  callStatus.textContent = 'Connected · In-game dispatch';
+  dispatchPanel.hidden = false;
+  dispatchLog.replaceChildren();
+  dispatchForm.hidden = false;
+  dispatchForm.reset();
+  dispatchStep = 'service';
+  dispatchMessage('Woodland Emergency Dispatch. What’s happening?');
+  dispatchQuickReplies(['Police','Fire brigade','Hospital / ambulance']);
+  dispatchChoices.querySelector('button').focus();
+}
+function handleDispatchReply(value) {
+  const reply=value.trim();
+  if(!dispatchStep||!reply)return;
+  dispatchMessage(reply,true);
+  if(dispatchStep==='service'){
+    const service = /fire|smoke|burning/i.test(reply) ? 'fire'
+      : /hospital|ambulance|medic|injur|hurt|unwell|fell|sick|unconscious/i.test(reply) ? 'medical'
+      : /police|stol|theft|break.in|disturbance|lost|missing/i.test(reply) ? 'police' : '';
+    if(!service){
+      dispatchMessage('Should I send the police, fire brigade, or an ambulance?');
+      dispatchChoices.querySelector('button')?.focus();
+      return;
+    }
+    dispatchService=service;
+    dispatchStep='place';
+    dispatchMessage('Where in the woodland should the crew go?');
+    dispatchQuickReplies(['Clover Corner Market','Moonbeam Bakery','Bramble Library','Petal Post']);
+  }else if(dispatchStep==='place'){
+    dispatchPlace=reply;
+    dispatchStep='details';
+    const service=dispatchServices[dispatchService];
+    dispatchMessage(service.question);
+    dispatchQuickReplies(service.answers);
+  }else if(dispatchStep==='details'){
+    const uncertain=/unsure|not sure|don.t know|unknown|uncertain/i.test(reply);
+    const needsMedical = dispatchService==='fire' && (uncertain || /still inside|trapped|someone.*inside|^yes/i.test(reply)) && !/no one|nobody|everyone.*out/i.test(reply);
+    const crew=needsMedical?'the fire brigade and an ambulance':dispatchServices[dispatchService].name;
+    const note=dispatchService==='medical' && /not responding|unconscious|not awake/i.test(reply)
+      ? 'I’ve told the team the person is unresponsive. '
+      : dispatchService==='police' && /stopped|over|left/i.test(reply)
+        ? 'I’ve told the officers the trouble has stopped. '
+        : uncertain ? 'I’ve told the crew some details are still unclear. ' : '';
+    dispatchMessage(note+'I’m sending '+crew+' to '+dispatchPlace+'.');
+    callStatus.textContent='Help dispatched · In game';
+    dispatchStep='';
+    dispatchForm.hidden=true;
+    dispatchQuickReplies([]);
+    endButton.focus();
+    return;
+  }
+  dispatchForm.elements.reply.focus({preventScroll:true});
+}
+dispatchForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  const reply=dispatchForm.elements.reply.value;
+  dispatchForm.reset();
+  handleDispatchReply(reply);
+});
 
 const callCounts = Object.create(null);
 let dialed = '';
@@ -418,6 +533,9 @@ function ring() {
   }
 }
 function endFawnCall() {
+  dispatchStep = '';
+  dispatchForm.hidden = true;
+  dispatchQuickReplies([]);
   clearTimeout(answerTimer);
   clearTimeout(hangupTimer);
   stopRinging();
@@ -427,6 +545,8 @@ function endFawnCall() {
 }
 function resetDialer() {
   endFawnCall();
+  dispatchPanel.hidden = true;
+  dispatchLog.replaceChildren();
   dialed = '';
   showDigits();
   activeCall.hidden = true;
@@ -489,6 +609,10 @@ callButton.addEventListener('click', () => {
   callStatus.textContent = 'Ringing…';
   endButton.focus();
   ring();
+  if (dialed === dispatchExtension) {
+    answerTimer = setTimeout(beginDispatch,1200);
+    return;
+  }
   const {replies} = contact;
   const count = callCounts[dialed] || 0;
   callCounts[dialed] = count + 1;
