@@ -1,4 +1,3 @@
-import('./new-leaf.js').catch(error=>console.error('New Leaf could not load',error));
 import('./bramble-petal-services.js').catch(error=>console.error('Woodland services could not load',error));
 const cashierShift = import('./clover-cashier-shift.js');
 cashierShift.catch(error=>console.error('The cashier shift could not load',error));
