@@ -202,7 +202,7 @@ function showView(view){
 function clearPrivate(){
  resetFocus();
  $('#leaf-search-results').replaceChildren();
- $('[data-period-results]').forEach(node=>node.replaceChildren());
+ $$('[data-period-results]').forEach(node=>node.replaceChildren());
  data=null;activeResident='';activeFolder='';loadFailed=false;
  $('.leaf-dashboard').hidden=true;$('.leaf-gate').hidden=false;$('#leaf-owner').textContent='';status('Ready.');
  // Remove every previous resident's dynamic notes and image URLs from the document on sign-out or account switch.
