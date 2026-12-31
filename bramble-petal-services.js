@@ -1,3 +1,4 @@
+import('./resident-phone.js').catch(error=>console.error('Resident phone could not load',error));
 const extras = document.getElementById('resident-extras');
 const post = document.getElementById('petal-letters');
 const letter = document.getElementById('resident-letter');
