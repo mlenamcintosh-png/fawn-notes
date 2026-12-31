@@ -1,212 +1,264 @@
-const extras = document.getElementById('resident-extras');
-const residentNumber = document.getElementById('resident-number');
-const section = document.getElementById('new-leaf');
-if (section) {
-section.innerHTML = `
-  <header class="new-leaf-heading">
-    <h2 id="new-leaf-title" tabindex="-1">My New Leaf</h2>
-    <p>2027 · Personal planner</p>
-  </header>
-  <div class="leaf-gate">Sign in and set up your Resident ID to open your planner. <a href="#my-space">Go to My Space</a></div>
-  <div class="leaf-dashboard" hidden>
-  <article class="leaf-today"><h3>Today’s checklist</h3><ul></ul><form><label for="leaf-task">New task</label><div><input id="leaf-task" maxlength="160" required><button type="submit">Add</button></div></form><p class="leaf-task-status" role="status"></p></article>
-  <div class="leaf-work"><h3>My workspaces</h3>
-  <div class="new-leaf-folders" aria-label="Planner folders"></div>
-  <div class="new-leaf-page" hidden>
-    <button type="button" class="new-leaf-back">‹ All folders</button>
-    <h4></h4>
-    <label for="new-leaf-notes">Notes</label>
-    <textarea id="new-leaf-notes" rows="7" maxlength="12000"></textarea>
-    <p class="new-leaf-status" role="status"></p>
-  </div>
-  <p class="new-leaf-storage">Your notes are saved to this browser for your Resident ID.</p></div></div>`;
+// My New Leaf · private resident planner, browser-local data with portable backup.
+const section=document.getElementById('new-leaf');
+const extras=document.getElementById('resident-extras');
+const privateSpace=document.getElementById('space-private');
+const residentCard=document.getElementById('resident-id-card');
+const residentNumber=document.getElementById('resident-number');
+if(section&&extras&&privateSpace&&residentCard&&residentNumber){
+section.innerHTML="\n<header class=\"leaf-cover\"><div class=\"leaf-cover-copy\"><span class=\"leaf-kicker\">FAWN NOTES · THE 2027 EDITION</span><h2 id=\"new-leaf-title\" tabindex=\"-1\">My New Leaf<span>.</span></h2><p>A little book for the life I'm growing into.</p></div><div class=\"leaf-cover-seal\" aria-hidden=\"true\">❦<small>2027</small></div></header>\n<div class=\"leaf-gate\"><h3>Your story is yours.</h3><p>Sign in and set up your Resident ID to open your personal planner.</p><a class=\"leaf-primary\" href=\"#my-space\">Go to My Space</a></div>\n<div class=\"leaf-dashboard\" hidden>\n  <div class=\"leaf-spread\">\n    <aside class=\"leaf-side\"><div class=\"leaf-resident\"><span class=\"leaf-kicker\">THIS PLANNER BELONGS TO</span><strong id=\"leaf-owner\"></strong><span id=\"leaf-side-date\"></span></div><nav class=\"leaf-tabs\" aria-label=\"Planner pages\">\n      <button type=\"button\" data-view=\"daily\" class=\"active\">♡ Daily plans</button><button type=\"button\" data-view=\"goals\">✧ Goals</button><button type=\"button\" data-view=\"habits\">☑ Habits</button><button type=\"button\" data-view=\"vision\">✿ Vision board</button><button type=\"button\" data-view=\"manifest\">❋ Manifestations</button><button type=\"button\" data-view=\"journal\">✎ Journal</button><button type=\"button\" data-view=\"folders\">⌑ Life folders</button>\n    </nav><div class=\"leaf-side-note\">Little by little<br><i>is still growing.</i></div></aside>\n    <main class=\"leaf-main\">\n      <div class=\"leaf-paper-top\"><span class=\"leaf-kicker\">A PERSONAL KEEPSAKE</span><span class=\"leaf-page-number\">VOL. 01 · 2027</span></div>\n      <section class=\"leaf-view\" data-panel=\"daily\"><div class=\"leaf-titleline\"><div><span class=\"leaf-kicker\">TURN THE PAGE</span><h3>Make today count.</h3></div><button type=\"button\" class=\"leaf-light\" data-action=\"today\">Today</button></div>\n       <div class=\"leaf-datebar\"><button type=\"button\" class=\"leaf-icon\" data-action=\"prev-day\" aria-label=\"Previous day\">‹</button><label class=\"leaf-date-label\">Day <input id=\"leaf-date\" type=\"date\"></label><button type=\"button\" class=\"leaf-icon\" data-action=\"next-day\" aria-label=\"Next day\">›</button></div>\n       <div class=\"leaf-daily-grid\"><div class=\"leaf-card leaf-calendar\"><div class=\"leaf-titleline\"><button type=\"button\" class=\"leaf-icon\" data-action=\"prev-month\" aria-label=\"Previous month\">‹</button><h4 id=\"leaf-calendar-title\"></h4><button type=\"button\" class=\"leaf-icon\" data-action=\"next-month\" aria-label=\"Next month\">›</button></div><div class=\"leaf-calendar-days\" aria-label=\"Calendar\"></div><div class=\"leaf-mini\" id=\"leaf-day-progress\"></div></div><div class=\"leaf-card\"><h4>Three little priorities</h4><div class=\"leaf-priorities\"><label>01 <input maxlength=\"180\" data-priority=\"0\" placeholder=\"Most important thing\"></label><label>02 <input maxlength=\"180\" data-priority=\"1\" placeholder=\"A step forward\"></label><label>03 <input maxlength=\"180\" data-priority=\"2\" placeholder=\"Something for yourself\"></label></div></div></div>\n       <div class=\"leaf-card leaf-checklist\"><h4>Today's checklist & schedule</h4><ul id=\"leaf-task-list\" class=\"leaf-list\"></ul><form id=\"leaf-task-form\" class=\"leaf-inline\"><label class=\"leaf-grow\">New task <input name=\"task\" maxlength=\"160\" required placeholder=\"Add something to do…\"></label><label>Time (optional) <input name=\"time\" type=\"time\"></label><button type=\"submit\">Add</button></form></div>\n       <div class=\"leaf-card\"><h4>A few thoughts for this day</h4><label class=\"leaf-sr\" for=\"leaf-daily-notes\">Daily notes</label><textarea id=\"leaf-daily-notes\" rows=\"5\" maxlength=\"12000\" placeholder=\"Plans, ideas, little reminders…\"></textarea></div>\n      </section>\n      <section class=\"leaf-view\" data-panel=\"goals\" hidden><span class=\"leaf-kicker\">BECOMING HER</span><h3>Goals & gentle milestones.</h3><p class=\"leaf-muted\">Big dreams deserve small, steady steps.</p><form id=\"leaf-goal-form\" class=\"leaf-card leaf-form-grid\"><label class=\"leaf-grow\">Goal <input name=\"title\" required maxlength=\"160\" placeholder=\"Something I want to achieve\"></label><label>Area <input name=\"area\" maxlength=\"50\" placeholder=\"Life, school, career…\"></label><label>Target date <input name=\"due\" type=\"date\"></label><button type=\"submit\">Plant a goal</button></form><div id=\"leaf-goal-list\" class=\"leaf-cardgrid\"></div></section>\n      <section class=\"leaf-view\" data-panel=\"habits\" hidden><span class=\"leaf-kicker\">SMALL RITUALS</span><h3>Habits that feel like me.</h3><p class=\"leaf-muted\">Mark each day you show up. Every small dot counts.</p><div class=\"leaf-datebar\"><button type=\"button\" class=\"leaf-icon\" data-action=\"prev-week\" aria-label=\"Previous week\">‹</button><strong id=\"leaf-week-label\"></strong><button type=\"button\" class=\"leaf-icon\" data-action=\"next-week\" aria-label=\"Next week\">›</button><button type=\"button\" class=\"leaf-light\" data-action=\"this-week\">This week</button></div><form id=\"leaf-habit-form\" class=\"leaf-card leaf-inline\"><label class=\"leaf-grow\">New habit <input name=\"name\" maxlength=\"100\" required placeholder=\"Read a little, move, pray…\"></label><label>Days per week <input name=\"target\" type=\"number\" min=\"1\" max=\"7\" value=\"7\" required></label><button type=\"submit\">Add habit</button></form><div id=\"leaf-habit-list\"></div></section>\n      <section class=\"leaf-view\" data-panel=\"vision\" hidden><span class=\"leaf-kicker\">PICTURE THE POSSIBILITY</span><h3>My vision board.</h3><p class=\"leaf-muted\">A collage of the things you want to make room for in 2027.</p><form id=\"leaf-vision-form\" class=\"leaf-card leaf-form-grid\"><label>Photo (optional) <input name=\"image\" type=\"file\" accept=\"image/jpeg,image/png,image/webp\"></label><label class=\"leaf-grow\">Caption or vision <input name=\"caption\" maxlength=\"220\" placeholder=\"A beautiful reminder\"></label><button type=\"submit\">Pin to board</button></form><div id=\"leaf-vision-list\" class=\"leaf-vision-grid\"></div></section>\n      <section class=\"leaf-view\" data-panel=\"manifest\" hidden><span class=\"leaf-kicker\">WRITE IT WITH INTENTION</span><h3>Manifestations.</h3><p class=\"leaf-muted\">Write what you're hoping for, how you'll grow towards it, and what you're grateful for.</p><form id=\"leaf-manifest-form\" class=\"leaf-card leaf-stack\"><label>My intention <input name=\"title\" required maxlength=\"160\" placeholder=\"I am becoming…\"></label><label>One action I can take <textarea name=\"action\" maxlength=\"800\" rows=\"3\" placeholder=\"A real step I can take\"></textarea></label><label>Gratitude <textarea name=\"gratitude\" maxlength=\"800\" rows=\"3\" placeholder=\"What is already good in my life?\"></textarea></label><button type=\"submit\">Keep this intention</button></form><div id=\"leaf-manifest-list\" class=\"leaf-cardgrid\"></div></section>\n      <section class=\"leaf-view\" data-panel=\"journal\" hidden><span class=\"leaf-kicker\">A QUIET SPACE</span><h3>Dear diary.</h3><div class=\"leaf-datebar\"><button type=\"button\" data-action=\"journal-prev\" class=\"leaf-icon\" aria-label=\"Previous journal date\">‹</button><label>Entry date <input type=\"date\" id=\"leaf-journal-date\"></label><button type=\"button\" data-action=\"journal-next\" class=\"leaf-icon\" aria-label=\"Next journal date\">›</button><button type=\"button\" data-action=\"journal-today\" class=\"leaf-light\">Today</button></div><div class=\"leaf-card leaf-journal-paper\"><label>Title <input id=\"leaf-journal-title\" maxlength=\"140\" placeholder=\"A page in my story…\"></label><label>How I feel <select id=\"leaf-journal-mood\"><option value=\"\">Choose a mood</option><option>Peaceful</option><option>Hopeful</option><option>Happy</option><option>Grateful</option><option>Tired</option><option>Uncertain</option><option>Overwhelmed</option><option>Reflective</option></select></label><label>My thoughts <textarea id=\"leaf-journal-body\" rows=\"15\" maxlength=\"18000\" placeholder=\"This page is just for me.\"></textarea></label><p class=\"leaf-mini\" id=\"leaf-journal-preview\"></p></div></section>\n      <section class=\"leaf-view\" data-panel=\"folders\" hidden><span class=\"leaf-kicker\">LITTLE COLLECTIONS OF LIFE</span><h3>My life folders.</h3><p class=\"leaf-muted\">Give every part of your life its own space. Choose a print, a name, and keep your notes inside.</p><form id=\"leaf-folder-form\" class=\"leaf-card leaf-inline\"><label class=\"leaf-grow\">Folder name <input name=\"name\" required maxlength=\"50\" placeholder=\"Faith, friendships, money…\"></label><label>Print <select name=\"pattern\" class=\"leaf-pattern-options\"></select></label><button type=\"submit\">Create folder</button></form><div id=\"leaf-folder-shelf\" class=\"leaf-shelf\"></div><section id=\"leaf-folder-page\" class=\"leaf-card\" hidden><div class=\"leaf-titleline\"><button type=\"button\" class=\"leaf-light\" data-action=\"close-folder\">‹ All folders</button><button type=\"button\" data-action=\"remove-folder\" class=\"leaf-danger\">Delete folder</button></div><div class=\"leaf-inline\"><label class=\"leaf-grow\">Name <input id=\"leaf-folder-name\" maxlength=\"50\" required></label><label>Print <select id=\"leaf-folder-pattern\" class=\"leaf-pattern-options\"></select></label></div><label>Notes <textarea id=\"leaf-folder-notes\" rows=\"13\" maxlength=\"20000\" placeholder=\"Make this space yours…\"></textarea></label></section></section>\n      <footer class=\"leaf-footer\"><span id=\"leaf-save-status\" role=\"status\" aria-live=\"polite\">Ready.</span><button type=\"button\" class=\"leaf-light\" data-action=\"backup\">Download my backup</button><label class=\"leaf-light leaf-import\">Restore backup<input type=\"file\" accept=\"application/json,.json\" id=\"leaf-import\"></label><p>Saved on this browser for your Resident ID. Not shared with other residents or synced across devices. Keep a backup of anything important.</p></footer>\n    </main>\n  </div>\n</div>";
+const style=document.createElement('style');style.textContent="\n#new-leaf{--wine:#652e40;--deep:#462130;--ink:#452f35;--muted:#785b60;--paper:#fffaf0;--cream:#f4e8d9;--border:#e2cdbc;max-width:76rem;margin:1.2rem auto;padding:clamp(.8rem,3vw,2.25rem);color:var(--ink);background:linear-gradient(135deg,#f1e3d6,#fdf5e8 65%,#ecdbc9);border:1px solid var(--border);border-radius:1.1rem;font-family:Georgia,'Times New Roman',serif;box-sizing:border-box}\n#new-leaf *,#new-leaf *::before,#new-leaf *::after{box-sizing:border-box}\n#new-leaf [hidden]{display:none!important}\n#new-leaf h2,#new-leaf h3,#new-leaf h4,#new-leaf p{margin-top:0}\n#new-leaf h3{font:clamp(1.8rem,4.4vw,3rem)/1.12 Georgia,serif;color:var(--wine);margin:.3rem 0 .7rem;letter-spacing:-.04em}\n#new-leaf h4{font:600 1.16rem/1.25 Georgia,serif;margin:0 0 .75rem;color:var(--wine)}\n#new-leaf .leaf-cover{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:12rem;padding:clamp(1.3rem,4vw,3rem);border-radius:.85rem .85rem .18rem .18rem;background:radial-gradient(ellipse at top right,#ad6b79 0,transparent 45%),repeating-linear-gradient(90deg,#fff1 0 1px,transparent 1px 6px),linear-gradient(110deg,#552737,#71394b 70%,#512534);border:1px solid #4d2635;box-shadow:0 .35rem .65rem #67373d25;color:#fff4df;position:relative;overflow:hidden}\n#new-leaf .leaf-cover:after{content:\"\";position:absolute;inset:.55rem;pointer-events:none;border:1px solid #e8b7a582;border-radius:.55rem}\n#new-leaf .leaf-cover h2{font:italic clamp(2.7rem,7vw,5.7rem)/.96 Georgia,serif;letter-spacing:-.065em;color:#fff6e4;margin:.65rem 0 .9rem;text-shadow:0 2px 1px #37142270}\n#new-leaf .leaf-cover h2 span{color:#ecb8ab}\n#new-leaf .leaf-cover p{font-size:clamp(.9rem,2.1vw,1.2rem);margin:0;letter-spacing:.015em;color:#f9decd}\n#new-leaf .leaf-kicker,#new-leaf .leaf-page-number{font:600 .69rem/1.4 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}\n#new-leaf .leaf-cover-seal{width:clamp(4.8rem,10vw,7.6rem);aspect-ratio:1;border:1px solid #e6c6a7;border-radius:50%;display:grid;align-content:center;text-align:center;font-size:2.6rem;flex:none;line-height:1;color:#f2ccb4;box-shadow:inset 0 0 0 .3rem #fff2}\n#new-leaf .leaf-cover-seal small{font:700 .65rem/1.5 system-ui,sans-serif;letter-spacing:.2em}\n#new-leaf .leaf-gate{margin-top:1rem;padding:1.6rem;border-radius:.7rem;background:var(--paper);border:1px solid var(--border);text-align:center}\n#new-leaf .leaf-gate h3{font-size:1.8rem}\n#new-leaf .leaf-spread{display:grid;grid-template-columns:minmax(10rem,15rem) minmax(0,1fr);gap:1.1rem;margin-top:1.15rem;align-items:stretch}\n#new-leaf .leaf-side{background:#e9d5c5;border:1px solid #d7bfb0;border-radius:.35rem 1rem 1rem .35rem;padding:.9rem;box-shadow:3px 4px 0 #dcc5b5;min-width:0}\n#new-leaf .leaf-resident{background:#fff3e4;border:1px solid #d1b29e;border-radius:.3rem;margin-bottom:1rem;padding:1rem .65rem;text-align:center;overflow-wrap:anywhere}\n#new-leaf .leaf-resident strong{display:block;font:italic 1.3rem Georgia,serif;color:var(--wine);margin:.65rem 0}\n#new-leaf #leaf-side-date{display:block;font:600 .76rem system-ui,sans-serif;color:#6a4f53}\n#new-leaf .leaf-tabs{display:flex;flex-direction:column;gap:.38rem;margin:0}\n#new-leaf .leaf-tabs button{text-align:left;background:#f7eadb;color:var(--wine);border:1px solid #d7b7a8;font:600 .88rem system-ui,sans-serif;box-shadow:0 2px 0 #d5bbad;border-radius:.25rem .65rem .65rem .25rem;padding:.7rem .6rem;white-space:nowrap}\n#new-leaf .leaf-tabs button.active{background:var(--wine);color:#fff7e7;border-color:var(--wine);box-shadow:0 2px 0 #422433}\n#new-leaf .leaf-side-note{margin:2rem 0 .8rem;text-align:center;color:#78414d;font:1.05rem/1.5 Georgia,serif;border-top:1px solid #c6a697;padding-top:1rem}\n#new-leaf .leaf-main{min-width:0;background:var(--paper);border:1px solid #e4cebb;padding:clamp(.85rem,3vw,2rem);border-radius:.25rem .75rem .75rem .25rem;box-shadow:4px 5px 0 #e4d1ba,7px 8px 0 #ddc6ae}\n#new-leaf .leaf-paper-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;color:#97616b;padding-bottom:.75rem;border-bottom:1px solid #d9bcb0;margin-bottom:1.25rem}\n#new-leaf .leaf-muted,#new-leaf .leaf-mini{color:var(--muted);font:400 .85rem/1.5 system-ui,sans-serif;margin-bottom:.75rem}\n#new-leaf .leaf-view{min-width:0}\n#new-leaf .leaf-titleline{display:flex;align-items:center;justify-content:space-between;gap:.5rem}\n#new-leaf .leaf-titleline>*{margin:0}\n#new-leaf .leaf-datebar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.9rem 0 1.1rem}\n#new-leaf .leaf-daily-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.85rem}\n#new-leaf .leaf-card,#new-leaf .leaf-vision-card{background:#fffdf5;border:1px solid #dcc4b6;border-radius:.55rem;padding:1rem;box-shadow:0 3px 0 #f0ddcb;margin:.75rem 0;min-width:0;overflow-wrap:anywhere}\n#new-leaf .leaf-daily-grid .leaf-card{margin:0;min-width:0}\n#new-leaf .leaf-calendar{background:#faf0e2}\n#new-leaf .leaf-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.23rem;text-align:center;margin-top:.7rem}\n#new-leaf .leaf-calendar-days span{font:600 .65rem system-ui,sans-serif;color:#88616a;padding:.3rem 0}\n#new-leaf .leaf-calendar-days button{background:transparent;color:var(--wine);border:1px solid transparent;box-shadow:none;min-height:2rem;font:600 .8rem system-ui,sans-serif;border-radius:50%;padding:.15rem;position:relative}\n#new-leaf .leaf-calendar-days button.has-plan:after{content:\"\";width:4px;height:4px;background:#bc7a83;position:absolute;bottom:1px;left:50%;border-radius:50%}\n#new-leaf .leaf-calendar-days button.selected{background:var(--wine);color:#fff6ea;border-color:var(--wine)}\n#new-leaf .leaf-calendar-days button[aria-current=date]{box-shadow:inset 0 0 0 1px #b78087}\n#new-leaf .leaf-priorities label{display:flex;align-items:center;gap:.65rem;margin:.5rem 0;color:#8e5867;font:700 .9rem Georgia,serif}\n#new-leaf .leaf-priorities input{flex:1;min-width:0}\n#new-leaf .leaf-list{list-style:none;padding:0;margin:0 0 1rem}\n#new-leaf .leaf-list li{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid #eadacc}\n#new-leaf .leaf-list label{display:flex;align-items:center;gap:.6rem;min-width:0;margin:0;flex:1;overflow-wrap:anywhere}\n#new-leaf .leaf-list input:checked+span{text-decoration:line-through;color:#947d7b}\n#new-leaf .leaf-list .leaf-time{font:600 .7rem system-ui,sans-serif;color:#8b5864}\n#new-leaf button,#new-leaf .leaf-primary,#new-leaf .leaf-light{margin:0;border:1px solid var(--wine);border-radius:.28rem;background:var(--wine);color:#fff7e8;box-shadow:0 2px 0 #54273942;font:600 .83rem/1.2 system-ui,sans-serif;padding:.63rem .82rem;cursor:pointer;max-width:100%}\n#new-leaf .leaf-primary{display:inline-block;text-decoration:none}\n#new-leaf .leaf-light,#new-leaf .leaf-icon{background:var(--cream);color:var(--wine);border-color:#cfac9e;box-shadow:none}\n#new-leaf .leaf-icon{padding:.38rem .7rem;font:700 1.15rem Georgia,serif}\n#new-leaf .leaf-danger{background:transparent;border-color:#d5b3b1;color:#7d3944;box-shadow:none;font-size:.73rem;padding:.35rem .5rem}\n#new-leaf button:focus-visible,#new-leaf a:focus-visible,#new-leaf input:focus-visible,#new-leaf textarea:focus-visible,#new-leaf select:focus-visible{outline:2px solid #9f5368;outline-offset:2px}\n#new-leaf :is(input,textarea,select){border:1px solid #d9bbae;border-radius:.28rem;background:#fffdfa;color:var(--ink);padding:.68rem .55rem;font:400 .88rem/1.35 system-ui,sans-serif;min-width:0;max-width:100%;margin:0}\n#new-leaf :is(input[type=text],input:not([type]),textarea,select){width:100%}\n#new-leaf input[type=checkbox]{appearance:auto;accent-color:var(--wine);width:1.08rem;height:1.08rem;flex:none;padding:0;border:0}\n#new-leaf input[type=range]{accent-color:var(--wine);width:100%;padding:0;background:transparent;border:0}\n#new-leaf textarea{resize:vertical;min-height:4rem;line-height:1.7}\n#new-leaf label{display:grid;gap:.28rem;font:600 .76rem/1.3 system-ui,sans-serif;color:var(--wine);margin:0}\n#new-leaf .leaf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\n#new-leaf .leaf-inline,#new-leaf .leaf-form-grid{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem}\n#new-leaf .leaf-inline label,#new-leaf .leaf-form-grid label{flex:0 1 10rem;min-width:0}\n#new-leaf .leaf-inline .leaf-grow,#new-leaf .leaf-form-grid .leaf-grow{flex:1 1 12rem}\n#new-leaf .leaf-stack{display:grid;gap:.7rem}\n#new-leaf .leaf-stack button{justify-self:start}\n#new-leaf .leaf-cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}\n#new-leaf .leaf-cardgrid .leaf-card{margin:0;display:grid;gap:.7rem;align-content:start}\n#new-leaf .leaf-vision-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1rem;align-items:start}\n#new-leaf .leaf-vision-card{margin:0;padding:.65rem;position:relative;transform:rotate(-.7deg);background:#fffdf5}\n#new-leaf .leaf-vision-card:nth-child(even){transform:rotate(.8deg)}\n#new-leaf .leaf-vision-card:before{content:\"\";position:absolute;left:35%;top:-.45rem;width:30%;height:.9rem;background:#e0b8af99;transform:rotate(-4deg);pointer-events:none}\n#new-leaf .leaf-vision-card img{display:block;width:100%;height:10rem;object-fit:cover;border-radius:.25rem}\n#new-leaf .leaf-vision-card label{margin:.5rem 0}\n#new-leaf .leaf-journal-paper{background:repeating-linear-gradient(to bottom,#fffdf5 0 1.9rem,#e8d5c6 1.92rem 1.96rem);display:grid;gap:.9rem}\n#new-leaf .leaf-journal-paper textarea{font:1rem/1.9rem Georgia,serif;min-height:18rem;background:#fffdfaee}\n#new-leaf .leaf-habit-card{display:grid;gap:.5rem}\n#new-leaf .leaf-habit-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;text-align:center}\n#new-leaf .leaf-habit-grid button{padding:.35rem .1rem;background:#f5e7dc;color:var(--wine);border-color:#d5b5a8;box-shadow:none;font-size:.72rem;min-width:0;min-height:2.25rem}\n#new-leaf .leaf-habit-grid button.done{background:var(--wine);color:#fff7e8}\n#new-leaf .leaf-habit-grid small{display:block;font:400 .62rem system-ui,sans-serif;margin-top:.15rem}\n#new-leaf .leaf-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:1.2rem .8rem;margin:1.25rem 0}\n#new-leaf .leaf-folder{background:transparent!important;color:var(--wine)!important;border:0!important;box-shadow:none!important;display:grid;justify-items:center;gap:.5rem;padding:.4rem 0;min-width:0;overflow-wrap:anywhere;text-align:center}\n#new-leaf .leaf-folder-art{--edge:#a67866;--print:linear-gradient(120deg,#e2b9a2,#e9d4bb);position:relative;isolation:isolate;width:100%;max-width:10.5rem;aspect-ratio:1.54;margin-top:.7rem;display:block;filter:drop-shadow(0 .3rem .28rem #6b3f3830);transition:transform .18s ease}\n#new-leaf .leaf-folder-art:before{content:\"\";position:absolute;top:-.6rem;left:0;width:44%;height:.9rem;border-radius:.35rem .7rem 0 0;background:var(--edge);z-index:-1}\n#new-leaf .leaf-folder-art:after{content:\"\";position:absolute;inset:0;border-radius:.3rem .55rem .48rem .48rem;background:var(--print);border:1px solid var(--edge);box-shadow:inset 0 .17rem .25rem #fff7,inset 0 -.2rem .2rem #57362725}\n#new-leaf .leaf-folder:hover .leaf-folder-art{transform:translateY(-3px) rotate(-1.5deg)}\n#new-leaf [data-pattern=fawn]{--edge:#b37c50;--print:radial-gradient(ellipse at center,#fff2d2 0 23%,transparent 29%) 0 0/22px 17px,radial-gradient(ellipse at center,#fff2d2 0 19%,transparent 24%) 10px 8px/24px 20px,linear-gradient(130deg,#d19866,#b97746)}\n#new-leaf [data-pattern=leopard]{--edge:#794b38;--print:radial-gradient(ellipse at 50% 50%,#be8658 0 13%,#654036 17% 29%,transparent 32%) 0 0/23px 19px,radial-gradient(ellipse at 50% 50%,#c88b55 0 10%,#67443a 15% 26%,transparent 30%) 11px 9px/23px 19px,#d9aa79}\n#new-leaf [data-pattern=zebra]{--edge:#574142;--print:repeating-linear-gradient(116deg,#463035 0 4px,#fff2df 4px 12px,#463035 12px 14px,#fff2df 14px 23px)}\n#new-leaf [data-pattern=cow]{--edge:#654738;--print:radial-gradient(ellipse at 40% 55%,#62483d 0 28%,transparent 31%) 0 0/33px 28px,radial-gradient(ellipse at 40% 55%,#4b3631 0 22%,transparent 25%) 16px 15px/33px 28px,#f9eada}\n#new-leaf [data-pattern=tiger]{--edge:#875333;--print:repeating-linear-gradient(65deg,#58362e 0 4px,#bf8758 4px 13px,#d9a66c 13px 21px,#58362e 22px 26px,#d3a276 26px 35px)}\n#new-leaf [data-pattern=dalmatian]{--edge:#72555c;--print:radial-gradient(ellipse,#453036 0 19%,transparent 24%) 0 0/18px 21px,radial-gradient(ellipse,#684a50 0 14%,transparent 18%) 8px 11px/19px 23px,#f7dfd4}\n#new-leaf [data-pattern=burgundy]{--edge:#673344;--print:repeating-linear-gradient(90deg,#fff2 0 2px,transparent 2px 7px),linear-gradient(125deg,#7d4654,#a85f72)}\n#new-leaf [data-pattern=plaid]{--edge:#a47c75;--print:repeating-linear-gradient(90deg,#7e47572d 0 8px,transparent 8px 20px),repeating-linear-gradient(0deg,#a963703c 0 8px,transparent 8px 20px),#ecd1c2}\n#new-leaf .leaf-footer{border-top:1px solid #d9bcb0;padding-top:1rem;margin-top:1.65rem;display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}\n#new-leaf .leaf-footer #leaf-save-status{font:600 .77rem system-ui,sans-serif;color:#78515d;margin-right:auto}\n#new-leaf .leaf-footer p{font:.72rem/1.5 system-ui,sans-serif;color:#806368;width:100%;margin:.25rem 0 0}\n#new-leaf .leaf-import{display:inline-flex;position:relative;cursor:pointer;overflow:hidden}\n#new-leaf .leaf-import input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}\n#new-leaf .leaf-empty{padding:1rem;color:var(--muted);font:italic .95rem Georgia,serif}\n@media(max-width:850px){#new-leaf .leaf-spread{grid-template-columns:1fr}#new-leaf .leaf-side{padding:.7rem}#new-leaf .leaf-side-note{display:none}#new-leaf .leaf-tabs{display:flex;flex-direction:row;flex-wrap:wrap}#new-leaf .leaf-tabs button{font-size:.8rem;flex:1 1 auto}#new-leaf .leaf-resident{margin-bottom:.65rem;padding:.6rem}#new-leaf .leaf-resident strong{display:inline-block;margin:0 .35rem}}\n@media(max-width:520px){#new-leaf .leaf-cover{min-height:0}#new-leaf .leaf-cover-seal{width:3.5rem;font-size:1.6rem}#new-leaf .leaf-cover h2{font-size:2.7rem}#new-leaf .leaf-daily-grid,#new-leaf .leaf-cardgrid{grid-template-columns:1fr}#new-leaf .leaf-form-grid label,#new-leaf .leaf-inline label{flex:1 1 8rem}#new-leaf .leaf-calendar-days{gap:.06rem}#new-leaf .leaf-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}#new-leaf .leaf-paper-top{font-size:.6rem}#new-leaf .leaf-footer{align-items:flex-start}}\n@media(prefers-reduced-motion:reduce){#new-leaf .leaf-folder-art{transition:none}}\n";document.head.append(style);
 
-const style = document.createElement('style');
-style.textContent = `
-#new-leaf {--leaf-ink:#503344;--leaf-line:#dfc1c6;padding:clamp(.8rem,3vw,1.35rem);color:var(--leaf-ink);background:linear-gradient(150deg,#fff4f6,#faf0e3);border:1px solid var(--leaf-line);border-radius:.95rem;overflow:hidden}
-#new-leaf [hidden]{display:none!important}
-#new-leaf .new-leaf-heading{margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1px solid var(--leaf-line)}
-#new-leaf .new-leaf-heading h3{font-family:Fraunces,Georgia,serif;font-size:clamp(1.35rem,4vw,2rem);margin:.1rem 0}
-#new-leaf .new-leaf-heading h3 span{font:inherit;font-size:.58em;color:#8b5269;margin-left:.35rem}
-#new-leaf .new-leaf-heading p,#new-leaf .new-leaf-storage{margin:.3rem 0 0;font-size:.82rem}
-#new-leaf .new-leaf-folders{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.4rem,2vw,.85rem)}
-#new-leaf .new-leaf-folder{background:none;color:inherit;box-shadow:none;border:0;min-width:0;display:grid;justify-items:center;gap:.4rem;padding:.35rem;text-align:center;cursor:pointer;font:inherit;font-weight:700;font-size:.85rem;min-height:44px}
-#new-leaf .new-leaf-folder:focus-visible,#new-leaf .new-leaf-back:focus-visible{outline:2px solid #975a79;outline-offset:3px}
-#new-leaf .new-leaf-tab{position:relative;width:100%;max-width:10rem;aspect-ratio:1.62;display:block;margin-top:.6rem;isolation:isolate;transition:transform .18s ease}
-#new-leaf .new-leaf-tab::before{content:"";position:absolute;top:-.5rem;left:0;width:49%;height:.7rem;background:var(--folder-edge);border-radius:.32rem .6rem 0 0;z-index:-1}
-#new-leaf .new-leaf-tab::after{content:"";position:absolute;inset:0;border:1px solid var(--folder-edge);border-radius:.24rem .46rem .46rem .46rem;background:var(--folder-pattern);box-shadow:0 .2rem 0 var(--folder-edge),0 .4rem .55rem #6749562a,inset 0 1px 2px #ffffffb0}
-#new-leaf .new-leaf-folder:hover .new-leaf-tab{transform:translateY(-3px) rotate(-2deg)}
-#new-leaf [data-folder=today]{--folder-edge:#b77d9a;--folder-pattern:radial-gradient(ellipse at center,#a74d77 0 13%,transparent 15%) 0 0/13px 13px,radial-gradient(ellipse at center,#d186a9 0 23%,transparent 26%) 6px 6px/13px 13px,#f0bacb}
-#new-leaf [data-folder=money]{--folder-edge:#819572;--folder-pattern:repeating-linear-gradient(90deg,#8da38139 0 3px,transparent 3px 9px),repeating-linear-gradient(0deg,#6f8a681f 0 3px,transparent 3px 9px),#c7d4af}
-#new-leaf [data-folder=career]{--folder-edge:#78485f;--folder-pattern:repeating-linear-gradient(5deg,#a56984 0 1px,transparent 1px 12px),repeating-linear-gradient(91deg,#ad7286 0 1px,transparent 1px 16px),#885269}
-#new-leaf [data-folder=home]{--folder-edge:#b59773;--folder-pattern:radial-gradient(ellipse at center,#956d53 0 15%,transparent 17%) 0 0/12px 13px,radial-gradient(ellipse at center,#b68868 0 18%,transparent 20%) 6px 6px/12px 13px,#efd9b5}
-#new-leaf .new-leaf-page{background:#fffbf3;border:1px solid var(--leaf-line);border-radius:.6rem;padding:.75rem}
-#new-leaf .new-leaf-page h4{font-family:Fraunces,Georgia,serif;margin:.65rem 0}
-#new-leaf .new-leaf-page label{display:block;font-weight:600;font-size:.82rem;margin-bottom:.25rem}
-#new-leaf textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;min-height:8rem;border:1px solid #c7a8b6;border-radius:.4rem;background:#fffdf8;color:#503344;padding:.55rem;line-height:1.55}
-#new-leaf .new-leaf-status{min-height:1.25em;margin:.35rem 0 0;font-size:.8rem}
-#new-leaf .new-leaf-storage{margin-top:.85rem;color:#71485b}
-@media(max-width:520px){#new-leaf .new-leaf-folders{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){#new-leaf .new-leaf-tab{transition:none}}
-`;
-style.textContent += `
-#new-leaf {background:#f7f1e6;color:#392b29;max-width:72rem;margin-inline:auto;padding:clamp(1rem,4vw,3rem);border-color:#d8c9b4}
-#new-leaf .new-leaf-heading {background:#572b3a;color:#fff8ec;padding:clamp(1rem,4vw,2.5rem);border-radius:1rem 1rem .3rem .3rem;border-bottom:4px solid #a8ab79}
-#new-leaf .new-leaf-heading h2 {font:clamp(2rem,6vw,4rem)/1.1 Georgia,serif;margin:0;color:inherit}
-#new-leaf .leaf-dashboard {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.4rem;align-items:start}
-#new-leaf .leaf-today {background:#e5e8d7;border-left:4px solid #79825e;padding:1rem;border-radius:.4rem;box-shadow:0 6px 16px #392b2915}
-#new-leaf .leaf-today h3,#new-leaf .leaf-work>h3 {font:1.35rem Georgia,serif;margin:0 0 .9rem}
-#new-leaf .leaf-today ul {padding:0;list-style:none}
-#new-leaf .leaf-today li {border-bottom:1px solid #bfc4af;padding:.5rem 0;overflow-wrap:anywhere}
-#new-leaf .leaf-today input[type=checkbox] {width:auto;margin-right:.5rem}
-#new-leaf .leaf-today form div {display:flex;gap:.35rem}
-#new-leaf #leaf-task {min-width:0;width:100%}
-#new-leaf .leaf-task-status:empty {display:none}
-#new-leaf .new-leaf-folder {--folder-edge:#89765d;--folder-pattern:repeating-linear-gradient(135deg,#ffffff32 0 2px,transparent 2px 10px),#dac7ab}
-#new-leaf [data-folder=study] {--folder-edge:#637764;--folder-pattern:repeating-linear-gradient(130deg,#afc4a5 0 2px,transparent 2px 10px),#91a88a}
-#new-leaf [data-folder=goals] {--folder-edge:#87652f;--folder-pattern:radial-gradient(circle,#fff1b6 1px,transparent 2px) 0 0/9px 9px,#cfad61}
-#new-leaf [data-folder=wellness] {--folder-edge:#706487;--folder-pattern:repeating-linear-gradient(90deg,#fff4 0 2px,transparent 2px 8px),#baa8cc}
-#new-leaf [data-folder=travel] {--folder-edge:#49697a;--folder-pattern:repeating-linear-gradient(-35deg,#fff4 0 2px,transparent 2px 10px),#8cb3be}
-@media(max-width:760px){#new-leaf .leaf-dashboard{grid-template-columns:1fr}}
-`;
-document.head.append(style);
-
-const folders = new Map([['today','Today'],['money','Money'],['career','Career'],['home','Home & Chores'],['study','Studies'],['goals','Goals'],['wellness','Wellness'],['travel','Travel']]);
-const shelf = section.querySelector('.new-leaf-folders');
-const page = section.querySelector('.new-leaf-page');
-const notes = section.querySelector('textarea');
-const status = section.querySelector('.new-leaf-status');
-let activeFolder = '';
-let activeResident = '';
-const drafts = new Map();
-
+const $=selector=>section.querySelector(selector);
+const $$=selector=>[...section.querySelectorAll(selector)];
+const el=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n};
+const pastYear='fawn-new-leaf-2027:';
+const keyFor=id=>pastYear+id+':life-v2';
+const legacyKey=(id,k)=>pastYear+id+':'+k;
+const patterns=[['fawn','Fawn spots'],['leopard','Leopard'],['zebra','Zebra'],['cow','Cow print'],['tiger','Tiger stripes'],['dalmatian','Dalmatian'],['burgundy','Burgundy linen'],['plaid','Rose plaid']];
+const defaultFolders=[['today','Today','fawn'],['money','Money','leopard'],['career','Career','burgundy'],['home','Home & Chores','cow'],['study','Studies','zebra'],['goals','Goals','tiger'],['wellness','Wellness','dalmatian'],['travel','Travel','plaid']];
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const dateToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Barbados',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const makeDate=s=>new Date(s+'T12:00:00Z');
+const iso=d=>d.toISOString().slice(0,10);
+const offset=(s,n)=>{const d=makeDate(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+const fmt=(s,opts)=>new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...opts}).format(makeDate(s));
+const dayKey=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&Number.isFinite(makeDate(s).getTime());
+const beginning=s=>offset(s,-((makeDate(s).getUTCDay()+6)%7));
+const fresh=()=>({version:2,days:{},goals:[],habits:[],vision:[],manifest:[],journal:{},folders:defaultFolders.map(([id,name,pattern])=>({id,name,pattern,notes:''}))});
+const stateArrays=['goals','habits','vision','manifest','folders'];
+let data=null,activeResident='',dailyDate=dateToday(),journalDate=dailyDate,weekStart=beginning(dailyDate),calendarMonth=dailyDate.slice(0,7),activeFolder='',currentView='daily';
+let loadFailed=false;
 function residentId(){
   const id=residentNumber.textContent.trim();
-  return !extras.hidden && /^PCW-[0-9]+$/.test(id) ? id : '';
+  return !extras.hidden&&!privateSpace.hidden&&!residentCard.hidden&&/^PCW-[0-9]+$/.test(id)?id:'';
 }
-function storageKey(id,key){return 'fawn-new-leaf-2027:'+id+':'+key;}
-for(const [key,label] of folders){
-  const button=document.createElement('button');
-  button.type='button';
-  button.className='new-leaf-folder';
-  button.dataset.folder=key;
-  const tab=document.createElement('span');
-  tab.className='new-leaf-tab';
-  tab.setAttribute('aria-hidden','true');
-  button.append(tab,document.createTextNode(label));
-  button.addEventListener('click',()=>openFolder(key));
-  shelf.append(button);
-}
-function openFolder(key){
-  activeResident=residentId();
-  if(!activeResident)return;
-  activeFolder=key;
-  const id=storageKey(activeResident,key);
-  let value=drafts.get(id);
-  let unavailable=false;
-  if(value===undefined){
-    try{value=localStorage.getItem(id);}
-    catch{unavailable=true;}
+function active(){return !!data&&!!activeResident&&residentId()===activeResident;}
+function status(message){$('#leaf-save-status').textContent=message;}
+function safeRead(key){return localStorage.getItem(key);}
+function isObject(x){return x&&typeof x==='object'&&!Array.isArray(x);}
+function textStr(x,n=20000){return typeof x==='string'?x.slice(0,n):'';}
+function validMedia(x){return typeof x==='string'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(x)&&x.length<400000;}
+function sanitize(raw){
+  if(!isObject(raw)||raw.version!==2)throw new Error('This is not a valid New Leaf backup.');
+  function items(k,limit,clean){if(!Array.isArray(raw[k]))throw new Error('Missing '+k);return raw[k].slice(0,limit).filter(isObject).map(clean);}
+  const d=fresh();
+  if(!isObject(raw.days)||!isObject(raw.journal))throw new Error('Missing planner pages.');
+  for(const [date,v] of Object.entries(raw.days).slice(0,5000)){
+    if(!dayKey(date)||!isObject(v))continue;
+    d.days[date]={priorities:Array.from({length:3},(_,i)=>textStr(v.priorities?.[i],180)),notes:textStr(v.notes,12000),tasks:Array.isArray(v.tasks)?v.tasks.filter(isObject).slice(0,500).map(t=>({id:textStr(t.id,100)||uid(),text:textStr(t.text,160),time:/^\d{2}:\d{2}$/.test(t.time)?t.time:'',done:!!t.done})):[]};
   }
-  notes.value=value??'';
-  page.querySelector('h4').textContent=folders.get(key);
-  status.textContent=unavailable?'This browser is blocking local saves.':'';
-  shelf.hidden=true;
-  page.hidden=false;
-  notes.focus();
+  for(const [date,v] of Object.entries(raw.journal).slice(0,5000))if(dayKey(date)&&isObject(v))d.journal[date]={title:textStr(v.title,140),mood:textStr(v.mood,40),body:textStr(v.body,18000)};
+  d.goals=items('goals',250,v=>({id:textStr(v.id,100)||uid(),title:textStr(v.title,160),area:textStr(v.area,50),due:dayKey(v.due)?v.due:'',progress:Math.min(100,Math.max(0,Number(v.progress)||0)),step:textStr(v.step,1200)}));
+  d.habits=items('habits',100,v=>({id:textStr(v.id,100)||uid(),name:textStr(v.name,100),target:Math.max(1,Math.min(7,Number(v.target)||7)),days:Object.fromEntries(Object.entries(isObject(v.days)?v.days:{}).filter(([k,val])=>dayKey(k)&&val===true).slice(0,5000))}));
+  d.vision=items('vision',20,v=>({id:textStr(v.id,100)||uid(),caption:textStr(v.caption,220),image:validMedia(v.image)?v.image:''})).filter(v=>v.caption||v.image);
+  d.manifest=items('manifest',300,v=>({id:textStr(v.id,100)||uid(),title:textStr(v.title,160),action:textStr(v.action,800),gratitude:textStr(v.gratitude,800),date:dayKey(v.date)?v.date:dateToday()}));
+  d.folders=items('folders',100,v=>({id:textStr(v.id,100)||uid(),name:textStr(v.name,50)||'Untitled folder',pattern:patterns.some(p=>p[0]===v.pattern)?v.pattern:'fawn',notes:textStr(v.notes,20000)}));
+  return d;
 }
-function closeFolder(restoreFocus){
-  const previous=activeFolder;
-  activeFolder='';
-  page.hidden=true;
-  notes.value='';
-  status.textContent='';
-  shelf.hidden=false;
-  if(restoreFocus && previous)shelf.querySelector('[data-folder="'+previous+'"]')?.focus();
+function save(){
+  if(!active())return false;
+  if(loadFailed){status('Storage could not be read. Download a backup before changing saved data.');return false;}
+  try{localStorage.setItem(keyFor(activeResident),JSON.stringify(data));status('Saved to this browser ✓');return true}
+  catch{status('Not saved: browser storage is unavailable or full. Download a backup.');return false}
 }
-notes.addEventListener('input',()=>{
-  const id=residentId();
-  if(!id||id!==activeResident||!activeFolder)return;
-  const key=storageKey(id,activeFolder);
-  drafts.set(key,notes.value);
+function load(id){
+  loadFailed=false;let out=fresh();
   try{
-    localStorage.setItem(key,notes.value);
-    status.textContent='Saved';
-  }catch{
-    status.textContent='Unable to save in this browser.';
+    const raw=safeRead(keyFor(id));
+    if(raw!==null){out=sanitize(JSON.parse(raw));}
+    else{
+      // Preserve the existing planner’s notes and each date’s original checklist.
+      for(const f of out.folders)f.notes=safeRead(legacyKey(id,f.id))||'';
+      const prefix=legacyKey(id,'checklist-');
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);if(!k?.startsWith(prefix))continue;
+        const date=k.slice(prefix.length);if(!dayKey(date))continue;
+        let old;try{old=JSON.parse(safeRead(k)||'[]')}catch{continue}
+        if(Array.isArray(old))out.days[date]={priorities:['','',''],notes:'',tasks:old.filter(isObject).map(t=>({id:uid(),text:textStr(t.text,160),time:'',done:!!t.done}))};
+      }
+    }
+  }catch{loadFailed=true;status('Could not open saved data in this browser. Nothing has been overwritten.');}
+  return out;
+}
+function day(date=dailyDate){return data.days[date]||(data.days[date]={priorities:['','',''],notes:'',tasks:[]});}
+function journal(date=journalDate){return data.journal[date]||(data.journal[date]={title:'',mood:'',body:''});}
+function button(text,cls,cb,title){const b=el('button',cls,text);b.type='button';if(title)b.setAttribute('aria-label',title);b.addEventListener('click',()=>{if(active())cb()});return b;}
+function field(label,value,change,options={}){
+  const l=el('label','',label);const control=el(options.rows?'textarea':'input');
+  if(options.rows)control.rows=options.rows;else control.type=options.type||'text';
+  if(options.max)control.maxLength=options.max;if(options.min!==undefined)control.min=options.min;if(options.high!==undefined)control.max=options.high;
+  control.value=value??'';if(options.placeholder)control.placeholder=options.placeholder;
+  control.addEventListener('input',()=>{if(active()){change(control.value,control);save()}});
+  l.append(control);return l;
+}
+function removeItem(arr,id,render,label){
+  if(!active())return;
+  if(!window.confirm('Remove '+label+' from your planner?'))return;
+  data[arr]=data[arr].filter(v=>v.id!==id);save();render();
+}
+function empty(node,message){node.replaceChildren();node.append(el('p','leaf-empty',message));}
+function renderDaily(){
+  if(!active())return;
+  const d=day();
+  $('#leaf-date').value=dailyDate;$$('[data-priority]').forEach((x,i)=>x.value=d.priorities[i]||'');
+  $('#leaf-daily-notes').value=d.notes;
+  const list=$('#leaf-task-list');list.replaceChildren();
+  if(!d.tasks.length)list.append(el('li','leaf-muted','A fresh page. Add your first task.'));
+  for(const t of [...d.tasks].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'))){
+    const li=el('li');const l=el('label');const check=el('input');check.type='checkbox';check.checked=t.done;
+    const span=el('span','',t.text);check.addEventListener('change',()=>{if(active()){t.done=check.checked;save();renderCalendar()}});
+    l.append(check,span);li.append(l);if(t.time)li.append(el('span','leaf-time',t.time));
+    li.append(button('×','leaf-danger',()=>{d.tasks=d.tasks.filter(x=>x.id!==t.id);save();renderDaily()},'Remove '+t.text));list.append(li);
   }
-});
-page.querySelector('.new-leaf-back').addEventListener('click',()=>closeFolder(true));
+  renderCalendar();
+}
+function renderCalendar(){
+  const list=$('.leaf-calendar-days');list.replaceChildren();
+  const first=calendarMonth+'-01',monthDate=makeDate(first);
+  $('#leaf-calendar-title').textContent=fmt(first,{month:'long',year:'numeric'});
+  for(const name of ['M','T','W','T','F','S','S'])list.append(el('span','',name));
+  const padding=(monthDate.getUTCDay()+6)%7;
+  for(let i=0;i<padding;i++)list.append(el('span'));
+  const last=new Date(Date.UTC(monthDate.getUTCFullYear(),monthDate.getUTCMonth()+1,0)).getUTCDate();
+  for(let i=1;i<=last;i++){
+    const date=calendarMonth+'-'+String(i).padStart(2,'0'),p=data.days[date];
+    const b=button(String(i),'',()=>setDay(date),fmt(date,{dateStyle:'long'}));if(date===dailyDate)b.classList.add('selected');b.setAttribute('aria-pressed',String(date===dailyDate));
+    if(date===dateToday())b.setAttribute('aria-current','date');
+    if(p&&(p.tasks.length||p.priorities.some(Boolean)||p.notes))b.classList.add('has-plan');list.append(b);
+  }
+  const t=day().tasks,done=t.filter(x=>x.done).length;
+  $('#leaf-day-progress').textContent=fmt(dailyDate,{weekday:'long',day:'numeric',month:'short'})+' · '+done+' of '+t.length+' tasks completed';
+}
+function setDay(s){if(!active()||!dayKey(s))return;dailyDate=s;calendarMonth=s.slice(0,7);renderDaily()}
+function monthStep(n){const d=makeDate(calendarMonth+'-01');d.setUTCMonth(d.getUTCMonth()+n);calendarMonth=iso(d).slice(0,7);renderCalendar()}
+function renderGoals(){
+ const node=$('#leaf-goal-list');node.replaceChildren();
+ if(!data.goals.length){empty(node,'Make room for the first of your dreams.');return;}
+ for(const g of data.goals){
+   const card=el('article','leaf-card');card.append(field('My goal',g.title,v=>g.title=v,{max:160}),field('Life area',g.area,v=>g.area=v,{max:50}),field('Target date',g.due,v=>g.due=v,{type:'date'}),field('Next step / milestones',g.step,v=>g.step=v,{rows:3,max:1200}));
+   const p=el('span','leaf-mini',g.progress+'% complete');const range=field('Progress',g.progress,v=>{g.progress=Number(v);p.textContent=g.progress+'% complete'},{type:'range',min:0,high:100});
+   card.append(range,p,button(g.progress===100?'Reset progress':'Mark complete','leaf-light',()=>{g.progress=g.progress===100?0:100;save();renderGoals()}),button('Remove goal','leaf-danger',()=>removeItem('goals',g.id,renderGoals,'this goal')));
+   node.append(card);
+ }
+}
+function renderHabits(){
+ const node=$('#leaf-habit-list');node.replaceChildren();$('#leaf-week-label').textContent=fmt(weekStart,{day:'numeric',month:'short'})+' – '+fmt(offset(weekStart,6),{day:'numeric',month:'short',year:'numeric'});
+ if(!data.habits.length){empty(node,'One tiny daily ritual is enough to begin.');return;}
+ for(const h of data.habits){
+   const card=el('article','leaf-card leaf-habit-card');const top=el('div','leaf-inline');
+   top.append(field('Habit name',h.name,v=>h.name=v,{max:100}),field('Days per week',h.target,v=>{h.target=Math.max(1,Math.min(7,Number(v)||1));},{type:'number',min:1,high:7}));card.append(top);
+   const grid=el('div','leaf-habit-grid');let done=0;const prog=el('p','leaf-mini');
+   for(let i=0;i<7;i++){
+     const date=offset(weekStart,i);if(h.days[date])done++;
+     const b=button(fmt(date,{weekday:'short'}),'',()=>{if(h.days[date])delete h.days[date];else h.days[date]=true;save();renderHabits()},h.name+' on '+date);const num=el('small','',fmt(date,{day:'numeric'}));b.append(num);if(h.days[date])b.classList.add('done');b.setAttribute('aria-pressed',String(!!h.days[date]));grid.append(b);
+   }
+   prog.textContent=done+' days this week · goal '+h.target;card.append(grid,prog,button('Remove habit','leaf-danger',()=>removeItem('habits',h.id,renderHabits,'this habit')));node.append(card);
+ }
+}
+async function shrinkImage(file){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>12*1024*1024)throw new Error('Choose a JPEG, PNG or WebP image under 12 MB.');
+  const img=await createImageBitmap(file);
+  try {const ratio=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);let image=c.toDataURL('image/webp',.78);
+    if(!validMedia(image))image=c.toDataURL('image/jpeg',.55);if(!validMedia(image))throw new Error('That photo is too large. Try a smaller image.');return image;
+  }finally{img.close();}
+}
+function renderVision(){
+ const node=$('#leaf-vision-list');node.replaceChildren();
+ if(!data.vision.length){empty(node,'Your board is waiting for its first little inspiration.');return;}
+ for(const v of data.vision){
+   const card=el('article','leaf-vision-card');if(validMedia(v.image)){const img=el('img');img.src=v.image;img.alt=v.caption||'Vision board photograph';img.loading='lazy';card.append(img)}
+   card.append(field('Caption',v.caption,(x)=>{v.caption=x;const img=card.querySelector('img');if(img)img.alt=x||'Vision board photograph'},{max:220}),button('Unpin','leaf-danger',()=>removeItem('vision',v.id,renderVision,'this vision card')));node.append(card);
+ }
+}
+function renderManifest(){
+ const node=$('#leaf-manifest-list');node.replaceChildren();
+ if(!data.manifest.length){empty(node,'Put your first intention into words.');return;}
+ for(const m of data.manifest){const card=el('article','leaf-card');card.append(el('p','leaf-mini',fmt(m.date,{day:'numeric',month:'long',year:'numeric'})),field('Intention',m.title,v=>m.title=v,{max:160}),field('My next action',m.action,v=>m.action=v,{rows:3,max:800}),field('Gratitude',m.gratitude,v=>m.gratitude=v,{rows:3,max:800}),button('Remove intention','leaf-danger',()=>removeItem('manifest',m.id,renderManifest,'this intention')));node.append(card);}
+}
+function renderJournal(){
+ if(!active())return;const j=journal();$('#leaf-journal-date').value=journalDate;$('#leaf-journal-title').value=j.title;$('#leaf-journal-mood').value=j.mood;$('#leaf-journal-body').value=j.body;renderJournalSummary();
+}
+function renderJournalSummary(){const count=Object.values(data.journal).filter(v=>v.title||v.body||v.mood).length;$('#leaf-journal-preview').textContent=count+' journal '+(count===1?'page':'pages')+' kept in this little book.';}
+function setJournal(s){if(!active()||!dayKey(s))return;journalDate=s;renderJournal()}
+function renderFolders(){
+ const shelf=$('#leaf-folder-shelf');shelf.replaceChildren();const form=$('#leaf-folder-form');const page=$('#leaf-folder-page');
+ const f=data.folders.find(x=>x.id===activeFolder);
+ if(f){shelf.hidden=true;form.hidden=true;page.hidden=false;$('#leaf-folder-name').value=f.name;$('#leaf-folder-pattern').value=f.pattern;$('#leaf-folder-notes').value=f.notes;return;}
+ activeFolder='';shelf.hidden=false;form.hidden=false;page.hidden=true;
+ if(!data.folders.length){empty(shelf,'Start with a fresh folder.');return;}
+ for(const folder of data.folders){const b=button('','leaf-folder',()=>{activeFolder=folder.id;renderFolders()});const print=el('span','leaf-folder-art');print.dataset.pattern=folder.pattern;print.setAttribute('aria-hidden','true');b.append(print,el('span','',folder.name));shelf.append(b);}
+}
+function showView(view){
+ if(!active())return;
+ currentView=view;
+ $$('[data-view]').forEach(x=>{const yes=x.dataset.view===view;x.classList.toggle('active',yes);x.setAttribute('aria-pressed',String(yes))});
+ $$('[data-panel]').forEach(x=>x.hidden=x.dataset.panel!==view);
+ const renderers={daily:renderDaily,goals:renderGoals,habits:renderHabits,vision:renderVision,manifest:renderManifest,journal:renderJournal,folders:renderFolders};
+ renderers[view]?.();
+}
+function clearPrivate(){
+ data=null;activeResident='';activeFolder='';loadFailed=false;
+ $('.leaf-dashboard').hidden=true;$('.leaf-gate').hidden=false;$('#leaf-owner').textContent='';status('Ready.');
+ // Remove every previous resident's dynamic notes and image URLs from the document on sign-out or account switch.
+ for(const id of ['leaf-goal-list','leaf-habit-list','leaf-vision-list','leaf-manifest-list','leaf-folder-shelf','leaf-task-list'])$('#'+id).replaceChildren();
+ for(const n of $$('.leaf-dashboard input,.leaf-dashboard textarea'))if(n.type!=='checkbox')n.value='';
+ $$('.leaf-dashboard form').forEach(x=>x.reset());
+ $('#leaf-journal-mood').value='';$('#leaf-journal-preview').textContent='';$('#leaf-day-progress').textContent='';
+}
 function syncResident(){
-  const id=residentId();
-  section.querySelector(".leaf-dashboard").hidden = !id;
-  section.querySelector(".leaf-gate").hidden = Boolean(id);
-  if(id!==activeResident){
-    drafts.clear();
-    activeResident=id;
-    closeFolder(false);
-    loadTasks(id);
-  }
+ const id=residentId();
+ if(!id){if(activeResident||data)clearPrivate();return;}
+ if(id!==activeResident||!data){
+   clearPrivate();activeResident=id;data=load(id);dailyDate=dateToday();journalDate=dailyDate;weekStart=beginning(dailyDate);calendarMonth=dailyDate.slice(0,7);activeFolder='';
+   $('#leaf-owner').textContent=document.getElementById('resident-name').textContent.trim()||'A woodland resident';
+   $('#leaf-side-date').textContent=fmt(dailyDate,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+   $('.leaf-gate').hidden=true;$('.leaf-dashboard').hidden=false;if(!loadFailed)status('Your personal planner is ready.');showView('daily');
+ }else $('#leaf-owner').textContent=document.getElementById('resident-name').textContent.trim()||'A woodland resident';
 }
-new MutationObserver(syncResident).observe(extras,{attributes:true,attributeFilter:['hidden']});
-new MutationObserver(syncResident).observe(residentNumber,{childList:true,characterData:true,subtree:true});
-
-const taskList=section.querySelector('.leaf-today ul');
-const taskForm=section.querySelector('.leaf-today form');
-const taskStatus=section.querySelector('.leaf-task-status');
-const taskDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Barbados',dateStyle:'short'}).format(new Date());
-let tasks=[];
-function loadTasks(id){
-  tasks=[];
-  taskForm.reset();
-  taskStatus.textContent='';
-  if(id){
-    try {
-      const stored=JSON.parse(localStorage.getItem(storageKey(id,'checklist-'+taskDate)));
-      if(Array.isArray(stored)) tasks=stored;
-    } catch { taskStatus.textContent='Could not load saved tasks.'; }
-  }
-  renderTasks();
-}
-function renderTasks(){
-  taskList.replaceChildren();
-  if(!tasks.length){
-    const empty=document.createElement('li');
-    empty.textContent='Nothing on the list yet.';
-    taskList.append(empty);
-  }
-  for(const task of tasks){
-    const item=document.createElement('li');
-    const label=document.createElement('label');
-    const check=document.createElement('input');
-    check.type='checkbox';
-    check.checked=task.done;
-    check.addEventListener('change',()=>{
-      if(!activeResident||residentId()!==activeResident) return;
-      task.done=check.checked;
-      saveTasks();
-    });
-    label.append(check,document.createTextNode(task.text));
-    item.append(label);
-    taskList.append(item);
-  }
-}
-function saveTasks(){
-  try {
-    localStorage.setItem(storageKey(activeResident,'checklist-'+taskDate),JSON.stringify(tasks));
-    taskStatus.textContent='';
-  } catch { taskStatus.textContent='Could not save tasks in this browser.'; }
-}
-taskForm.addEventListener('submit',event=>{
-  event.preventDefault();
-  if(!activeResident||residentId()!==activeResident) return;
-  const text=taskForm.querySelector('input').value.trim();
-  if(!text) return;
-  tasks.push({text,done:false});
-  saveTasks();
-  taskForm.reset();
-  renderTasks();
+function bind(selector,event,fn){$(selector).addEventListener(event,e=>{if(active())fn(e)})}
+function form(selector,fn){$(selector).addEventListener('submit',async e=>{e.preventDefault();if(!active())return;const target=e.currentTarget;const ok=await fn(new FormData(target),target);if(ok!==false&&active())target.reset()})}
+$$('[data-view]').forEach(x=>x.addEventListener('click',()=>showView(x.dataset.view)));
+for(const select of $$('.leaf-pattern-options'))for(const [value,label] of patterns){const o=el('option','',label);o.value=value;select.append(o)}
+const handlers={
+ 'today':()=>setDay(dateToday()),'prev-day':()=>setDay(offset(dailyDate,-1)),'next-day':()=>setDay(offset(dailyDate,1)),'prev-month':()=>monthStep(-1),'next-month':()=>monthStep(1),
+ 'prev-week':()=>{weekStart=offset(weekStart,-7);renderHabits()},'next-week':()=>{weekStart=offset(weekStart,7);renderHabits()},'this-week':()=>{weekStart=beginning(dateToday());renderHabits()},
+ 'journal-prev':()=>setJournal(offset(journalDate,-1)),'journal-next':()=>setJournal(offset(journalDate,1)),'journal-today':()=>setJournal(dateToday()),
+ 'close-folder':()=>{activeFolder='';renderFolders()},
+ 'remove-folder':()=>{const f=data.folders.find(x=>x.id===activeFolder);if(f&&window.confirm('Delete "'+f.name+'" and its notes from this planner?')){data.folders=data.folders.filter(x=>x!==f);activeFolder='';save();renderFolders();}},
+ 'backup':()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=el('a');a.download='my-new-leaf-2027-'+dateToday()+'.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Backup downloaded. Store it privately.')}
+};
+$$('[data-action]').forEach(x=>x.addEventListener('click',()=>{if(active())handlers[x.dataset.action]?.()}));
+bind('#leaf-date','change',e=>setDay(e.target.value));
+$$('[data-priority]').forEach(x=>x.addEventListener('input',()=>{if(active()){day().priorities[Number(x.dataset.priority)]=x.value;save();renderCalendar()}}));
+bind('#leaf-daily-notes','input',e=>{day().notes=e.target.value;save();renderCalendar()});
+form('#leaf-task-form',f=>{const text=String(f.get('task')).trim();if(!text)return false;day().tasks.push({id:uid(),text,time:String(f.get('time')||''),done:false});save();renderDaily()});
+form('#leaf-goal-form',f=>{if(data.goals.length>=250){status('Goal limit reached.');return false}const title=String(f.get('title')).trim();if(!title)return false;data.goals.push({id:uid(),title,area:String(f.get('area')).trim(),due:String(f.get('due')||''),progress:0,step:''});save();renderGoals()});
+form('#leaf-habit-form',f=>{if(data.habits.length>=100){status('Habit limit reached.');return false}const name=String(f.get('name')).trim();if(!name)return false;data.habits.push({id:uid(),name,target:Math.max(1,Math.min(7,Number(f.get('target'))||7)),days:{}});save();renderHabits()});
+form('#leaf-vision-form',async(f,target)=>{
+ const id=activeResident,caption=String(f.get('caption')||'').trim(),file=f.get('image');
+ if(data.vision.length>=20){status('Your board holds up to 20 cards. Unpin one to make space.');return false}
+ if(!caption&&!file?.size){status('Add a photo or a caption first.');return false}
+ const submit=target.querySelector('button[type=submit]');submit.disabled=true;
+ try{const image=file?.size?await shrinkImage(file):'';if(!active()||id!==activeResident)return false;data.vision.push({id:uid(),caption,image});save();renderVision();}
+ catch(e){if(active()&&id===activeResident)status(e.message||'Could not add the photo.');return false}
+ finally{submit.disabled=false}
 });
+form('#leaf-manifest-form',f=>{if(data.manifest.length>=300){status('Intention limit reached.');return false}const title=String(f.get('title')).trim();if(!title)return false;data.manifest.unshift({id:uid(),title,action:String(f.get('action')).trim(),gratitude:String(f.get('gratitude')).trim(),date:dateToday()});save();renderManifest()});
+bind('#leaf-journal-date','change',e=>setJournal(e.target.value));
+for(const [selector,k] of [['#leaf-journal-title','title'],['#leaf-journal-mood','mood'],['#leaf-journal-body','body']])bind(selector,selector.endsWith('mood')?'change':'input',e=>{journal()[k]=e.target.value;save();renderJournalSummary()});
+form('#leaf-folder-form',f=>{if(data.folders.length>=100){status('Folder limit reached.');return false}const name=String(f.get('name')).trim();if(!name)return false;data.folders.push({id:uid(),name,pattern:String(f.get('pattern')),notes:''});save();renderFolders()});
+for(const [selector,k] of [['#leaf-folder-name','name'],['#leaf-folder-pattern','pattern'],['#leaf-folder-notes','notes']])bind(selector,k==='pattern'?'change':'input',e=>{const f=data.folders.find(x=>x.id===activeFolder);if(f){f[k]=k==='name'?e.target.value||'Untitled folder':e.target.value;save()}});
+bind('#leaf-import','change',async e=>{
+ const file=e.target.files?.[0],id=activeResident;e.target.value='';if(!file)return;
+ try{if(file.size>7*1024*1024)throw new Error('Backup is too large.');const next=sanitize(JSON.parse(await file.text()));if(!active()||activeResident!==id)return;if(!window.confirm('Replace the current planner with this backup? Download your current backup first if you want to keep it.'))return;
+   const previous=data,wasFailed=loadFailed;data=next;loadFailed=false;if(!save()){data=previous;loadFailed=wasFailed;return}activeFolder='';showView(currentView);status('Backup restored ✓');
+ }catch(error){if(active()&&activeResident===id)status(error.message||'This backup could not be restored.')}
+});
+// The auth module resets the resident card during each session change. Observe both
+// session and card gates so a previously signed-in resident's data never remains displayed.
+window.addEventListener('woodland-fitting-account',clearPrivate);
+for(const node of [extras,privateSpace,residentCard])new MutationObserver(syncResident).observe(node,{attributes:true,attributeFilter:['hidden']});
+for(const node of [residentNumber,document.getElementById('resident-name')])new MutationObserver(syncResident).observe(node,{childList:true,characterData:true,subtree:true});
 syncResident();
 
 }
