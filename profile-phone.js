@@ -760,3 +760,5 @@ galleryBack.addEventListener('click', () => showGalleryAlbums(lastAlbumButton));
 
 
 
+
+import('./new-leaf.js').catch(error=>console.error('New Leaf could not load',error));
