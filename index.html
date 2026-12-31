@@ -490,7 +490,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <section id="home" class="scrapbook" aria-labelledby="welcome">
   <div class="scrapbook-banner">
     <img src="decor/bow.webp" width="288" height="285" alt="">
-    <div><h1 id="welcome">Fawn Notes</h1><p>Little things worth keeping.</p></div>
+    <div><h1 id="welcome">Fawn Notes</h1><p>Little things worth keeping.</p><p id="new-year-greeting" hidden>🦌 Happy New Year from Fawn and the Woods! May 2027 bring you cozy mornings and little things worth keeping.</p></div>
     <img src="decor/bow.webp" width="288" height="285" alt="">
   </div>
   <div class="scrapbook-grid">
@@ -1471,6 +1471,17 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   </header>
   <div id="fawn-youtube-frame"></div>
 </aside>
+<script>
+  (() => {
+    const today = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Barbados', year: 'numeric', month: 'numeric', day: 'numeric'
+    }).formatToParts(new Date());
+    const date = Object.fromEntries(today.map(({type, value}) => [type, value]));
+    if (date.year === '2027' && Number(date.month) === 1 && Number(date.day) === 1) {
+      document.getElementById('new-year-greeting').hidden = false;
+    }
+  })();
+</script>
 </body>
 </html>
 
