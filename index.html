@@ -1484,6 +1484,44 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     }
   })();
 </script>
+<script>
+/* Portable study backup for the standalone planner. No data leaves this browser. */
+(() => {
+  const root = document.getElementById('new-leaf');
+  if (!root) return;
+  const keys = ['fawn-bramble-checklist-v1','fawn-bramble-study-prefs-v1','fawn-bramble-flashcards'];
+  const add = () => {
+    const panel = root.querySelector('[data-panel="settings"]');
+    if (!panel || panel.querySelector('#leaf-study-migration')) return;
+    const box = document.createElement('section');
+    box.id = 'leaf-study-migration';
+    box.className = 'leaf-card';
+    box.innerHTML = '<h4>Study desk backup</h4><p>Moving your planner? Save a separate private copy of assignments, study notes and flashcards stored in this browser.</p><button type="button">Download study backup</button><p role="status"></p>';
+    const status = box.querySelector('[role="status"]');
+    box.querySelector('button').addEventListener('click', () => {
+      const dashboard = root.querySelector('.leaf-dashboard');
+      const resident = document.getElementById('resident-number');
+      const gates = ['resident-extras','space-private','resident-id-card'].map(id => document.getElementById(id));
+      if (!dashboard || dashboard.hidden || !resident || !/^PCW-[0-9]+$/.test(resident.textContent.trim()) || gates.some(node => !node || node.hidden)) return;
+      try {
+        const saved = Object.fromEntries(keys.map(key => [key, JSON.parse(localStorage.getItem(key) || 'null')]));
+        const url = URL.createObjectURL(new Blob([JSON.stringify({format:'my-new-leaf-study-v1',saved},null,2)],{type:'application/json'}));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'my-new-leaf-study-backup.json';
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url),1000);
+        status.textContent = 'Study backup downloaded. Keep it private.';
+      } catch {
+        status.textContent = 'The study backup could not be downloaded. Your stored data was not changed.';
+      }
+    });
+    panel.append(box);
+  };
+  new MutationObserver(add).observe(root,{childList:true,subtree:true});
+  add();
+})();
+</script>
 </body>
 </html>
 
