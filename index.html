@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-town-only>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="style.css?v=bedroom-1">
 <link rel="stylesheet" href="lace.css?v=furniture-1">
 <link rel="stylesheet" href="bedroom.css?v=furniture-1">
-<script src="mood-log.js?v=1" defer></script>
+
 <script src="bakery-recipes.js?v=2" defer></script>
 <script src="moonbeam-recipes-added.js?v=2" defer></script>
 <script src="audited-recipe-photos.js?v=1" defer></script>
-<script src="published.js?v=bramble-2" defer></script>
+<script src="published.js?v=town-only-1" defer></script>
 <script src="blog.js?v=private-journal-1" defer></script>
 <script src="board-books.js?v=2" defer></script>
 <script src="petal-post.js?v=3" defer></script>
@@ -403,7 +403,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <script src="woodland-places.js?v=5" defer></script>
 <link rel="stylesheet" href="my-space.css?v=3">
 <script src="shop-catalog.js?v=groceries" defer></script>
-<script type="module" src="my-space.js?v=18"></script>
+<script type="module" src="my-space.js?v=town-only-1"></script>
 <link rel="stylesheet" href="shop-catalog.css?v=1">
 <link rel="stylesheet" href="reading-room.css?v=1">
 <script src="reading-room.js?v=4" defer></script>
@@ -468,11 +468,25 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
 <link rel="stylesheet" href="market-counter.css?v=4">
 <script defer src="market-counter.js?v=2"></script>
 <link rel="stylesheet" href="woodland-fitting.css?v=3">
+<style id="town-only-style">/* Retired personal interfaces stay dormant so no saved records are deleted. */
+#journal,#moods,#home-fawn-mood,#new-leaf,.resident-mood-panel,#bramble-library {display:none!important}
+</style>
+<script>
+(() => {
+ const retired = new Set(['#moods','#journal','#new-leaf']);
+ const route = () => {
+  if (retired.has(location.hash)) history.replaceState(history.state,'',location.pathname+location.search+'#home');
+  else if (location.hash==='#study') history.replaceState(history.state,'',location.pathname+location.search+'#bramble-library');
+ };
+ route();
+ window.addEventListener('hashchange',route);
+})();
+</script>
 </head>
 <body>
 <header class="masthead">
   <a class="brand" href="#home"><img class="fawn-bow" src="decor/bow.webp" alt="" width="288" height="285"> Fawn Notes</a>
-  <nav aria-label="Main"><a href="#home">Home</a><a href="#recipes">Recipe book</a><a href="#profile">Profile</a><a href="#moods">Mood tracker</a><button id="settings-button" type="button">Settings</button><a id="space-nav" href="#my-space" hidden>My Space</a><a href="#new-leaf">My New Leaf</a><a href="#woodland-directory">Directory</a></nav>
+  <nav aria-label="Main"><a href="#home">Home</a><a href="#recipes">Recipe book</a><a href="#profile">Profile</a><button id="settings-button" type="button">Settings</button><a id="space-nav" href="#my-space" hidden>My Space</a><a href="#woodland-directory">Directory</a></nav>
   <nav class="woodland-top-nav" aria-label="Woodland pages">
     <a href="#animal-rescue">Animal Rescue</a>
     <a href="#news-station">News Station</a>
@@ -505,17 +519,13 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <div class="scrapbook-column">
       <section class="scrapbook-card">
         <h2>Welcome <span aria-hidden="true">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</span></h2>
-        <p>Hi, I’m Fawn! This is where I keep my recipes, favourite reads, and the thoughts I’d usually scribble in the back of a notebook. <span aria-hidden="true">(˶˃ ᵕ ˂˶) ♡</span></p>
+        <p>Hi, I’m Fawn! Welcome to my little woodland town, where you can explore the shops, meet the neighbours, find recipes and discover favourite reads. <span aria-hidden="true">(˶˃ ᵕ ˂˶) ♡</span></p>
         <a href="#profile">Meet Fawn</a>
       </section>
       <section id="home-fawn-mood" class="scrapbook-card" hidden>
-        <h2>Fawn’s mood</h2><p id="home-fawn-mood-label"></p><p id="home-fawn-mood-note"></p><a href="#moods">Mood tracker</a>
+        <h2>Fawn’s mood</h2><p id="home-fawn-mood-label"></p><p id="home-fawn-mood-note"></p>
       </section>
-      <section class="scrapbook-card">
-        <h2>Private journal</h2>
-        <p>Open your own journal and write a dated page.</p>
-        <a href="#journal">Open journal</a>
-      </section>
+      <section class="scrapbook-card"><h2>Explore the town</h2><p>Say hello to the neighbours, visit the shops, or see what’s happening around the woodland today.</p><a href="#woodland-directory">Explore the woodland</a></section>
     </div>
     <div class="scrapbook-column">
       <section class="scrapbook-card scrapbook-room">
@@ -525,7 +535,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       <section class="scrapbook-card scrapbook-links">
         <h2>Other corners</h2>
         <a href="#recipes">Recipe book</a>
-        <a href="#moods">Mood tracker</a>
+        
         <a href="#woodland-directory">Woodland directory</a>
       </section>
     </div>
@@ -677,14 +687,14 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
                 <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/cupcake-widget.webp" alt="Cupcake with a pink bow" width="230" height="230"></div>
                 <div class="fawn-app-cluster"><button type="button" id="fawn-settings-app"><img class="phone-app-picture" src="decor/app-swirl.webp" alt="" width="220" height="220">Settings</button>
                   <button type="button" id="fawn-music-app"><img class="phone-app-picture" src="decor/app-jelly.webp" alt="" width="220" height="220">Music</button>
-                  <a href="#new-leaf"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Study</a>
+                  <a href="#bramble-library"><img class="phone-app-picture" src="decor/app-wrapped.webp" alt="" width="220" height="220">Library</a>
                   <a href="#recipes"><img class="phone-app-picture" src="decor/app-cake.webp" alt="" width="220" height="220">Recipes</a></div>
               </div>
               <div class="fawn-app-group fawn-widget-trailing">
                 <div class="fawn-app-cluster"><a href="#bookshelf"><img class="phone-app-picture" src="decor/widget-bunny.webp" alt="" width="220" height="220">Books</a>
                   <a href="#wardrobe"><img class="phone-app-picture" src="decor/widget-pastry.webp" alt="" width="220" height="220">Wardrobe</a>
-                  <a href="#moods"><img class="phone-app-picture" src="decor/app-mochi.webp" alt="" width="220" height="220">Moods</a>
-                  <a href="#journal"><img class="phone-app-picture" src="decor/widget-pudding.webp" alt="" width="220" height="220">Journal</a></div>
+                  
+                  </div>
                 <div class="fawn-dessert-tile"><img class="fawn-dessert-widget" src="decor/dessert-widget.webp" alt="Dessert with pink glaze" width="230" height="230"></div>
               </div>
               <div class="fawn-app-extra"><button type="button" id="fawn-calendar-app"><img class="phone-app-picture" src="decor/cocoa-calendar.webp" alt="" width="736" height="736">Calendar</button><button type="button" id="fawn-gallery-app"><img class="phone-app-picture" src="decor/gallery-app.webp" alt="" width="736" height="736">Gallery</button></div>
@@ -1065,7 +1075,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     </fieldset>
   </form>
 </section>
-<section hidden id="new-leaf" class="section" aria-labelledby="new-leaf-title"><h2 id="new-leaf-title">My New Leaf</h2></section>
+
 <section hidden id="my-space" class="section resident-space" aria-labelledby="my-space-title">
   <h2 id="my-space-title">My Space</h2>
   <div id="space-private" hidden>
@@ -1344,7 +1354,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
     <h2 id="welcome-title">Fawn Notes</h2>
     <div class="welcome-divider" aria-hidden="true">୨୧  (˶ᵔ ᵕ ᵔ˶)  ୨୧</div>
     <div class="welcome-copy">
-      <p>Hi, I’m Fawn! I made this little corner for the books I get a bit too attached to, the recipes I want to make again, and the thoughts I’d usually scribble in the back of a notebook. <span aria-hidden="true">(˶˃ ᵕ ˂˶) ♡</span></p>
+      <p>Hi, I’m Fawn! I made this little woodland town for the books I get a bit too attached to, the recipes I want to make again, and all the little adventures to discover. <span aria-hidden="true">(˶˃ ᵕ ˂˶) ♡</span></p>
       <p class="welcome-signature">With love, Fawn <span aria-hidden="true">૮꒰ ˶• ༝ •˶꒱ა ♡</span></p>
     </div>
     <form method="dialog">
@@ -1454,7 +1464,7 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
   <button id="fawn-gallery-back" type="button" hidden>Back to albums</button>
   <div id="fawn-gallery-content" class="fawn-gallery-grid"></div>
 </dialog>
-<script src="profile-phone.js?v=20" defer></script>
+<script src="profile-phone.js?v=town-only-1" defer></script>
 
 <dialog id="space-auth" aria-labelledby="space-auth-title">
   <form method="dialog" class="close"><button aria-label="Close sign-in">×</button></form>
@@ -1483,44 +1493,6 @@ html[data-soft-patterns] .profile-photo-placeholder {background:#fff1f8}
       document.getElementById('new-year-greeting').hidden = false;
     }
   })();
-</script>
-<script>
-/* Portable study backup for the standalone planner. No data leaves this browser. */
-(() => {
-  const root = document.getElementById('new-leaf');
-  if (!root) return;
-  const keys = ['fawn-bramble-checklist-v1','fawn-bramble-study-prefs-v1','fawn-bramble-flashcards'];
-  const add = () => {
-    const panel = root.querySelector('[data-panel="settings"]');
-    if (!panel || panel.querySelector('#leaf-study-migration')) return;
-    const box = document.createElement('section');
-    box.id = 'leaf-study-migration';
-    box.className = 'leaf-card';
-    box.innerHTML = '<h4>Study desk backup</h4><p>Moving your planner? Save a separate private copy of assignments, study notes and flashcards stored in this browser.</p><button type="button">Download study backup</button><p role="status"></p>';
-    const status = box.querySelector('[role="status"]');
-    box.querySelector('button').addEventListener('click', () => {
-      const dashboard = root.querySelector('.leaf-dashboard');
-      const resident = document.getElementById('resident-number');
-      const gates = ['resident-extras','space-private','resident-id-card'].map(id => document.getElementById(id));
-      if (!dashboard || dashboard.hidden || !resident || !/^PCW-[0-9]+$/.test(resident.textContent.trim()) || gates.some(node => !node || node.hidden)) return;
-      try {
-        const saved = Object.fromEntries(keys.map(key => [key, JSON.parse(localStorage.getItem(key) || 'null')]));
-        const url = URL.createObjectURL(new Blob([JSON.stringify({format:'my-new-leaf-study-v1',saved},null,2)],{type:'application/json'}));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = 'my-new-leaf-study-backup.json';
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(url),1000);
-        status.textContent = 'Study backup downloaded. Keep it private.';
-      } catch {
-        status.textContent = 'The study backup could not be downloaded. Your stored data was not changed.';
-      }
-    });
-    panel.append(box);
-  };
-  new MutationObserver(add).observe(root,{childList:true,subtree:true});
-  add();
-})();
 </script>
 </body>
 </html>
