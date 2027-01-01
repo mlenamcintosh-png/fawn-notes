@@ -761,4 +761,4 @@ galleryBack.addEventListener('click', () => showGalleryAlbums(lastAlbumButton));
 
 
 
-import('./new-leaf.js?v=20261231-access-2').catch(error=>console.error('New Leaf could not load',error));
+if (!document.documentElement.hasAttribute('data-town-only')) import('./new-leaf.js?v=20261231-access-2').catch(error=>console.error('New Leaf could not load',error));
