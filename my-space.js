@@ -697,6 +697,7 @@ let journalSavedBody = "";
 const journalToday = () => new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Barbados',year:'numeric',month:'2-digit',day:'2-digit'}).format();
 
 function syncJournal() {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   journalRequest++;
   journalBody.value = '';
   journalLoadedDate = '';
@@ -710,12 +711,14 @@ function syncJournal() {
   journalCover.setAttribute('aria-expanded','false');
 }
 function toggleJournal(open) {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   journalCover.hidden = open;
   journalPages.hidden = !open;
   journalCover.setAttribute('aria-expanded',String(open));
   (open ? journalDate : journalCover).focus();
 }
 async function loadJournal() {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   const nonce = ++journalRequest;
   const version = sessionVersion;
   if (!resident || !user || !journalDate.value) return;
@@ -738,6 +741,7 @@ async function loadJournal() {
   }
 }
 function signInForJournal() {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   try { sessionStorage.setItem('fawn-return-to-journal','true'); } catch {}
   authNotice('Sign in to open your private journal.');
   authDialog.showModal();
@@ -764,6 +768,7 @@ journalDate.addEventListener('change',() => {
   else journalDate.value=journalLoadedDate;
 });
 journalForm.addEventListener('submit',async event=>{
+  if (document.documentElement.hasAttribute('data-town-only')) { event.preventDefault(); return; }
   event.preventDefault();
   if (!user || !resident || journalSaving || journalBody.disabled) return;
   const version=sessionVersion;
@@ -807,10 +812,12 @@ function showPublicMoods(data) {
   window.dispatchEvent(new CustomEvent('fawn-public-moods',{detail:items}));
 }
 async function refreshPublicMoods() {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   const {data,error} = await client.rpc('fawn_public_moods');
   if (!error) showPublicMoods(data);
 }
 async function loadResidentMood() {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   const ticket = ++moodRequest;
   moodSelect.value = '';
   moodNote.value = '';
@@ -830,6 +837,7 @@ async function loadResidentMood() {
   moodFields.disabled = false;
 }
 async function syncResidentMood() {
+  if (document.documentElement.hasAttribute('data-town-only')) return;
   const version = sessionVersion;
   ++moodRequest;
   moodModeReady = false;
@@ -853,6 +861,7 @@ async function syncResidentMood() {
 }
 moodDate.addEventListener('change',loadResidentMood);
 moodForm.addEventListener('submit',async event => {
+  if (document.documentElement.hasAttribute('data-town-only')) { event.preventDefault(); return; }
   event.preventDefault();
   if (!user || !moodModeReady || moodFields.disabled || moodSaving) return;
   const version = sessionVersion;
