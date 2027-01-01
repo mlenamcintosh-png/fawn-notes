@@ -2,9 +2,7 @@
 const publishedFawn = {
   notes: [],
   recipes: moonbeamRecipes,
-  moods: Object.entries(fawnMoodLog).map(([date, {mood, note}]) => ({
-    id: date, date, title: mood, note
-  })),
+  moods: [],
   study: [],
   bookshelf: [{
     id: 'the-day-of-the-door',
